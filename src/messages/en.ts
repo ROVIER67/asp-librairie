@@ -195,6 +195,9 @@ export const en: Dict = {
       server_error: 'Server error, please try again shortly.',
     },
   },
+  footer: {
+    rights: 'ReussirTonExamenMax. All rights reserved.',
+  },
   errors: {
     no_questions: 'No questions yet for this selection. Try another subject.',
     unauthorized: 'Log in to continue.',

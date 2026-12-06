@@ -194,6 +194,9 @@ export const fr = {
       server_error: 'Erreur du serveur, réessaie dans un instant.',
     },
   },
+  footer: {
+    rights: 'ReussirTonExamenMax. Tous droits réservés.',
+  },
   errors: {
     no_questions: 'Pas encore de questions pour cette sélection. Essaie une autre matière.',
     unauthorized: 'Connecte-toi pour continuer.',
