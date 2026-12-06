@@ -7,7 +7,9 @@ import { svt } from './svt'
 import { francais } from './francais'
 import { cultureGenerale } from './culture-generale'
 import { philosophie } from './philosophie'
+import { anglais } from './anglais'
+import { histoireGeographie } from './histoire-geographie'
 import type { QDef } from './types'
 
 export type { QDef }
-export const QUESTIONS: QDef[] = [...mathematiques, ...physique, ...chimie, ...svt, ...francais, ...cultureGenerale, ...philosophie]
+export const QUESTIONS: QDef[] = [...mathematiques, ...physique, ...chimie, ...svt, ...francais, ...cultureGenerale, ...philosophie, ...anglais, ...histoireGeographie]
