@@ -59,8 +59,11 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
         <section id="epreuves" className="mt-8 scroll-mt-20">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">📝 {t.sujet.section}</h2>
           <p className="mt-1 text-sm text-slate-600">{t.sujet.sectionHint}</p>
-          <ul className="mt-3 space-y-3">
-            {sujets.map((sj) => {
+          {subjects.filter((sub) => sujets.some((sj) => sj.subject === sub.slug)).map((sub) => (
+          <div key={sub.id} className="mt-4">
+          <h3 className="text-sm font-bold text-slate-700">{sub.icon} {pick(locale, sub.nameFr, sub.nameEn)}</h3>
+          <ul className="mt-2 space-y-3">
+            {sujets.filter((sj) => sj.subject === sub.slug).map((sj) => {
               const mine = sujetAttempts.filter((a) => a.sujetSlug === sj.slug)
               const open = mine.find((a) => a.status !== 'completed')
               const best = Math.max(-1, ...mine.filter((a) => a.status === 'completed').map((a) => a.score20 ?? 0))
@@ -91,6 +94,8 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
               )
             })}
           </ul>
+          </div>
+          ))}
         </section>
       )}
 

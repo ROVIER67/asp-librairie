@@ -70,6 +70,12 @@ describe('catalogue des épreuves complètes', () => {
     expect(validateSujet(s)).toEqual([])
     expect(seed.subjects.some((x) => x.slug === s.subject)).toBe(true)
     for (const t of s.tracks) expect(seed.tracks.some((x) => x.slug === t)).toBe(true)
+    // La matière du sujet doit être enseignée dans chaque examen visé.
+    for (const t of s.tracks) {
+      const track = seed.tracks.find((x) => x.slug === t)!
+      const subjectId = seed.subjects.find((x) => x.slug === s.subject)!.id
+      expect(seed.trackSubjects.some((ts) => ts.trackId === track.id && ts.subjectId === subjectId), `${s.slug} / ${t}`).toBe(true)
+    }
   })
   it('slugs uniques', () => {
     const slugs = SUJETS.map((s) => s.slug)

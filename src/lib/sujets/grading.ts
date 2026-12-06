@@ -37,8 +37,10 @@ export function normalizeText(s: string): string {
 }
 
 export function textMatches(item: TextItem, value: string): boolean {
-  const v = normalizeText(value).replace(/\s/g, '')
-  return item.accepted.some((a) => normalizeText(a).replace(/\s/g, '') === v)
+  // Espaces, tirets et apostrophes ignorés : « butan-2-one » = « butan 2 one », « d’éthyle » = « d ethyle ».
+  const squash = (x: string) => normalizeText(x).replace(/[\s'\-]/g, '')
+  const v = squash(value)
+  return item.accepted.some((a) => squash(a) === v)
 }
 
 export function isBlank(a: SujetAnswer | undefined): boolean {
@@ -111,6 +113,7 @@ export function scoreSujet(sujet: SujetDef, answers: SujetAnswers, self: Record<
 /** Vérifie la cohérence d'un sujet (utilisé par les tests). Renvoie la liste des problèmes. */
 export function validateSujet(s: SujetDef): string[] {
   const errors: string[] = []
+  if (Math.abs(totalPoints(s) - 20) > 1e-9) errors.push(`${s.slug} : total ${totalPoints(s)} ≠ 20 points`)
   const ids = allItems(s).map((i) => i.id)
   if (new Set(ids).size !== ids.length) errors.push(`${s.slug} : identifiants de questions en double`)
   for (const item of allItems(s)) {

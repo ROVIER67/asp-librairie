@@ -1,9 +1,14 @@
 // Catalogue des épreuves complètes (contenu versionné avec le code).
 import { sujetsMathematiques } from './data/mathematiques'
+import { sujetsMathematiques2 } from './data/mathematiques-2'
+import { sujetsPhysique } from './data/physique'
+import { sujetsChimie } from './data/chimie'
+import { sujetsSvt } from './data/svt'
+import { sujetsLettres } from './data/lettres'
 import { totalPoints } from './grading'
 import type { SujetDef } from './types'
 
-export const SUJETS: SujetDef[] = [...sujetsMathematiques]
+export const SUJETS: SujetDef[] = [...sujetsMathematiques, ...sujetsMathematiques2, ...sujetsPhysique, ...sujetsChimie, ...sujetsSvt, ...sujetsLettres]
 
 export function getSujet(slug: string): SujetDef | null {
   return SUJETS.find((s) => s.slug === slug) ?? null
