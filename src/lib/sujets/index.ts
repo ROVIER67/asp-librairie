@@ -6,10 +6,11 @@ import { sujetsPhysique } from './data/physique'
 import { sujetsChimie } from './data/chimie'
 import { sujetsSvt } from './data/svt'
 import { sujetsLettres } from './data/lettres'
+import { sujetsProbatoireSvtFrancais } from './data/probatoire-svt-francais'
 import { totalPoints } from './grading'
 import type { SujetDef } from './types'
 
-export const SUJETS: SujetDef[] = [...sujetsMathematiques, ...sujetsMathematiques2, ...sujetsMathematiquesBacC, ...sujetsPhysique, ...sujetsChimie, ...sujetsSvt, ...sujetsLettres]
+export const SUJETS: SujetDef[] = [...sujetsMathematiques, ...sujetsMathematiques2, ...sujetsMathematiquesBacC, ...sujetsPhysique, ...sujetsChimie, ...sujetsSvt, ...sujetsLettres, ...sujetsProbatoireSvtFrancais]
 
 export function getSujet(slug: string): SujetDef | null {
   return SUJETS.find((s) => s.slug === slug) ?? null

@@ -16,6 +16,8 @@ export function renderRich(text: string): string {
       }
       return escapeHtml(part)
         .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        // Italique *texte* (sans espace après l’ouverture : « SELECT * FROM » reste intact)
+        .replace(/\*(\S(?:[^*\n]*?\S)?)\*/g, '<em>$1</em>')
         .replace(/\n/g, '<br/>')
     })
     .join('')
