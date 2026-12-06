@@ -213,6 +213,8 @@ Ensuite, lance `npm test`. Le **contrôle qualité automatique** refuse :
 
 Puis lance `npm run seed:sql` pour régénérer `supabase/seed.sql`.
 
+En production, `npm run seed:supabase` charge directement le catalogue et les questions dans Supabase (variables `NEXT_PUBLIC_SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY`). Le script est idempotent : sur Railway, il tourne avant chaque déploiement (commande « pre-deploy »), donc une question ajoutée dans le code arrive automatiquement en base. Une question retirée du code reste en base : passe son `status` à `archived` dans Supabase pour la masquer.
+
 ### Autres données à vérifier
 | Donnée | Où | Remarque |
 |---|---|---|
