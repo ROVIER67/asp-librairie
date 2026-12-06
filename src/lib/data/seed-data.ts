@@ -269,3 +269,7 @@ export function buildSeed(): Seed {
 
   return { tracks, subjects, trackSubjects, chapters, questions, questionTracks, papers, paperQuestions, plans }
 }
+
+/** Noms affichés des matières et des examens (export Excel des sujets). */
+export const SUBJECT_NAMES: Record<string, string> = Object.fromEntries(SUBJECTS.map((s) => [s.slug, s.nameFr]))
+export const TRACK_NAMES: Record<string, string> = Object.fromEntries(TRACKS.map((t) => [t.slug, t.nameFr]))

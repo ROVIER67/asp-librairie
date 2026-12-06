@@ -7,6 +7,7 @@ import { AdminLockButton, AdminUnlockForm } from '@/components/AdminLock'
 import { getRepo } from '@/lib/data/repo'
 import { formatDateTime, formatXaf } from '@/lib/format'
 import type { AdminPeriodStats } from '@/lib/types'
+import { SUJETS } from '@/lib/sujets'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Administration', robots: { index: false, follow: false } }
@@ -95,6 +96,18 @@ export default async function AdminPage({ params, searchParams }: {
       {/* Chiffres clés */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {PERIODS.map((p) => <PeriodCard key={p.key} label={p.label} s={overview.periods[p.key]} />)}
+      </section>
+
+      {/* Épreuves complètes : export Excel pour la relecture par les enseignants */}
+      <section className="card flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-lg font-bold">Épreuves complètes</h2>
+          <p className="text-sm text-slate-500">
+            {nf.format(SUJETS.length)} sujets, {nf.format(SUJETS.reduce((a, s) => a + s.exercises.reduce((b, e) => b + e.items.length, 0), 0))} questions.
+            Fichier Excel à faire relire par les enseignants (réponses, barèmes, corrigés, colonnes d’avis à remplir).
+          </p>
+        </div>
+        <a href="/api/admin/export-sujets" download className="btn-primary text-sm">⬇ Export Excel des sujets</a>
       </section>
 
       {/* Ventes par pass */}
