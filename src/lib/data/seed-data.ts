@@ -77,7 +77,8 @@ const SUBJECTS: { slug: string; nameFr: string; nameEn: string; icon: string; us
     ['mecanique', 'Mécanique', 'Mechanics'],
     ['electricite', 'Électricité', 'Electricity'],
     ['ondes', 'Ondes et oscillations', 'Waves & oscillations'],
-    ['optique', 'Optique', 'Optics'] ] },
+    ['optique', 'Optique', 'Optics'],
+    ['nucleaire', 'Physique nucléaire', 'Nuclear physics'] ] },
   { slug: 'chimie', nameFr: 'Chimie', nameEn: 'Chemistry', icon: '🧪', usesMath: true, chapters: [
     ['acides-bases', 'Acides et bases', 'Acids & bases'],
     ['chimie-organique', 'Chimie organique', 'Organic chemistry'],

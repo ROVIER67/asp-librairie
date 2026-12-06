@@ -97,4 +97,20 @@ describe('banque de questions', () => {
     expect(inTrack('bac-c').filter((q) => !q.classes.includes('Tle')).map((q) => q.stem)).toEqual([])
     expect(inTrack('bac-d').filter((q) => !q.classes.includes('Tle')).map((q) => q.stem)).toEqual([])
   })
+
+  it('les examens du lycée proposent des questions difficiles (niveaux 3 et 4) dans les matières principales', () => {
+    const problems: string[] = []
+    const main: Record<string, string[]> = {
+      'probatoire-c': ['mathematiques', 'physique', 'chimie'], 'probatoire-d': ['mathematiques', 'physique', 'chimie'],
+      'bac-c': ['mathematiques', 'physique', 'chimie', 'svt'], 'bac-d': ['mathematiques', 'physique', 'chimie', 'svt'],
+      'bac-a4': ['philosophie', 'francais', 'anglais'], bepc: ['mathematiques', 'physique', 'francais'],
+    }
+    for (const [track, subjects] of Object.entries(main)) {
+      for (const subject of subjects) {
+        const n = inTrack(track).filter((q) => q.subject === subject && (q.difficulty ?? 2) >= 3).length
+        if (n < 4) problems.push(`${track}/${subject} : ${n} questions difficiles`)
+      }
+    }
+    expect(problems).toEqual([])
+  })
 })
