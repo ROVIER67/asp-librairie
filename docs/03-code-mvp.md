@@ -8,7 +8,7 @@ npm run dev          # http://localhost:3000 → redirige vers /fr
 ```
 
 Sans configuration, l'application tourne en **mode démo** :
-- banque de **302 questions corrigées** en mémoire, sur 10 examens et concours ;
+- banque de **338 questions corrigées** en mémoire, sur 10 examens et concours ;
 - comptes et paiements **simulés**. Le paiement est confirmé au bout de 5 secondes, et un numéro qui finit par `000` simule un refus.
 
 Les données de démo sont perdues à chaque redémarrage du serveur.
@@ -133,7 +133,7 @@ parseWebhook(rawBody, headers)            // lit et authentifie le webhook
 ## 7. La banque de questions
 
 ### Ce qui est fourni
-**302 questions** corrigées, avec une explication détaillée pour chacune, dans `src/lib/data/questions/` (un fichier par matière) :
+**338 questions** corrigées, avec une explication détaillée pour chacune, dans `src/lib/data/questions/` (un fichier par matière) :
 
 | Matière | Questions | Chapitres |
 |---|---|---|
@@ -145,10 +145,11 @@ parseWebhook(rawBody, headers)            // lit et authentifie le webhook
 | Culture générale | 31 | histoire et géographie du Cameroun, institutions, Afrique et monde |
 | Anglais | 32 | temps, grammaire, vocabulaire, situations de communication (énoncés en anglais, explications en français) |
 | Histoire-Géographie et ECM | 40 | histoire (du protectorat allemand au monde depuis 1945), géographie (Cameroun, Afrique, puissances et mondialisation), éducation à la citoyenneté |
+| Informatique | 36 | matériel et logiciels, codage binaire, bureautique (traitement de texte, tableur), réseaux, Internet et sécurité (dont l'hameçonnage Mobile Money), algorithmique en pseudo-code, bases de données et SQL (Terminale) |
 | Philosophie | 17 | notions et grands auteurs, philosophie africaine (Tempels, Hountondji, Towa, Eboussi Boulaga), épistémologie, méthode |
 
 - Chaque matière de chaque examen compte au moins 14 questions, dont au moins 4 gratuites.
-- L'anglais et l'histoire-géographie-ECM sont proposés au BEPC, aux Probatoires C et D et aux Bacs A4, C et D (coefficients indicatifs : à vérifier).
+- L'anglais, l'histoire-géographie-ECM et l'informatique sont proposés au BEPC, aux Probatoires C et D et aux Bacs A4, C et D (coefficients indicatifs : à vérifier).
 - Les épreuves blanches sont générées automatiquement par lots de 20 questions, avec des points négatifs dans les concours.
 
 ### Alignement sur les programmes camerounais
@@ -175,12 +176,12 @@ Des tests automatiques vérifient ces règles (`npm test`).
 ⚠️ **Les programmes officiels du MINESEC n'ont pas pu être consultés en ligne pendant la génération.** Le classement par classe et série repose sur la connaissance générale des programmes camerounais (sous-système francophone). Un enseignant doit le valider, en priorité sur ces points :
 - la classe exacte de certaines notions : condensateurs, dénombrement, régulation de la glycémie, synapse ;
 - le contenu des mathématiques de Terminale A4 ;
-- la répartition des chapitres d'histoire et de géographie entre la 3e, la Première et la Terminale ;
+- la répartition des chapitres d'histoire, de géographie et d'informatique entre la 3e, la Première et la Terminale (le programme d'informatique peut imposer un langage précis, alors que la banque utilise du pseudo-code) ;
 - les coefficients : celui des mathématiques au Bac D (4) est confirmé par des sujets d'annales ; les autres sont indicatifs. Pour la philosophie en A4, les sources consultées donnent 2 ou 4.
 
 Pour corriger un classement, il suffit de modifier `classes` ou `series` dans le fichier de la question, puis de lancer `npm test` et `npm run seed:sql`.
 
-**Matières pas encore couvertes** (à ajouter quand vous aurez des questions) : informatique, langues vivantes 2 (espagnol, allemand), et les séries A1, A2, A3, E, F, TI. Le sous-système anglophone (GCE O/A Level) n'est pas couvert non plus. Les épreuves de rédaction (dissertation, contraction de texte, commentaire) ne se corrigent pas par QCM : la plateforme les prépare par des questions de méthode.
+**Matières pas encore couvertes** (à ajouter quand vous aurez des questions) : langues vivantes 2 (espagnol, allemand), et les séries A1, A2, A3, E, F, TI. Le sous-système anglophone (GCE O/A Level) n'est pas couvert non plus. Les épreuves de rédaction (dissertation, contraction de texte, commentaire) ne se corrigent pas par QCM : la plateforme les prépare par des questions de méthode.
 - Les épreuves blanches sont générées automatiquement par lots de 20 questions, avec des points négatifs dans les concours.
 
 ⚠️ **À faire relire par un enseignant avant la mise en ligne.** Les questions ont été rédigées et vérifiées avec soin, mais une erreur reste possible. Les tests automatiques contrôlent la forme, pas l'exactitude.
@@ -222,7 +223,7 @@ En production, les questions vivent dans la table `questions` : on peut les impo
 
 ## 8. Ce qui a été vérifié
 
-- 25 tests automatiques (score, points négatifs, chrono, droits d'accès, téléphone, contrôle qualité des 302 questions et respect des programmes par classe et série).
+- 25 tests automatiques (score, points négatifs, chrono, droits d'accès, téléphone, contrôle qualité des 338 questions et respect des programmes par classe et série).
 - Build de production Next.js et TypeScript sans erreur.
 - `0001_init.sql` + `seed.sql` chargés dans PostgreSQL 16 ; activation de pass idempotente et cumul testés en SQL.
 - Parcours complet dans un vrai navigateur, sur un écran de 390 px, en mode démo : landing et mini-quiz, inscription, entraînement avec correction, mini-test chronométré, résultat, mini-test « déjà utilisé », épreuve verrouillée, tableau de bord, paiement refusé puis réussi, épreuve débloquée, version anglaise. Aucune erreur dans la console, aucun débordement horizontal.
@@ -232,7 +233,7 @@ En production, les questions vivent dans la table `questions` : on peut les impo
 
 ## 9. Prochaines étapes conseillées
 1. Brancher Supabase et l'agrégateur en bac à sable, puis refaire le parcours.
-2. Faire relire les 302 questions par des enseignants, puis enrichir la banque (objectif : 100 à 200 questions par matière et par série).
+2. Faire relire les 338 questions par des enseignants, puis enrichir la banque (objectif : 100 à 200 questions par matière et par série).
 3. Back-office de saisie pour le rôle `editor`.
 4. Vérification du numéro par OTP (WhatsApp ou SMS local).
 5. Analytics du tunnel de conversion : landing → mini-quiz → inscription → 1er test → paiement.
