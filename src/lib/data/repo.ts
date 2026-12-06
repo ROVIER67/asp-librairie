@@ -5,7 +5,7 @@
 // =====================================================================
 import 'server-only'
 import type {
-  Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan,
+  AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan,
   Profile, Subject, SubjectScore, Track, TrackSubject, UserDevice, UserPass, UserSession,
 } from '../types'
 
@@ -95,6 +95,12 @@ export interface Repo {
   createSession(userId: string, deviceId: string): Promise<UserSession>
   getSession(id: string): Promise<UserSession | null>
   revokeSession(id: string, reason: string): Promise<void>
+
+  // Statistiques (espace administrateur)
+  recordVisit(v: { visitorId: string; userId: string | null; path: string; referrer: string | null }): Promise<void>
+  getAdminOverview(): Promise<AdminOverview>
+  listAdminUsers(opts: { search?: string; paidOnly?: boolean; limit?: number }): Promise<AdminUserRow[]>
+  listAdminPayments(limit: number): Promise<AdminPaymentRow[]>
 }
 
 export function dataBackend(): 'memory' | 'supabase' {

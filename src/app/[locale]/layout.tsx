@@ -7,6 +7,7 @@ import { getDictionary, isLocale, locales } from '@/lib/i18n'
 import { I18nProvider } from '@/components/I18nProvider'
 import { Header } from '@/components/Header'
 import { RegisterSW } from '@/components/RegisterSW'
+import { VisitTracker } from '@/components/VisitTracker'
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }))
@@ -37,6 +38,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body className="min-h-dvh">
         <I18nProvider t={t} locale={locale}>
           <RegisterSW />
+          <VisitTracker />
           <Header locale={locale} t={t} />
           <main>{children}</main>
           <footer className="mt-16 border-t border-slate-200 bg-white">

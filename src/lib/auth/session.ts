@@ -156,7 +156,7 @@ export async function signUp(input: { phone: string; password: string; fullName:
   if (s.users.has(input.phone)) return { ok: false, error: 'phone_taken' }
   const id = randomUUID()
   s.users.set(input.phone, { id, phone: input.phone, passwordHash: hashPassword(input.password) })
-  s.profiles.set(id, { id, fullName: input.fullName, phone: input.phone, locale: 'fr', targetTrackId: null, role: 'student' })
+  s.profiles.set(id, { id, fullName: input.fullName, phone: input.phone, locale: 'fr', targetTrackId: null, role: 'student', createdAt: new Date().toISOString() })
   await setDemoCookie(id)
   await openSession(id, false) // nouveau compte : premier appareil
   return { ok: true, user: { id, phone: input.phone, fullName: input.fullName } }

@@ -151,6 +151,8 @@ export interface Profile {
   locale: Locale
   targetTrackId: string | null
   role: 'student' | 'editor' | 'admin'
+  /** Date d'inscription (mode démo uniquement ; en base : profiles.created_at). */
+  createdAt?: string
 }
 
 export interface Payment {
@@ -215,4 +217,39 @@ export interface UserSession {
   revokedAt: string | null
   /** 'replaced' = une connexion plus récente l'a remplacée ; 'logout' ; 'device_removed' */
   revokedReason: string | null
+}
+
+// ---------- Espace administrateur ----------
+export interface AdminPeriodStats { visitors: number; views: number; signups: number; paidCount: number; revenue: number }
+export interface AdminOverview {
+  periods: Record<'today' | 'd7' | 'd30' | 'total', AdminPeriodStats>
+  plans: { code: string; name: string; price: number; count: number; revenue: number }[]
+  pending: number
+  failed: number
+  activePasses: number
+}
+export interface AdminUserRow {
+  id: string
+  fullName: string | null
+  phone: string | null
+  createdAt: string
+  paidTotal: number
+  paymentsCount: number
+  plans: string | null
+  lastPaidAt: string | null
+  passEndsAt: string | null
+  lastSeenAt: string | null
+}
+export interface AdminPaymentRow {
+  id: string
+  createdAt: string
+  confirmedAt: string | null
+  status: string
+  amountXaf: number
+  operator: string | null
+  payerPhone: string
+  planName: string
+  fullName: string | null
+  phone: string | null
+  failureReason: string | null
 }

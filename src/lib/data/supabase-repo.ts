@@ -7,7 +7,7 @@ import 'server-only'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { AttemptCompletion, NewAttempt, NewPayment, QuestionFilter, Repo } from './repo'
 import type {
-  Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan, Profile,
+  AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan, Profile,
   Subject, SubjectScore, Track, TrackSubject, UserDevice, UserPass, UserSession,
 } from '../types'
 
@@ -301,5 +301,27 @@ export class SupabaseRepo implements Repo {
   }
   async revokeSession(id: string, reason: string) {
     must(await this.db.from('user_sessions').update({ revoked_at: new Date().toISOString(), revoked_reason: reason }).eq('id', id).is('revoked_at', null))
+  }
+
+  // ---------- Espace administrateur ----------
+  async recordVisit(v: { visitorId: string; userId: string | null; path: string; referrer: string | null }) {
+    must(await this.db.from('site_visits').insert({ visitor_id: v.visitorId, user_id: v.userId, path: v.path, referrer: v.referrer }))
+  }
+  async getAdminOverview(): Promise<AdminOverview> {
+    return must<AdminOverview>(await this.db.rpc('admin_overview'))
+  }
+  async listAdminUsers(opts: { search?: string; paidOnly?: boolean; limit?: number }): Promise<AdminUserRow[]> {
+    const rows = must<Row[]>(await this.db.rpc('admin_users', { p_search: opts.search || null, p_paid_only: !!opts.paidOnly, p_limit: opts.limit ?? 500 }))
+    return rows.map((r) => ({
+      id: r.id, fullName: r.full_name, phone: r.phone, createdAt: r.created_at, paidTotal: Number(r.paid_total),
+      paymentsCount: Number(r.payments_count), plans: r.plans, lastPaidAt: r.last_paid_at, passEndsAt: r.pass_ends_at, lastSeenAt: r.last_seen_at,
+    }))
+  }
+  async listAdminPayments(limit: number): Promise<AdminPaymentRow[]> {
+    const rows = must<Row[]>(await this.db.rpc('admin_payments', { p_limit: limit }))
+    return rows.map((r) => ({
+      id: r.id, createdAt: r.created_at, confirmedAt: r.confirmed_at, status: r.status, amountXaf: r.amount_xaf, operator: r.operator,
+      payerPhone: r.payer_phone, planName: r.plan_name, fullName: r.full_name, phone: r.phone, failureReason: r.failure_reason,
+    }))
   }
 }

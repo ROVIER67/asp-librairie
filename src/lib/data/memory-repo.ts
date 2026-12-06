@@ -6,7 +6,7 @@ import 'server-only'
 import { randomUUID } from 'node:crypto'
 import { buildSeed, type Seed } from './seed-data'
 import { computePassWindow, type AttemptCompletion, type NewAttempt, type NewPayment, type QuestionFilter, type Repo } from './repo'
-import type { Attempt, AttemptAnswer, ChapterStat, Payment, Profile, SubjectScore, UserPass, UserDevice, UserSession } from '../types'
+import type { AdminOverview, AdminPaymentRow, AdminPeriodStats, AdminUserRow, Attempt, AttemptAnswer, ChapterStat, Payment, Profile, SubjectScore, UserPass, UserDevice, UserSession } from '../types'
 
 export interface DemoUser {
   id: string
@@ -26,6 +26,7 @@ interface Store {
   passes: UserPass[]
   devices: UserDevice[]
   sessions: Map<string, UserSession>
+  visits: { visitorId: string; userId: string | null; path: string; referrer: string | null; createdAt: string }[]
 }
 
 // Conservé sur globalThis pour survivre au rechargement à chaud en développement.
@@ -43,6 +44,7 @@ export function memoryStore(): Store {
     passes: [],
     devices: [],
     sessions: new Map(),
+    visits: [],
   }
   return g.__rtemStore
 }
@@ -257,7 +259,75 @@ class MemoryRepo implements Repo {
     const x = this.s.sessions.get(id)
     if (x && !x.revokedAt) { x.revokedAt = new Date().toISOString(); x.revokedReason = reason }
   }
+  // ---------- Espace administrateur ----------
+  async recordVisit(v: { visitorId: string; userId: string | null; path: string; referrer: string | null }) {
+    this.s.visits.push({ ...v, createdAt: new Date().toISOString() })
+  }
+  async getAdminOverview(): Promise<AdminOverview> {
+    const DAY = 86_400_000, OFFSET = 3_600_000 // Cameroun : UTC+1
+    const today = Math.floor((Date.now() + OFFSET) / DAY) * DAY - OFFSET
+    const since = { today, d7: today - 6 * DAY, d30: today - 29 * DAY, total: -Infinity }
+    const paid = [...this.s.payments.values()].filter((p) => p.status === 'success')
+    const t = (iso: string | null | undefined) => (iso ? new Date(iso).getTime() : 0)
+    const stats = (from: number): AdminPeriodStats => {
+      const visits = this.s.visits.filter((v) => t(v.createdAt) >= from)
+      const pp = paid.filter((p) => t(p.confirmedAt) >= from)
+      return {
+        visitors: new Set(visits.map((v) => v.visitorId)).size,
+        views: visits.length,
+        signups: [...this.s.profiles.values()].filter((p) => t(p.createdAt) >= from).length,
+        paidCount: pp.length,
+        revenue: pp.reduce((a, p) => a + p.amountXaf, 0),
+      }
+    }
+    const now = Date.now()
+    return {
+      periods: { today: stats(since.today), d7: stats(since.d7), d30: stats(since.d30), total: stats(since.total) },
+      plans: this.s.seed.plans.slice().sort((a, b) => a.position - b.position).map((pl) => {
+        const pp = paid.filter((p) => p.planId === pl.id)
+        return { code: pl.code, name: pl.nameFr, price: pl.priceXaf, count: pp.length, revenue: pp.reduce((a, p) => a + p.amountXaf, 0) }
+      }),
+      pending: [...this.s.payments.values()].filter((p) => p.status === 'pending').length,
+      failed: [...this.s.payments.values()].filter((p) => p.status === 'failed' || p.status === 'expired').length,
+      activePasses: new Set(this.s.passes.filter((p) => p.status === 'active' && t(p.startsAt) <= now && t(p.endsAt) > now).map((p) => p.userId)).size,
+    }
+  }
+  async listAdminUsers(opts: { search?: string; paidOnly?: boolean; limit?: number }): Promise<AdminUserRow[]> {
+    const q = (opts.search ?? '').toLowerCase()
+    const planName = new Map(this.s.seed.plans.map((p) => [p.id, p.nameFr]))
+    const now = Date.now()
+    return [...this.s.profiles.values()]
+      .map((p): AdminUserRow => {
+        const pays = [...this.s.payments.values()].filter((x) => x.userId === p.id && x.status === 'success')
+          .sort((a, b) => (a.confirmedAt ?? '').localeCompare(b.confirmedAt ?? ''))
+        const ends = this.s.passes.filter((x) => x.userId === p.id && x.status === 'active' && new Date(x.endsAt).getTime() > now).map((x) => x.endsAt).sort()
+        const seen = this.s.devices.filter((d) => d.userId === p.id).map((d) => d.lastSeenAt).sort()
+        return {
+          id: p.id, fullName: p.fullName, phone: p.phone, createdAt: p.createdAt ?? new Date(0).toISOString(),
+          paidTotal: pays.reduce((a, x) => a + x.amountXaf, 0), paymentsCount: pays.length,
+          plans: pays.length ? pays.map((x) => planName.get(x.planId) ?? '?').join(', ') : null,
+          lastPaidAt: pays.at(-1)?.confirmedAt ?? null, passEndsAt: ends.at(-1) ?? null, lastSeenAt: seen.at(-1) ?? null,
+        }
+      })
+      .filter((u) => (!q || (u.phone ?? '').toLowerCase().includes(q) || (u.fullName ?? '').toLowerCase().includes(q)) && (!opts.paidOnly || u.paymentsCount > 0))
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .slice(0, opts.limit ?? 500)
+  }
+  async listAdminPayments(limit: number): Promise<AdminPaymentRow[]> {
+    const planName = new Map(this.s.seed.plans.map((p) => [p.id, p.nameFr]))
+    return [...this.s.payments.values()]
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .slice(0, limit)
+      .map((x) => {
+        const p = this.s.profiles.get(x.userId)
+        return {
+          id: x.id, createdAt: x.createdAt, confirmedAt: x.confirmedAt, status: x.status, amountXaf: x.amountXaf, operator: x.operator,
+          payerPhone: x.payerPhone, planName: planName.get(x.planId) ?? '?', fullName: p?.fullName ?? null, phone: p?.phone ?? null, failureReason: x.failureReason,
+        }
+      })
+  }
 }
+
 
 let instance: MemoryRepo | null = null
 export function getMemoryRepo(): Repo {
