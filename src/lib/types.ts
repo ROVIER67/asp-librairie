@@ -300,3 +300,14 @@ export interface SujetReview extends SujetReviewInput {
   importedAt: string
   decidedAt: string | null
 }
+
+// ---------- Mot de passe oublié ----------
+export interface PasswordReset {
+  id: string
+  userId: string
+  codeHash: string
+  attempts: number
+  createdAt: string
+  expiresAt: string
+  usedAt: string | null
+}

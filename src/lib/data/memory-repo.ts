@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto'
 import { buildSeed, type Seed } from './seed-data'
 import { computePassWindow, type AttemptCompletion, type NewAttempt, type NewPayment, type QuestionFilter, type Repo } from './repo'
 import type { Candidate, QuestionHistory } from '../progression'
-import type { AdminOverview, AdminPaymentRow, AdminPeriodStats, AdminUserRow, Attempt, AttemptAnswer, ChapterStat, Payment, Profile, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, UserPass, UserDevice, UserSession } from '../types'
+import type { AdminOverview, AdminPaymentRow, AdminPeriodStats, AdminUserRow, Attempt, AttemptAnswer, ChapterStat, Payment, Profile, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, PasswordReset, UserPass, UserDevice, UserSession } from '../types'
 import { planReviewUpsert } from '../sujets/review-plan'
 
 export interface DemoUser {
@@ -30,6 +30,7 @@ interface Store {
   sessions: Map<string, UserSession>
   sujetAttempts: Map<string, SujetAttempt>
   sujetReviews: SujetReview[]
+  passwordResets: PasswordReset[]
   visits: { visitorId: string; userId: string | null; path: string; referrer: string | null; createdAt: string }[]
 }
 
@@ -51,6 +52,7 @@ export function memoryStore(): Store {
     visits: [],
     sujetAttempts: new Map(),
     sujetReviews: [],
+    passwordResets: [],
   }
   return g.__rtemStore
 }
@@ -332,6 +334,35 @@ class MemoryRepo implements Repo {
     const x = this.s.sessions.get(id)
     if (x && !x.revokedAt) { x.revokedAt = new Date().toISOString(); x.revokedReason = reason }
   }
+  async revokeUserSessions(userId: string, reason: string) {
+    const now = new Date().toISOString()
+    for (const x of this.s.sessions.values()) if (x.userId === userId && !x.revokedAt) { x.revokedAt = now; x.revokedReason = reason }
+  }
+
+  // ---------- Mot de passe oublié ----------
+  async findUserIdByPhone(phone: string) { return this.s.users.get(phone)?.id ?? null }
+  async createPasswordReset(userId: string, codeHash: string, expiresAt: string) {
+    this.s.passwordResets ??= []
+    const now = new Date().toISOString()
+    for (const r of this.s.passwordResets) if (r.userId === userId && !r.usedAt) r.usedAt = now // annule les anciens codes
+    const row: PasswordReset = { id: randomUUID(), userId, codeHash, attempts: 0, createdAt: now, expiresAt, usedAt: null }
+    this.s.passwordResets.push(row)
+    return clone(row)
+  }
+  async getActivePasswordReset(userId: string) {
+    const now = new Date().toISOString()
+    const r = (this.s.passwordResets ?? []).filter((x) => x.userId === userId && !x.usedAt && x.expiresAt > now).at(-1)
+    return clone(r ?? null)
+  }
+  async recordPasswordResetAttempt(id: string) {
+    const r = this.s.passwordResets?.find((x) => x.id === id)
+    if (r) r.attempts++
+  }
+  async consumePasswordReset(id: string) {
+    const r = this.s.passwordResets?.find((x) => x.id === id)
+    if (r && !r.usedAt) r.usedAt = new Date().toISOString()
+  }
+
   // ---------- Espace administrateur ----------
   async recordVisit(v: { visitorId: string; userId: string | null; path: string; referrer: string | null }) {
     this.s.visits.push({ ...v, createdAt: new Date().toISOString() })

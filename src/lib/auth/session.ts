@@ -186,6 +186,20 @@ export async function signIn(input: { phone: string; password: string; replaceDe
   return { ok: true, user: { id: u.id, phone: u.phone, fullName: p.fullName } }
 }
 
+/** Change le mot de passe d'un compte (mot de passe oublié) et ferme toutes ses sessions. */
+export async function setPassword(userId: string, password: string): Promise<boolean> {
+  if (dataBackend() === 'supabase') {
+    const { error } = await supabaseAdmin().auth.admin.updateUserById(userId, { password })
+    if (error) return false
+  } else {
+    const u = [...memoryStore().users.values()].find((x) => x.id === userId)
+    if (!u) return false
+    u.passwordHash = hashPassword(password)
+  }
+  await (await getRepo()).revokeUserSessions(userId, 'password_reset')
+  return true
+}
+
 export async function signOut(): Promise<void> {
   const sid = (await cookies()).get(SESSION_COOKIE)?.value
   if (sid && UUID_RE.test(sid)) await (await getRepo()).revokeSession(sid, 'logout')

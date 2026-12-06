@@ -8,6 +8,7 @@ import type { Candidate, QuestionHistory } from '../progression'
 import type {
   AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan,
   Profile, Subject, SubjectScore, SujetAttempt, Track, TrackSubject, UserDevice, UserPass, UserSession, SujetReview, SujetReviewInput, SujetReviewStatus,
+  PasswordReset,
 } from '../types'
 
 export interface QuestionFilter {
@@ -112,6 +113,17 @@ export interface Repo {
   createSession(userId: string, deviceId: string): Promise<UserSession>
   getSession(id: string): Promise<UserSession | null>
   revokeSession(id: string, reason: string): Promise<void>
+  /** Ferme toutes les sessions ouvertes du compte (ex. après un changement de mot de passe). */
+  revokeUserSessions(userId: string, reason: string): Promise<void>
+
+  // Mot de passe oublié
+  findUserIdByPhone(phone: string): Promise<string | null>
+  /** Crée un code de réinitialisation et annule les codes précédents non utilisés. */
+  createPasswordReset(userId: string, codeHash: string, expiresAt: string): Promise<PasswordReset>
+  /** Dernier code non utilisé et non expiré du compte. */
+  getActivePasswordReset(userId: string): Promise<PasswordReset | null>
+  recordPasswordResetAttempt(id: string): Promise<void>
+  consumePasswordReset(id: string): Promise<void>
 
   // Statistiques (espace administrateur)
   recordVisit(v: { visitorId: string; userId: string | null; path: string; referrer: string | null }): Promise<void>

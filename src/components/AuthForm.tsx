@@ -68,6 +68,9 @@ export function AuthForm({ kind, next }: { kind: 'login' | 'signup'; next: strin
         <span className="mb-1 block text-sm font-medium">{t.auth.password}</span>
         <input name="password" className="input" type="password" autoComplete={isSignup ? 'new-password' : 'current-password'} required minLength={6} />
         {isSignup && <span className="mt-1 block text-xs text-slate-500">{t.auth.passwordHint}</span>}
+        {!isSignup && (
+          <Link href={`/${locale}/mot-de-passe-oublie`} className="mt-1 inline-block text-sm font-medium text-brand-700">{t.auth.forgotLink}</Link>
+        )}
       </label>
       {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">{error}</p>}
       {deviceLimit && (

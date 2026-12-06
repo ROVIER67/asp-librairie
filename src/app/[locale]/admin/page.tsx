@@ -8,6 +8,7 @@ import { getRepo } from '@/lib/data/repo'
 import { formatDateTime, formatXaf } from '@/lib/format'
 import type { AdminPeriodStats } from '@/lib/types'
 import { AdminReviewsSection } from '@/components/AdminReviewsSection'
+import { ResetCodeButton } from '@/components/AdminResetCode'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Administration', robots: { index: false, follow: false } }
@@ -143,11 +144,11 @@ export default async function AdminPage({ params, searchParams }: {
           </form>
         </div>
         <div className="mt-3 overflow-x-auto">
-          <table className="w-full [&_td]:pr-4 [&_th]:pr-4 min-w-[760px] text-sm">
+          <table className="w-full [&_td]:pr-4 [&_th]:pr-4 min-w-[880px] text-sm">
             <thead className="text-left text-slate-500">
               <tr>
                 <th className="py-2">Nom</th><th className="py-2">Téléphone</th><th className="py-2">Inscrit le</th>
-                <th className="py-2">Pass achetés</th><th className="py-2 text-right">Total payé</th><th className="py-2">Pass actif jusqu’au</th><th className="py-2">Dernière visite</th>
+                <th className="py-2">Pass achetés</th><th className="py-2 text-right">Total payé</th><th className="py-2">Pass actif jusqu’au</th><th className="py-2">Dernière visite</th><th className="py-2">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -160,9 +161,10 @@ export default async function AdminPage({ params, searchParams }: {
                   <td className="py-2 text-right font-bold">{u.paidTotal ? xaf(u.paidTotal) : '—'}</td>
                   <td className="py-2 whitespace-nowrap">{dt(u.passEndsAt)}</td>
                   <td className="py-2 whitespace-nowrap text-slate-500">{dt(u.lastSeenAt)}</td>
+                  <td className="py-2"><ResetCodeButton userId={u.id} name={u.fullName} phone={u.phone} /></td>
                 </tr>
               ))}
-              {users.length === 0 && <tr><td colSpan={7} className="py-6 text-center text-slate-500">Aucun inscrit pour ce filtre.</td></tr>}
+              {users.length === 0 && <tr><td colSpan={8} className="py-6 text-center text-slate-500">Aucun inscrit pour ce filtre.</td></tr>}
             </tbody>
           </table>
         </div>

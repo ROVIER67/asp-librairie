@@ -10,7 +10,7 @@ import type { Candidate, QuestionHistory } from '../progression'
 import { planReviewUpsert, reviewerKey } from '../sujets/review-plan'
 import type {
   AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan, Profile,
-  Subject, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, Track, TrackSubject, UserDevice, UserPass, UserSession,
+  Subject, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, PasswordReset, Track, TrackSubject, UserDevice, UserPass, UserSession,
 } from '../types'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -29,6 +29,9 @@ function must<T>(res: { data: T | null; error: { message: string } | null }): T 
 }
 
 // ---------- Conversions SQL (snake_case) → types métier ----------
+const toPasswordReset = (r: Row): PasswordReset => ({
+  id: r.id, userId: r.user_id, codeHash: r.code_hash, attempts: r.attempts, createdAt: r.created_at, expiresAt: r.expires_at, usedAt: r.used_at,
+})
 const toSujetReview = (r: Row): SujetReview => ({
   id: r.id, sujetSlug: r.sujet_slug, itemId: r.item_id, avis: r.avis, comment: r.comment, correction: r.correction,
   reviewer: r.reviewer, sourceFile: r.source_file, status: r.status, importedAt: r.imported_at, decidedAt: r.decided_at,
@@ -371,6 +374,32 @@ export class SupabaseRepo implements Repo {
   }
   async revokeSession(id: string, reason: string) {
     must(await this.db.from('user_sessions').update({ revoked_at: new Date().toISOString(), revoked_reason: reason }).eq('id', id).is('revoked_at', null))
+  }
+
+  async revokeUserSessions(userId: string, reason: string) {
+    must(await this.db.from('user_sessions').update({ revoked_at: new Date().toISOString(), revoked_reason: reason }).eq('user_id', userId).is('revoked_at', null))
+  }
+
+  // ---------- Mot de passe oublié ----------
+  async findUserIdByPhone(phone: string) {
+    const r = must(await this.db.from('profiles').select('id').eq('phone', phone).limit(1).maybeSingle<Row>())
+    return r?.id ?? null
+  }
+  async createPasswordReset(userId: string, codeHash: string, expiresAt: string) {
+    must(await this.db.from('password_resets').update({ used_at: new Date().toISOString() }).eq('user_id', userId).is('used_at', null))
+    return toPasswordReset(must(await this.db.from('password_resets').insert({ user_id: userId, code_hash: codeHash, expires_at: expiresAt }).select('*').single()))
+  }
+  async getActivePasswordReset(userId: string) {
+    const r = must(await this.db.from('password_resets').select('*').eq('user_id', userId).is('used_at', null)
+      .gt('expires_at', new Date().toISOString()).order('created_at', { ascending: false }).limit(1).maybeSingle<Row>())
+    return r ? toPasswordReset(r) : null
+  }
+  async recordPasswordResetAttempt(id: string) {
+    const r = must(await this.db.from('password_resets').select('attempts').eq('id', id).maybeSingle<Row>())
+    if (r) must(await this.db.from('password_resets').update({ attempts: r.attempts + 1 }).eq('id', id))
+  }
+  async consumePasswordReset(id: string) {
+    must(await this.db.from('password_resets').update({ used_at: new Date().toISOString() }).eq('id', id).is('used_at', null))
   }
 
   // ---------- Espace administrateur ----------
