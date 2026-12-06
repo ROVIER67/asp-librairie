@@ -8,7 +8,7 @@ npm run dev          # http://localhost:3000 → redirige vers /fr
 ```
 
 Sans configuration, l'application tourne en **mode démo** :
-- données de test en mémoire (10 examens, 45 questions corrigées) ;
+- banque de **197 questions corrigées** en mémoire, sur 10 examens et concours ;
 - comptes et paiements **simulés**. Le paiement est confirmé au bout de 5 secondes, et un numéro qui finit par `000` simule un refus.
 
 Les données de démo sont perdues à chaque redémarrage du serveur.
@@ -17,7 +17,7 @@ Autres commandes :
 
 | Commande | Rôle |
 |---|---|
-| `npm test` | tests unitaires (calcul du score, droits d'accès, téléphone) |
+| `npm test` | tests unitaires (calcul du score, droits d'accès, téléphone) **et contrôle qualité de la banque de questions** |
 | `npm run typecheck` | vérification TypeScript |
 | `npm run build && npm start` | version de production |
 | `npm run seed:sql` | régénère `supabase/seed.sql` depuis les données de test |
@@ -130,20 +130,63 @@ parseWebhook(rawBody, headers)            // lit et authentifie le webhook
 - les passes se cumulent (un nouveau pass commence à la fin de l'actuel) ;
 - les webhooks perdus sont rattrapés par la tâche planifiée.
 
-## 7. Remplacer les données de test par les vraies
+## 7. La banque de questions
 
-| Donnée | Où | Comment |
+### Ce qui est fourni
+**197 questions** corrigées, avec une explication détaillée pour chacune, dans `src/lib/data/questions/` (un fichier par matière) :
+
+| Matière | Questions | Chapitres |
 |---|---|---|
-| Examens, séries, coefficients, dates de session | `src/lib/data/seed-data.ts` (`TRACKS`) | ⚠️ les coefficients et les dates sont **indicatifs** : à vérifier auprès de l'OBC et du MINESEC |
-| Questions | `seed-data.ts` (`Q`) pour démarrer, puis la table `questions` | import CSV (`matiere, chapitre, enonce, A, B, C, D, bonne_reponse, explication, source`) ; seules les questions `status = 'published'` sont servies |
-| Formules | dans le texte, entre `$…$` | syntaxe LaTeX, ex. `$\dfrac{1}{x}$` |
+| Mathématiques | 52 | calcul et algèbre, analyse, complexes, suites et probabilités, géométrie |
+| Physique | 29 | mécanique, électricité, ondes, optique |
+| Chimie | 29 | atome et mole, acides et bases, chimie organique, oxydoréduction |
+| SVT | 27 | cellule, génétique, physiologie et santé, écologie et géologie |
+| Français | 29 | figures de style, grammaire, littérature africaine, méthodologie |
+| Culture générale | 31 | histoire et géographie du Cameroun, institutions, Afrique et monde |
+
+- Chaque matière de chaque examen compte au moins 13 questions, dont au moins 3 gratuites.
+- Le BEPC a ses propres questions de niveau collège.
+- Les épreuves blanches sont générées automatiquement par lots de 20 questions, avec des points négatifs dans les concours.
+
+⚠️ **À faire relire par un enseignant avant la mise en ligne.** Les questions ont été rédigées et vérifiées avec soin, mais une erreur reste possible. Les tests automatiques contrôlent la forme, pas l'exactitude.
+
+### Ajouter une question
+Dans le fichier de la matière, par exemple `src/lib/data/questions/physique.ts` :
+
+```ts
+{ subject: 'physique', chapter: 'electricite', level: 'all', free: true, difficulty: 1,
+  stem: 'Quelle est la puissance d’un appareil sous $U = 12$ V parcouru par $I = 2$ A ?',
+  options: ['$24$ W', '$6$ W', '$14$ W', '$10$ W'],   // la bonne réponse peut être en premier :
+  correct: [0],                                       // les propositions sont mélangées automatiquement
+  explanation: '$P = U \times I = 12 \times 2 = 24$ W.' },
+```
+
+- `level` : `college` (BEPC uniquement), `lycee` (Probatoire, Bac, concours) ou `all` (partout).
+- Plusieurs bonnes réponses : `correct: [0, 2]`, et l'énoncé doit contenir « (plusieurs réponses) ».
+- Formules : LaTeX entre `$…$`.
+
+Ensuite, lance `npm test`. Le **contrôle qualité automatique** refuse :
+- une question sans bonne réponse ou avec des propositions en double ;
+- un chapitre inconnu ;
+- une formule LaTeX invalide ;
+- un énoncé en double ;
+- une matière d'un examen avec moins de 10 questions ou moins de 3 gratuites.
+
+Puis lance `npm run seed:sql` pour régénérer `supabase/seed.sql`.
+
+### Autres données à vérifier
+| Donnée | Où | Remarque |
+|---|---|---|
+| Examens, séries, coefficients, dates de session | `src/lib/data/seed-data.ts` (`TRACKS`) | ⚠️ coefficients et dates **indicatifs** : à vérifier auprès de l'OBC et du MINESEC |
 | Prix des passes | `PLANS` dans `seed-data.ts` / table `plans` | |
 | Quota gratuit | variable `FREE_DAILY_QUESTIONS` (10 par défaut) | |
 | Textes de l'interface | `src/messages/fr.ts` et `en.ts` | |
 
+En production, les questions vivent dans la table `questions` : on peut les importer depuis un tableur (colonnes `matiere, chapitre, enonce, A, B, C, D, bonne_reponse, explication, source`) ou les saisir via un futur back-office.
+
 ## 8. Ce qui a été vérifié
 
-- 16 tests unitaires (score, points négatifs, chrono, droits d'accès, téléphone).
+- 21 tests automatiques (score, points négatifs, chrono, droits d'accès, téléphone, contrôle qualité des 197 questions).
 - Build de production Next.js et TypeScript sans erreur.
 - `0001_init.sql` + `seed.sql` chargés dans PostgreSQL 16 ; activation de pass idempotente et cumul testés en SQL.
 - Parcours complet dans un vrai navigateur, sur un écran de 390 px, en mode démo : landing et mini-quiz, inscription, entraînement avec correction, mini-test chronométré, résultat, mini-test « déjà utilisé », épreuve verrouillée, tableau de bord, paiement refusé puis réussi, épreuve débloquée, version anglaise. Aucune erreur dans la console, aucun débordement horizontal.
@@ -153,7 +196,7 @@ parseWebhook(rawBody, headers)            // lit et authentifie le webhook
 
 ## 9. Prochaines étapes conseillées
 1. Brancher Supabase et l'agrégateur en bac à sable, puis refaire le parcours.
-2. Constituer la banque de questions (objectif : 200 questions par matière et par série avant le lancement).
+2. Faire relire les 197 questions par des enseignants, puis enrichir la banque (objectif : 100 à 200 questions par matière et par série).
 3. Back-office de saisie pour le rôle `editor`.
 4. Vérification du numéro par OTP (WhatsApp ou SMS local).
 5. Analytics du tunnel de conversion : landing → mini-quiz → inscription → 1er test → paiement.

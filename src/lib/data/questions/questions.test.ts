@@ -1,0 +1,69 @@
+// Contrôle qualité automatique de la banque de questions.
+// Ne remplace PAS la relecture par un enseignant, mais attrape les erreurs de saisie.
+import { describe, expect, it } from 'vitest'
+import katex from 'katex'
+import { QUESTIONS } from '.'
+import { buildSeed } from '../seed-data'
+
+const seed = buildSeed()
+const label = (i: number) => `#${i} « ${QUESTIONS[i].stem.slice(0, 50)} »`
+
+function mathSegments(text: string): string[] {
+  return [...text.matchAll(/\$([^$]+)\$/g)].map((m) => m[1])
+}
+
+describe('banque de questions', () => {
+  it('chaque question est bien formée', () => {
+    const errors: string[] = []
+    QUESTIONS.forEach((q, i) => {
+      if (q.options.length < 3) errors.push(`${label(i)} : moins de 3 propositions`)
+      if (new Set(q.options.map((o) => o.trim())).size !== q.options.length) errors.push(`${label(i)} : propositions en double`)
+      if (!q.correct.length) errors.push(`${label(i)} : aucune bonne réponse`)
+      if (q.correct.some((c) => c < 0 || c >= q.options.length)) errors.push(`${label(i)} : indice de bonne réponse invalide`)
+      if (new Set(q.correct).size !== q.correct.length) errors.push(`${label(i)} : bonne réponse en double`)
+      if (q.correct.length > 1 && !/plusieurs/i.test(q.stem)) errors.push(`${label(i)} : plusieurs bonnes réponses mais l’énoncé ne le signale pas`)
+      if (q.explanation.length < 40) errors.push(`${label(i)} : explication trop courte`)
+      const chapter = seed.chapters.find((c) => c.slug === q.chapter && seed.subjects.find((s) => s.id === c.subjectId)?.slug === q.subject)
+      if (!chapter) errors.push(`${label(i)} : chapitre « ${q.chapter} » inconnu pour ${q.subject}`)
+    })
+    expect(errors).toEqual([])
+  })
+
+  it('aucun énoncé en double', () => {
+    const stems = QUESTIONS.map((q) => `${q.subject}:${q.stem}`)
+    expect(stems.filter((s, i) => stems.indexOf(s) !== i)).toEqual([])
+  })
+
+  it('toutes les formules LaTeX sont valides', () => {
+    const errors: string[] = []
+    QUESTIONS.forEach((q, i) => {
+      for (const text of [q.stem, q.explanation, ...q.options]) {
+        if ((text.match(/\$/g) ?? []).length % 2) errors.push(`${label(i)} : nombre impair de $`)
+        for (const m of mathSegments(text)) {
+          try { katex.renderToString(m, { throwOnError: true }) } catch (e) { errors.push(`${label(i)} : ${(e as Error).message.slice(0, 80)}`) }
+        }
+      }
+    })
+    expect(errors).toEqual([])
+  })
+
+  it('les bonnes réponses sont réparties entre A, B, C et D après mélange', () => {
+    const counts = [0, 0, 0, 0]
+    for (const q of seed.questions) q.options.forEach((o) => { if (o.isCorrect && o.position < 4) counts[o.position]++ })
+    const total = counts.reduce((a, b) => a + b, 0)
+    for (const c of counts) expect(c / total).toBeGreaterThan(0.15)
+  })
+
+  it('chaque matière de chaque examen a assez de questions (dont des gratuites)', () => {
+    const problems: string[] = []
+    for (const ts of seed.trackSubjects) {
+      const ids = new Set(seed.questionTracks.filter((x) => x.trackId === ts.trackId).map((x) => x.questionId))
+      const qs = seed.questions.filter((q) => q.subjectId === ts.subjectId && ids.has(q.id))
+      const track = seed.tracks.find((t) => t.id === ts.trackId)!.slug
+      const subject = seed.subjects.find((s) => s.id === ts.subjectId)!.slug
+      if (qs.length < 10) problems.push(`${track}/${subject} : ${qs.length} questions`)
+      if (qs.filter((q) => q.isFree).length < 3) problems.push(`${track}/${subject} : ${qs.filter((q) => q.isFree).length} gratuites`)
+    }
+    expect(problems).toEqual([])
+  })
+})
