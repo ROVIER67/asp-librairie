@@ -53,7 +53,7 @@ src/
 │  ├─ scoring.ts        ★ calcul du score (fonction pure, testée)
 │  ├─ access.ts         ★ règles freemium (fonction pure, testée)
 │  ├─ attempts.ts       ★ démarrer / sauvegarder / corriger / noter (serveur)
-│  ├─ payments/         ★ provider.ts (interface), mock.ts, notchpay.ts, service.ts
+│  ├─ payments/         ★ provider.ts (interface), mock.ts, fapshi.ts, notchpay.ts, service.ts
 │  ├─ data/             ★ repo.ts (interface), memory-repo.ts, supabase-repo.ts, seed-data.ts
 │  ├─ auth/session.ts     connexion par téléphone + mot de passe
 │  ├─ rich-text.ts        formules LaTeX rendues EN HTML CÔTÉ SERVEUR (KaTeX)
@@ -110,12 +110,18 @@ src/
 Tout passe par l'interface `PaymentProvider` (`src/lib/payments/provider.ts`) :
 
 ```ts
-initiate(payment, { plan, callbackUrl })  // déclenche la demande sur le téléphone de l'élève
+initiate(payment, { plan, callbackUrl, returnUrl })  // demande sur le téléphone, ou lien de paiement hébergé (checkoutUrl)
 verify(payment)                           // interroge l'agrégateur : SEULE source de vérité
 parseWebhook(rawBody, headers)            // lit et authentifie le webhook
 ```
 
-**Étapes :**
+**Fapshi (agrégateur retenu, déjà utilisé par les autres applications d'African Scientific Publisher)** : `src/lib/payments/fapshi.ts`.
+- Parcours : `POST /initiate-pay` (montant, `externalId` = id du paiement, `redirectUrl` = `/{langue}/abonnement?paiement=<id>`) → l'élève est redirigé vers la page Fapshi (MTN MoMo ou Orange Money) → au retour, l'écran « Vérification de ton paiement… » interroge `/api/payments/<id>` toutes les 3 s.
+- Le webhook Fapshi (`{ transId, status }`) n'est pas signé : il sert de signal, et le pass n'est activé qu'après `GET /payment-status/<transId>` (statut `SUCCESSFUL`, montant ≥ prix, `externalId` identique).
+- Variables Railway : `PAYMENT_PROVIDER=fapshi`, `FAPSHI_APIUSER`, `FAPSHI_APIKEY` (et `FAPSHI_BASE=https://sandbox.fapshi.com` pour tester en bac à sable).
+- Tableau de bord Fapshi : URL de webhook `https://ton-domaine/api/webhooks/fapshi`.
+
+**Autres agrégateurs :**
 1. Ouvre un compte marchand chez l'agrégateur (NotchPay, CinetPay, Campay ou Monetbil) et récupère les clés du **bac à sable**.
 2. NotchPay : un adaptateur est fourni dans `src/lib/payments/notchpay.ts`. ⚠️ **Il n'a pas été testé contre un compte réel** : la documentation NotchPay n'était pas accessible pendant le développement. Vérifie avec leur documentation les chemins d'API, les valeurs de `channel` (`cm.orange` / `cm.mtn`), les statuts et l'en-tête de signature (`x-notch-signature`). Ensuite, renseigne `PAYMENT_PROVIDER=notchpay`, `NOTCHPAY_PUBLIC_KEY` et `NOTCHPAY_HASH_KEY`.
 3. Autre agrégateur : copie `notchpay.ts`, adapte les 3 méthodes, puis ajoute-le dans `providers` (`src/lib/payments/service.ts`).

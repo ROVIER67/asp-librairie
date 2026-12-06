@@ -10,10 +10,10 @@ export const metadata = { title: 'Abonnement' }
 
 export default async function PricingPage({ params, searchParams }: {
   params: Promise<{ locale: string }>
-  searchParams: Promise<{ raison?: string }>
+  searchParams: Promise<{ raison?: string; paiement?: string }>
 }) {
   const { locale, t } = await resolveLocale(params)
-  const { raison } = await searchParams
+  const { raison, paiement } = await searchParams
   const user = await getCurrentUser()
   const repo = await getRepo()
   const [plans, passes, profile] = await Promise.all([
@@ -51,6 +51,7 @@ export default async function PricingPage({ params, searchParams }: {
             isLoggedIn={!!user}
             isMock={(process.env.PAYMENT_PROVIDER ?? 'mock') === 'mock'}
             planLabels={planLabels}
+            resumePaymentId={user && paiement && /^[0-9a-f-]{36}$/i.test(paiement) ? paiement : undefined}
           />
         )}
       </div>

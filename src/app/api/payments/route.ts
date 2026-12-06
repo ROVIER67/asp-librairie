@@ -7,7 +7,7 @@ import { normalizeCameroonPhone } from '@/lib/phone'
 
 export const POST = handler(async (req: Request) => {
   const user = await requireUser()
-  const body = await readJson<{ planId?: string; phone?: string; operator?: string; idempotencyKey?: string }>(req)
+  const body = await readJson<{ planId?: string; phone?: string; operator?: string; idempotencyKey?: string; locale?: string }>(req)
 
   const plan = body.planId ? await (await getRepo()).getPlan(body.planId) : null
   if (!plan) return jsonError('plan_not_found', 404)
@@ -17,6 +17,6 @@ export const POST = handler(async (req: Request) => {
   const key = String(body.idempotencyKey ?? '')
   if (key.length < 16 || key.length > 100) return jsonError('invalid_idempotency_key', 400)
 
-  const payment = await startPayment({ userId: user.id, plan, phone, operator: body.operator, idempotencyKey: `${user.id}:${key}` })
-  return NextResponse.json({ id: payment.id, status: payment.status, failureReason: payment.failureReason }, { status: 201 })
+  const { payment, checkoutUrl } = await startPayment({ userId: user.id, plan, phone, operator: body.operator, idempotencyKey: `${user.id}:${key}`, locale: body.locale })
+  return NextResponse.json({ id: payment.id, status: payment.status, failureReason: payment.failureReason, checkoutUrl: checkoutUrl ?? null }, { status: 201 })
 })

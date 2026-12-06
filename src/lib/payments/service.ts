@@ -5,10 +5,11 @@ import 'server-only'
 import { getRepo } from '../data/repo'
 import { mockProvider } from './mock'
 import { notchpayProvider } from './notchpay'
+import { fapshiProvider } from './fapshi'
 import type { PaymentProvider } from './provider'
 import type { Operator, Payment, Plan, UserPass } from '../types'
 
-const providers: Record<string, PaymentProvider> = { mock: mockProvider, notchpay: notchpayProvider }
+const providers: Record<string, PaymentProvider> = { mock: mockProvider, notchpay: notchpayProvider, fapshi: fapshiProvider }
 
 export function getProvider(name = process.env.PAYMENT_PROVIDER ?? 'mock'): PaymentProvider {
   const p = providers[name]
@@ -20,15 +21,15 @@ export function getProvider(name = process.env.PAYMENT_PROVIDER ?? 'mock'): Paym
 export const PAYMENT_TTL_MS = 30 * 60_000
 
 export async function startPayment(input: {
-  userId: string; plan: Plan; phone: string; operator: Operator; idempotencyKey: string
-}): Promise<Payment> {
+  userId: string; plan: Plan; phone: string; operator: Operator; idempotencyKey: string; locale?: string
+}): Promise<{ payment: Payment; checkoutUrl?: string }> {
   const repo = await getRepo()
 
   // Double clic / renvoi réseau : on renvoie le même paiement
   const existing = await repo.findPaymentByIdempotencyKey(input.idempotencyKey)
   if (existing) {
     if (existing.userId !== input.userId) throw new Error('idempotency key reused')
-    return existing
+    return { payment: existing }
   }
 
   const provider = getProvider()
@@ -38,16 +39,23 @@ export async function startPayment(input: {
   })
 
   const appUrl = process.env.APP_URL ?? 'http://localhost:3000'
+  const locale = input.locale === 'en' ? 'en' : 'fr'
   try {
-    const r = await provider.initiate(payment, { plan: input.plan, callbackUrl: `${appUrl}/api/webhooks/${provider.name}` })
-    return await repo.updatePayment(payment.id, {
-      providerTxId: r.providerTxId,
-      status: r.status,
-      failureReason: r.status === 'failed' ? (r.message ?? 'initiation_failed') : null,
+    const r = await provider.initiate(payment, {
+      plan: input.plan,
+      callbackUrl: `${appUrl}/api/webhooks/${provider.name}`,
+      returnUrl: `${appUrl}/${locale}/abonnement?paiement=${payment.id}`,
     })
+    if (r.status === 'failed') console.error('[payments] initiate refusé', r.message)
+    const updated = await repo.updatePayment(payment.id, {
+      providerTxId: r.providerTxId || null,
+      status: r.status,
+      failureReason: r.status === 'failed' ? 'initiation_failed' : null,
+    })
+    return { payment: updated, checkoutUrl: r.status === 'pending' ? r.checkoutUrl : undefined }
   } catch (e) {
     console.error('[payments] initiate', e)
-    return repo.updatePayment(payment.id, { status: 'failed', failureReason: 'provider_unreachable' })
+    return { payment: await repo.updatePayment(payment.id, { status: 'failed', failureReason: 'provider_unreachable' }) }
   }
 }
 

@@ -9,6 +9,8 @@ export interface InitiateResult {
   providerTxId: string
   status: 'pending' | 'failed'
   message?: string
+  /** Page de paiement hébergée (Fapshi) vers laquelle rediriger l'élève. */
+  checkoutUrl?: string
 }
 
 export interface VerifyResult {
@@ -28,8 +30,8 @@ export interface WebhookEvent {
 
 export interface PaymentProvider {
   readonly name: string
-  /** Déclenche la demande de paiement sur le téléphone de l'élève. */
-  initiate(payment: Payment, ctx: { plan: Plan; callbackUrl: string }): Promise<InitiateResult>
+  /** Déclenche la demande de paiement (sur le téléphone ou via une page hébergée). */
+  initiate(payment: Payment, ctx: { plan: Plan; callbackUrl: string; returnUrl: string }): Promise<InitiateResult>
   /** Interroge l'agrégateur de serveur à serveur : SEULE source de vérité. */
   verify(payment: Payment): Promise<VerifyResult>
   /** Lit et authentifie un webhook (corps brut + en-têtes). */

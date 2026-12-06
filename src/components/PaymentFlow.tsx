@@ -9,7 +9,7 @@ import Link from 'next/link'
 import { fmt, useI18n } from './I18nProvider'
 import type { Plan } from '@/lib/types'
 
-type Phase = { kind: 'form' } | { kind: 'waiting'; paymentId: string } | { kind: 'success'; endsAt: string | null } | { kind: 'failed'; reason: string } | { kind: 'expired' }
+type Phase = { kind: 'form' } | { kind: 'redirecting' } | { kind: 'waiting'; paymentId: string; resumed?: boolean } | { kind: 'success'; endsAt: string | null } | { kind: 'failed'; reason: string } | { kind: 'expired' }
 
 const POLL_MS = 3000
 const POLL_TIMEOUT_MS = 3 * 60_000
@@ -27,7 +27,7 @@ function guess(d: string): 'mtn' | 'orange' | null {
 }
 
 export function PaymentFlow({
-  plans, defaultPlanId, defaultPhone, isLoggedIn, isMock, planLabels,
+  plans, defaultPlanId, defaultPhone, isLoggedIn, isMock, planLabels, resumePaymentId,
 }: {
   plans: Plan[]
   defaultPlanId: string
@@ -36,12 +36,14 @@ export function PaymentFlow({
   isMock: boolean
   /** Libellés prêts à afficher (prix, durée) calculés côté serveur. */
   planLabels: Record<string, { price: string; duration: string; name: string }>
+  /** Retour de la page de paiement Fapshi (?paiement=id) : on reprend l'attente. */
+  resumePaymentId?: string
 }) {
   const { t, locale } = useI18n()
   const [planId, setPlanId] = useState(defaultPlanId)
   const [phone, setPhone] = useState(defaultPhone)
   const [operator, setOperator] = useState<'orange' | 'mtn'>(guess(normalize(defaultPhone) ?? '') ?? 'mtn')
-  const [phase, setPhase] = useState<Phase>({ kind: 'form' })
+  const [phase, setPhase] = useState<Phase>(resumePaymentId ? { kind: 'waiting', paymentId: resumePaymentId, resumed: true } : { kind: 'form' })
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const idempotencyKey = useRef<string>('')
@@ -67,12 +69,16 @@ export function PaymentFlow({
       const res = await fetch('/api/payments', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ planId, phone: n, operator, idempotencyKey: idempotencyKey.current }),
+        body: JSON.stringify({ planId, phone: n, operator, idempotencyKey: idempotencyKey.current, locale }),
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error)
       if (data.status === 'failed') setPhase({ kind: 'failed', reason: data.failureReason ?? '' })
-      else setPhase({ kind: 'waiting', paymentId: data.id })
+      else if (data.checkoutUrl) {
+        // Page de paiement sécurisée de l'agrégateur (Fapshi) ; retour sur ?paiement=id
+        setPhase({ kind: 'redirecting' })
+        window.location.assign(data.checkoutUrl)
+      } else setPhase({ kind: 'waiting', paymentId: data.id })
     } catch {
       setError(t.common.error)
     } finally {
@@ -101,11 +107,25 @@ export function PaymentFlow({
     return () => { stop = true; clearTimeout(first) }
   }, [phase])
 
-  const reset = () => { idempotencyKey.current = ''; setPhase({ kind: 'form' }) }
+  const reset = () => {
+    idempotencyKey.current = ''
+    setPhase({ kind: 'form' })
+    // Retire ?paiement=… de l'adresse pour ne pas reprendre l'ancien paiement
+    if (resumePaymentId) window.history.replaceState(null, '', window.location.pathname)
+  }
 
   // Ramène l'écran d'attente / de résultat en vue sur mobile
   useEffect(() => { if (phase.kind !== 'form') window.scrollTo({ top: 0, behavior: 'smooth' }) }, [phase.kind])
 
+  if (phase.kind === 'redirecting' || (phase.kind === 'waiting' && phase.resumed)) {
+    return (
+      <div className="card text-center" aria-live="polite">
+        <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-brand-100 border-t-brand-600" />
+        <h2 className="text-xl font-bold">{phase.kind === 'redirecting' ? t.pricing.redirecting : t.pricing.checkingTitle}</h2>
+        {phase.kind === 'waiting' && <p className="mt-2 text-slate-600">{t.pricing.checkingText}</p>}
+      </div>
+    )
+  }
   if (phase.kind === 'waiting') {
     return (
       <div className="card text-center" aria-live="polite">
