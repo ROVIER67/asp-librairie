@@ -35,7 +35,7 @@ type TrackDef = Omit<Track, 'id' | 'position' | 'nameEn' | 'descriptionEn'> & {
 const TRACKS: TrackDef[] = [
   { slug: 'bepc', kind: 'exam', level: 'BEPC', series: null, nameFr: 'BEPC', nameEn: 'BEPC', descriptionFr: 'Brevet d’études du premier cycle (classe de 3e)', nextSessionDate: '2027-05-31',
     programme: [['3e', null]],
-    subjects: [['mathematiques', 4], ['francais', 4], ['anglais', 3], ['histoire-geographie', 2], ['svt', 2], ['physique', 1], ['chimie', 1], ['informatique', 2]] },
+    subjects: [['mathematiques', 4], ['francais', 4], ['anglais', 3], ['histoire-geographie', 2], ['svt', 2], ['physique', 1], ['chimie', 1], ['informatique', 2], ['espagnol', 2], ['allemand', 2]] },
   { slug: 'probatoire-c', kind: 'exam', level: 'PROBATOIRE', series: 'C', nameFr: 'Probatoire C', nameEn: 'Probatoire C', descriptionFr: 'Classe de Première C (mathématiques et sciences physiques)', nextSessionDate: '2027-06-01',
     programme: [['1re', 'C']],
     subjects: [['mathematiques', 5], ['physique', 4], ['chimie', 2], ['svt', 2], ['francais', 2], ['anglais', 2], ['histoire-geographie', 2], ['informatique', 2]] },
@@ -50,7 +50,7 @@ const TRACKS: TrackDef[] = [
     subjects: [['mathematiques', 4], ['physique', 2], ['chimie', 2], ['svt', 5], ['francais', 2], ['philosophie', 2], ['anglais', 2], ['histoire-geographie', 2], ['informatique', 2]] },
   { slug: 'bac-a4', kind: 'exam', level: 'BAC', series: 'A4', nameFr: 'Baccalauréat A4', nameEn: 'Baccalauréat A4', descriptionFr: 'Terminale A4 : lettres, philosophie et langues', nextSessionDate: '2027-06-08',
     programme: [['Tle', 'A']],
-    subjects: [['philosophie', 4], ['francais', 4], ['anglais', 3], ['histoire-geographie', 2], ['mathematiques', 2], ['informatique', 2]] },
+    subjects: [['philosophie', 4], ['francais', 4], ['anglais', 3], ['histoire-geographie', 2], ['mathematiques', 2], ['informatique', 2], ['espagnol', 2], ['allemand', 2]] },
   { slug: 'concours-enam', kind: 'contest', level: 'CONCOURS', series: null, nameFr: 'Concours ENAM', nameEn: 'ENAM entrance exam', descriptionFr: 'École nationale d’administration et de magistrature', nextSessionDate: null,
     programme: [['Tle', 'A'], ['Tle', 'C'], ['Tle', 'D']],
     subjects: [['culture-generale', 3], ['francais', 2]] },
@@ -118,6 +118,17 @@ const SUBJECTS: { slug: string; nameFr: string; nameEn: string; icon: string; us
     ['reseaux-internet', 'Réseaux, Internet et sécurité', 'Networks, Internet & security'],
     ['algorithmique', 'Algorithmique et programmation', 'Algorithms & programming'],
     ['bases-de-donnees', 'Bases de données', 'Databases'] ] },
+  // Langues vivantes 2 : l'élève choisit l'une des deux.
+  { slug: 'espagnol', nameFr: 'Espagnol (LV2)', nameEn: 'Spanish (2nd language)', icon: '🗣️', usesMath: false, chapters: [
+    ['conjugaison', 'Conjugaison', 'Verbs'],
+    ['grammaire', 'Grammaire', 'Grammar'],
+    ['vocabulaire', 'Vocabulaire', 'Vocabulary'],
+    ['civilisation', 'Civilisation hispanique', 'Hispanic culture'] ] },
+  { slug: 'allemand', nameFr: 'Allemand (LV2)', nameEn: 'German (2nd language)', icon: '💬', usesMath: false, chapters: [
+    ['conjugaison', 'Conjugaison', 'Verbs'],
+    ['grammaire', 'Grammaire', 'Grammar'],
+    ['vocabulaire', 'Vocabulaire', 'Vocabulary'],
+    ['civilisation', 'Civilisation germanophone', 'German-speaking culture'] ] },
 ]
 
 // ---------- Questions : voir ./questions/ (un fichier par matière) ----------
