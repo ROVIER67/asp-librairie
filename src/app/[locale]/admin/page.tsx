@@ -7,7 +7,7 @@ import { AdminLockButton, AdminUnlockForm } from '@/components/AdminLock'
 import { getRepo } from '@/lib/data/repo'
 import { formatDateTime, formatXaf } from '@/lib/format'
 import type { AdminPeriodStats } from '@/lib/types'
-import { SUJETS } from '@/lib/sujets'
+import { AdminReviewsSection } from '@/components/AdminReviewsSection'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Administration', robots: { index: false, follow: false } }
@@ -72,10 +72,11 @@ export default async function AdminPage({ params, searchParams }: {
   const paidOnly = payants === '1'
 
   const repo = await getRepo()
-  const [overview, users, payments] = await Promise.all([
+  const [overview, users, payments, reviews] = await Promise.all([
     repo.getAdminOverview(),
     repo.listAdminUsers({ search: q.trim(), paidOnly, limit: 500 }),
     repo.listAdminPayments(100),
+    repo.listSujetReviews(),
   ])
   const totalSold = overview.plans.reduce((a, p) => a + p.count, 0)
   const totalRevenue = overview.plans.reduce((a, p) => a + p.revenue, 0)
@@ -98,17 +99,8 @@ export default async function AdminPage({ params, searchParams }: {
         {PERIODS.map((p) => <PeriodCard key={p.key} label={p.label} s={overview.periods[p.key]} />)}
       </section>
 
-      {/* Épreuves complètes : export Excel pour la relecture par les enseignants */}
-      <section className="card flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-bold">Épreuves complètes</h2>
-          <p className="text-sm text-slate-500">
-            {nf.format(SUJETS.length)} sujets, {nf.format(SUJETS.reduce((a, s) => a + s.exercises.reduce((b, e) => b + e.items.length, 0), 0))} questions.
-            Fichier Excel à faire relire par les enseignants (réponses, barèmes, corrigés, colonnes d’avis à remplir).
-          </p>
-        </div>
-        <a href="/api/admin/export-sujets" download className="btn-primary text-sm">⬇ Export Excel des sujets</a>
-      </section>
+      {/* Épreuves complètes : export Excel et relectures des enseignants */}
+      <AdminReviewsSection reviews={reviews} />
 
       {/* Ventes par pass */}
       <section className="card">

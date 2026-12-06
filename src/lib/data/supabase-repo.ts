@@ -7,9 +7,10 @@ import 'server-only'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { AttemptCompletion, NewAttempt, NewPayment, QuestionFilter, Repo } from './repo'
 import type { Candidate, QuestionHistory } from '../progression'
+import { planReviewUpsert, reviewerKey } from '../sujets/review-plan'
 import type {
   AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan, Profile,
-  Subject, SubjectScore, SujetAttempt, Track, TrackSubject, UserDevice, UserPass, UserSession,
+  Subject, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, Track, TrackSubject, UserDevice, UserPass, UserSession,
 } from '../types'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -28,6 +29,10 @@ function must<T>(res: { data: T | null; error: { message: string } | null }): T 
 }
 
 // ---------- Conversions SQL (snake_case) → types métier ----------
+const toSujetReview = (r: Row): SujetReview => ({
+  id: r.id, sujetSlug: r.sujet_slug, itemId: r.item_id, avis: r.avis, comment: r.comment, correction: r.correction,
+  reviewer: r.reviewer, sourceFile: r.source_file, status: r.status, importedAt: r.imported_at, decidedAt: r.decided_at,
+})
 const toDevice = (r: Row): UserDevice => ({
   userId: r.user_id, deviceId: r.device_id, label: r.label, createdAt: r.created_at, lastSeenAt: r.last_seen_at, revokedAt: r.revoked_at,
 })
@@ -268,6 +273,29 @@ export class SupabaseRepo implements Repo {
     const { count, error } = await this.db.from('sujet_attempts').select('id', { count: 'exact', head: true }).eq('user_id', userId).eq('sujet_slug', sujetSlug)
     if (error) throw new Error(error.message)
     return (count ?? 0) > 0
+  }
+
+  // ---------- Relectures des épreuves complètes ----------
+  async listSujetReviews() {
+    return must(await this.db.from('sujet_reviews').select('*').order('imported_at', { ascending: false }).limit(5000)).map(toSujetReview)
+  }
+  async saveSujetReviews(rows: SujetReviewInput[]) {
+    const existing = await this.listSujetReviews()
+    const { toCreate, toUpdate, unchanged } = planReviewUpsert(existing, rows)
+    const now = new Date().toISOString()
+    const write = [...toCreate, ...toUpdate.map((u) => u.input)].map((r) => ({
+      sujet_slug: r.sujetSlug, item_id: r.itemId, reviewer: r.reviewer, reviewer_key: reviewerKey(r.reviewer), avis: r.avis,
+      comment: r.comment, correction: r.correction, source_file: r.sourceFile, status: 'pending', imported_at: now, decided_at: null,
+    }))
+    for (let i = 0; i < write.length; i += 500) {
+      must(await this.db.from('sujet_reviews').upsert(write.slice(i, i + 500), { onConflict: 'sujet_slug,item_id,reviewer_key' }))
+    }
+    return { created: toCreate.length, updated: toUpdate.length, unchanged }
+  }
+  async setSujetReviewStatus(id: string, status: SujetReviewStatus) {
+    const rows = must(await this.db.from('sujet_reviews')
+      .update({ status, decided_at: status === 'pending' ? null : new Date().toISOString() }).eq('id', id).select('id'))
+    return rows.length > 0
   }
 
   async getActivePasses(userId: string) {

@@ -278,3 +278,25 @@ export interface SujetAttempt {
   maxScore: number | null
   score20: number | null
 }
+
+// ---------- Relectures des épreuves complètes (import Excel des enseignants) ----------
+export type SujetReviewAvis = 'ok' | 'a_corriger' | 'a_discuter'
+/** pending : à examiner ; accepted : à reporter dans les sujets ; rejected : écartée ; applied : reportée. */
+export type SujetReviewStatus = 'pending' | 'accepted' | 'rejected' | 'applied'
+
+export interface SujetReviewInput {
+  sujetSlug: string
+  itemId: string
+  avis: SujetReviewAvis
+  comment: string
+  correction: string
+  reviewer: string
+  sourceFile: string
+}
+
+export interface SujetReview extends SujetReviewInput {
+  id: string
+  status: SujetReviewStatus
+  importedAt: string
+  decidedAt: string | null
+}

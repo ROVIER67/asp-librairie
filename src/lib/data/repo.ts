@@ -7,7 +7,7 @@ import 'server-only'
 import type { Candidate, QuestionHistory } from '../progression'
 import type {
   AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan,
-  Profile, Subject, SubjectScore, SujetAttempt, Track, TrackSubject, UserDevice, UserPass, UserSession,
+  Profile, Subject, SubjectScore, SujetAttempt, Track, TrackSubject, UserDevice, UserPass, UserSession, SujetReview, SujetReviewInput, SujetReviewStatus,
 } from '../types'
 
 export interface QuestionFilter {
@@ -82,6 +82,12 @@ export interface Repo {
   updateSujetAttempt(id: string, patch: Partial<Omit<SujetAttempt, 'id' | 'userId' | 'sujetSlug' | 'startedAt'>>): Promise<SujetAttempt>
   listSujetAttempts(userId: string, limit: number): Promise<SujetAttempt[]>
   hasSujetAttempt(userId: string, sujetSlug: string): Promise<boolean>
+
+  // Relectures des épreuves complètes (import Excel des enseignants)
+  listSujetReviews(): Promise<SujetReview[]>
+  /** Crée ou met à jour (même sujet, question et relecteur) ; un avis modifié repasse « à examiner ». */
+  saveSujetReviews(rows: SujetReviewInput[]): Promise<{ created: number; updated: number; unchanged: number }>
+  setSujetReviewStatus(id: string, status: SujetReviewStatus): Promise<boolean>
 
   // Passes et paiements
   getActivePasses(userId: string): Promise<UserPass[]>

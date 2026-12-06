@@ -7,7 +7,8 @@ import { randomUUID } from 'node:crypto'
 import { buildSeed, type Seed } from './seed-data'
 import { computePassWindow, type AttemptCompletion, type NewAttempt, type NewPayment, type QuestionFilter, type Repo } from './repo'
 import type { Candidate, QuestionHistory } from '../progression'
-import type { AdminOverview, AdminPaymentRow, AdminPeriodStats, AdminUserRow, Attempt, AttemptAnswer, ChapterStat, Payment, Profile, SubjectScore, SujetAttempt, UserPass, UserDevice, UserSession } from '../types'
+import type { AdminOverview, AdminPaymentRow, AdminPeriodStats, AdminUserRow, Attempt, AttemptAnswer, ChapterStat, Payment, Profile, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, UserPass, UserDevice, UserSession } from '../types'
+import { planReviewUpsert } from '../sujets/review-plan'
 
 export interface DemoUser {
   id: string
@@ -28,6 +29,7 @@ interface Store {
   devices: UserDevice[]
   sessions: Map<string, UserSession>
   sujetAttempts: Map<string, SujetAttempt>
+  sujetReviews: SujetReview[]
   visits: { visitorId: string; userId: string | null; path: string; referrer: string | null; createdAt: string }[]
 }
 
@@ -48,6 +50,7 @@ export function memoryStore(): Store {
     sessions: new Map(),
     visits: [],
     sujetAttempts: new Map(),
+    sujetReviews: [],
   }
   return g.__rtemStore
 }
@@ -229,6 +232,29 @@ class MemoryRepo implements Repo {
   }
   async hasSujetAttempt(userId: string, sujetSlug: string) {
     return [...(this.s.sujetAttempts?.values() ?? [])].some((a) => a.userId === userId && a.sujetSlug === sujetSlug)
+  }
+
+  // ---------- Relectures des épreuves complètes ----------
+  async listSujetReviews() {
+    return clone([...(this.s.sujetReviews ?? [])].sort((a, b) => b.importedAt.localeCompare(a.importedAt)))
+  }
+  async saveSujetReviews(rows: SujetReviewInput[]) {
+    this.s.sujetReviews ??= []
+    const { toCreate, toUpdate, unchanged } = planReviewUpsert(this.s.sujetReviews, rows)
+    const now = new Date().toISOString()
+    for (const input of toCreate) this.s.sujetReviews.push({ ...clone(input), id: randomUUID(), status: 'pending', importedAt: now, decidedAt: null })
+    for (const { id, input } of toUpdate) {
+      const i = this.s.sujetReviews.findIndex((r) => r.id === id)
+      this.s.sujetReviews[i] = { ...this.s.sujetReviews[i], ...clone(input), status: 'pending', importedAt: now, decidedAt: null }
+    }
+    return { created: toCreate.length, updated: toUpdate.length, unchanged }
+  }
+  async setSujetReviewStatus(id: string, status: SujetReviewStatus) {
+    const r = this.s.sujetReviews?.find((x) => x.id === id)
+    if (!r) return false
+    r.status = status
+    r.decidedAt = status === 'pending' ? null : new Date().toISOString()
+    return true
   }
 
   async getActivePasses(userId: string) {
