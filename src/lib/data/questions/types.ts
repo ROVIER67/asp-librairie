@@ -1,9 +1,21 @@
 // Format de saisie d'une question (converti en lignes SQL par seed-data.ts).
+export type Classe = '3e' | '1re' | 'Tle'
+export type Serie = 'A' | 'C' | 'D'
+
 export interface QDef {
   subject: string
   chapter: string
-  /** 'college' = BEPC uniquement, 'lycee' = Probatoire/Bac/Concours, 'all' = partout */
-  level: 'college' | 'lycee' | 'all'
+  /**
+   * Classe(s) du programme camerounais où la notion est étudiée ou exigible :
+   * '3e' → BEPC, '1re' → Probatoire, 'Tle' → Baccalauréat (et concours qui recrutent après le Bac).
+   * Un prérequis toujours utile (ex. dérivée d'un polynôme) peut être marqué ['1re', 'Tle'].
+   */
+  classes: Classe[]
+  /**
+   * Séries concernées au lycée. Par défaut : C et D pour les sciences
+   * (mathématiques, physique, chimie, SVT), toutes les séries pour les autres matières.
+   */
+  series?: Serie[]
   /** Énoncé : texte + formules LaTeX entre $…$ */
   stem: string
   /** Propositions (4 conseillées). Elles sont mélangées automatiquement à la génération. */

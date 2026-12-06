@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest'
 import katex from 'katex'
 import { QUESTIONS } from '.'
-import { buildSeed } from '../seed-data'
+import { buildSeed, questionSeries } from '../seed-data'
 
 const seed = buildSeed()
 const label = (i: number) => `#${i} « ${QUESTIONS[i].stem.slice(0, 50)} »`
@@ -22,6 +22,7 @@ describe('banque de questions', () => {
       if (q.correct.some((c) => c < 0 || c >= q.options.length)) errors.push(`${label(i)} : indice de bonne réponse invalide`)
       if (new Set(q.correct).size !== q.correct.length) errors.push(`${label(i)} : bonne réponse en double`)
       if (q.correct.length > 1 && !/plusieurs/i.test(q.stem)) errors.push(`${label(i)} : plusieurs bonnes réponses mais l’énoncé ne le signale pas`)
+      if (!q.classes.length) errors.push(`${label(i)} : aucune classe (3e, 1re, Tle)`)
       if (q.explanation.length < 40) errors.push(`${label(i)} : explication trop courte`)
       const chapter = seed.chapters.find((c) => c.slug === q.chapter && seed.subjects.find((s) => s.id === c.subjectId)?.slug === q.subject)
       if (!chapter) errors.push(`${label(i)} : chapitre « ${q.chapter} » inconnu pour ${q.subject}`)
@@ -65,5 +66,35 @@ describe('banque de questions', () => {
       if (qs.filter((q) => q.isFree).length < 3) problems.push(`${track}/${subject} : ${qs.filter((q) => q.isFree).length} gratuites`)
     }
     expect(problems).toEqual([])
+  })
+
+  // Respect des programmes : chaque examen ne reçoit que les notions de sa classe et de sa série.
+  const inTrack = (slug: string) => {
+    const t = seed.tracks.find((x) => x.slug === slug)!
+    const ids = new Set(seed.questionTracks.filter((x) => x.trackId === t.id).map((x) => x.questionId))
+    return QUESTIONS.filter((_, i) => ids.has(seed.questions[i].id))
+  }
+
+  it('le BEPC ne contient que des notions de 3e', () => {
+    expect(inTrack('bepc').filter((q) => !q.classes.includes('3e')).map((q) => q.stem)).toEqual([])
+  })
+
+  it('le Probatoire ne contient aucune notion de Terminale seule (complexes, logarithme, intégrales…)', () => {
+    for (const slug of ['probatoire-c', 'probatoire-d']) {
+      const qs = inTrack(slug)
+      expect(qs.filter((q) => !q.classes.includes('1re')).map((q) => q.stem)).toEqual([])
+      expect(qs.filter((q) => q.chapter === 'complexes')).toEqual([])
+    }
+  })
+
+  it('le Bac A4 ne reçoit que des mathématiques de la série A', () => {
+    const maths = inTrack('bac-a4').filter((q) => q.subject === 'mathematiques')
+    expect(maths.filter((q) => !questionSeries(q).includes('A')).map((q) => q.stem)).toEqual([])
+    expect(maths.length).toBeGreaterThanOrEqual(10)
+  })
+
+  it('les questions de collège ne sont pas proposées au Bac', () => {
+    expect(inTrack('bac-c').filter((q) => !q.classes.includes('Tle')).map((q) => q.stem)).toEqual([])
+    expect(inTrack('bac-d').filter((q) => !q.classes.includes('Tle')).map((q) => q.stem)).toEqual([])
   })
 })

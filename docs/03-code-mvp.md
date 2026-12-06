@@ -8,7 +8,7 @@ npm run dev          # http://localhost:3000 → redirige vers /fr
 ```
 
 Sans configuration, l'application tourne en **mode démo** :
-- banque de **197 questions corrigées** en mémoire, sur 10 examens et concours ;
+- banque de **230 questions corrigées** en mémoire, sur 10 examens et concours ;
 - comptes et paiements **simulés**. Le paiement est confirmé au bout de 5 secondes, et un numéro qui finit par `000` simule un refus.
 
 Les données de démo sont perdues à chaque redémarrage du serveur.
@@ -133,19 +133,50 @@ parseWebhook(rawBody, headers)            // lit et authentifie le webhook
 ## 7. La banque de questions
 
 ### Ce qui est fourni
-**197 questions** corrigées, avec une explication détaillée pour chacune, dans `src/lib/data/questions/` (un fichier par matière) :
+**230 questions** corrigées, avec une explication détaillée pour chacune, dans `src/lib/data/questions/` (un fichier par matière) :
 
 | Matière | Questions | Chapitres |
 |---|---|---|
-| Mathématiques | 52 | calcul et algèbre, analyse, complexes, suites et probabilités, géométrie |
+| Mathématiques | 68 | calcul et algèbre, analyse, complexes, suites et probabilités, géométrie et trigonométrie (dont 8 questions spécifiques à la Terminale A4) |
 | Physique | 29 | mécanique, électricité, ondes, optique |
 | Chimie | 29 | atome et mole, acides et bases, chimie organique, oxydoréduction |
 | SVT | 27 | cellule, génétique, physiologie et santé, écologie et géologie |
 | Français | 29 | figures de style, grammaire, littérature africaine, méthodologie |
 | Culture générale | 31 | histoire et géographie du Cameroun, institutions, Afrique et monde |
+| Philosophie | 17 | notions et grands auteurs, philosophie africaine (Tempels, Hountondji, Towa, Eboussi Boulaga), épistémologie, méthode |
 
-- Chaque matière de chaque examen compte au moins 13 questions, dont au moins 3 gratuites.
-- Le BEPC a ses propres questions de niveau collège.
+- Chaque matière de chaque examen compte au moins 14 questions, dont au moins 4 gratuites.
+- Les épreuves blanches sont générées automatiquement par lots de 20 questions, avec des points négatifs dans les concours.
+
+### Alignement sur les programmes camerounais
+Chaque question indique la **classe** où la notion est au programme (`classes: ['3e' | '1re' | 'Tle']`) et, au lycée, la **série** (`series: ['A' | 'C' | 'D']`). Par défaut, la série vaut C et D pour les sciences, et toutes les séries pour le français, la culture générale et la philosophie. Chaque examen ne reçoit que les questions de son programme :
+
+| Examen | Programme couvert |
+|---|---|
+| BEPC | classe de 3e |
+| Probatoire C / D | Première C / Première D |
+| Bac C / D / A4 | Terminale C / D / A |
+| Concours Polytechnique | Terminale C (+ Première C) |
+| Concours Médecine | Terminale C et D (+ Première D) |
+| Concours ENS (sciences) | Terminale C et D |
+| Concours ENAM | culture générale et français de niveau lycée |
+
+Conséquences :
+- un candidat au **Probatoire** ne voit ni nombres complexes, ni logarithme, ni intégrales ;
+- le **Bac A4** reçoit des mathématiques propres à la série A (statistiques, pourcentages, dénombrement, suites) et de la **philosophie**, au lieu des mathématiques de série C/D et de la culture générale ;
+- les Bac C et D ont désormais une épreuve de **philosophie** ;
+- les questions de collège ne sont plus proposées au Bac.
+
+Des tests automatiques vérifient ces règles (`npm test`).
+
+⚠️ **Les programmes officiels du MINESEC n'ont pas pu être consultés en ligne pendant la génération.** Le classement par classe et série repose sur la connaissance générale des programmes camerounais (sous-système francophone). Un enseignant doit le valider, en priorité sur ces points :
+- la classe exacte de certaines notions : condensateurs, dénombrement, régulation de la glycémie, synapse ;
+- le contenu des mathématiques de Terminale A4 ;
+- les coefficients : celui des mathématiques au Bac D (4) est confirmé par des sujets d'annales ; les autres sont indicatifs. Pour la philosophie en A4, les sources consultées donnent 2 ou 4.
+
+Pour corriger un classement, il suffit de modifier `classes` ou `series` dans le fichier de la question, puis de lancer `npm test` et `npm run seed:sql`.
+
+**Matières pas encore couvertes** (à ajouter quand vous aurez des questions) : anglais, histoire-géographie et ECM, informatique, et les séries A1, A2, A3, E, F, TI. Le sous-système anglophone (GCE O/A Level) n'est pas couvert non plus. Les épreuves de rédaction (dissertation, contraction de texte, commentaire) ne se corrigent pas par QCM : la plateforme les prépare par des questions de méthode.
 - Les épreuves blanches sont générées automatiquement par lots de 20 questions, avec des points négatifs dans les concours.
 
 ⚠️ **À faire relire par un enseignant avant la mise en ligne.** Les questions ont été rédigées et vérifiées avec soin, mais une erreur reste possible. Les tests automatiques contrôlent la forme, pas l'exactitude.
@@ -154,14 +185,14 @@ parseWebhook(rawBody, headers)            // lit et authentifie le webhook
 Dans le fichier de la matière, par exemple `src/lib/data/questions/physique.ts` :
 
 ```ts
-{ subject: 'physique', chapter: 'electricite', level: 'all', free: true, difficulty: 1,
+{ subject: 'physique', chapter: 'electricite', classes: ['3e', '1re', 'Tle'], free: true, difficulty: 1,
   stem: 'Quelle est la puissance d’un appareil sous $U = 12$ V parcouru par $I = 2$ A ?',
   options: ['$24$ W', '$6$ W', '$14$ W', '$10$ W'],   // la bonne réponse peut être en premier :
   correct: [0],                                       // les propositions sont mélangées automatiquement
   explanation: '$P = U \times I = 12 \times 2 = 24$ W.' },
 ```
 
-- `level` : `college` (BEPC uniquement), `lycee` (Probatoire, Bac, concours) ou `all` (partout).
+- `classes` : classe(s) où la notion est au programme (`3e`, `1re`, `Tle`) ; `series` (facultatif) : séries du lycée concernées (`A`, `C`, `D`).
 - Plusieurs bonnes réponses : `correct: [0, 2]`, et l'énoncé doit contenir « (plusieurs réponses) ».
 - Formules : LaTeX entre `$…$`.
 
@@ -170,7 +201,8 @@ Ensuite, lance `npm test`. Le **contrôle qualité automatique** refuse :
 - un chapitre inconnu ;
 - une formule LaTeX invalide ;
 - un énoncé en double ;
-- une matière d'un examen avec moins de 10 questions ou moins de 3 gratuites.
+- une matière d'un examen avec moins de 10 questions ou moins de 3 gratuites ;
+- une question hors programme : notion de Terminale au Probatoire, de lycée au BEPC, mathématiques de série C/D en A4.
 
 Puis lance `npm run seed:sql` pour régénérer `supabase/seed.sql`.
 
@@ -186,7 +218,7 @@ En production, les questions vivent dans la table `questions` : on peut les impo
 
 ## 8. Ce qui a été vérifié
 
-- 21 tests automatiques (score, points négatifs, chrono, droits d'accès, téléphone, contrôle qualité des 197 questions).
+- 25 tests automatiques (score, points négatifs, chrono, droits d'accès, téléphone, contrôle qualité des 230 questions et respect des programmes par classe et série).
 - Build de production Next.js et TypeScript sans erreur.
 - `0001_init.sql` + `seed.sql` chargés dans PostgreSQL 16 ; activation de pass idempotente et cumul testés en SQL.
 - Parcours complet dans un vrai navigateur, sur un écran de 390 px, en mode démo : landing et mini-quiz, inscription, entraînement avec correction, mini-test chronométré, résultat, mini-test « déjà utilisé », épreuve verrouillée, tableau de bord, paiement refusé puis réussi, épreuve débloquée, version anglaise. Aucune erreur dans la console, aucun débordement horizontal.
@@ -196,7 +228,7 @@ En production, les questions vivent dans la table `questions` : on peut les impo
 
 ## 9. Prochaines étapes conseillées
 1. Brancher Supabase et l'agrégateur en bac à sable, puis refaire le parcours.
-2. Faire relire les 197 questions par des enseignants, puis enrichir la banque (objectif : 100 à 200 questions par matière et par série).
+2. Faire relire les 230 questions par des enseignants, puis enrichir la banque (objectif : 100 à 200 questions par matière et par série).
 3. Back-office de saisie pour le rôle `editor`.
 4. Vérification du numéro par OTP (WhatsApp ou SMS local).
 5. Analytics du tunnel de conversion : landing → mini-quiz → inscription → 1er test → paiement.

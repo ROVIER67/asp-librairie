@@ -11,6 +11,7 @@
 import { createHash } from 'node:crypto'
 import type { Chapter, ExamPaper, FullQuestion, Plan, Subject, Track } from '../types'
 import { QUESTIONS } from './questions'
+import type { Classe, QDef, Serie } from './questions/types'
 
 /** UUID stable dérivé d'une clé (mêmes identifiants en démo et dans seed.sql). */
 export function stableId(key: string): string {
@@ -27,28 +28,40 @@ export function shuffledOrder(n: number, seed: string): number[] {
 type TrackDef = Omit<Track, 'id' | 'position' | 'nameEn' | 'descriptionEn'> & {
   nameEn: string
   subjects: [slug: string, coefficient: number][]
+  /** Programme couvert : classe + série (null = sans série, ex. BEPC). */
+  programme: [Classe, Serie | null][]
 }
 
 const TRACKS: TrackDef[] = [
   { slug: 'bepc', kind: 'exam', level: 'BEPC', series: null, nameFr: 'BEPC', nameEn: 'BEPC', descriptionFr: 'Brevet d’études du premier cycle (classe de 3e)', nextSessionDate: '2027-05-31',
+    programme: [['3e', null]],
     subjects: [['mathematiques', 4], ['francais', 4], ['svt', 2], ['physique', 1], ['chimie', 1]] },
   { slug: 'probatoire-c', kind: 'exam', level: 'PROBATOIRE', series: 'C', nameFr: 'Probatoire C', nameEn: 'Probatoire C', descriptionFr: 'Classe de Première C (mathématiques et sciences physiques)', nextSessionDate: '2027-06-01',
+    programme: [['1re', 'C']],
     subjects: [['mathematiques', 5], ['physique', 4], ['chimie', 2], ['svt', 2], ['francais', 2]] },
   { slug: 'probatoire-d', kind: 'exam', level: 'PROBATOIRE', series: 'D', nameFr: 'Probatoire D', nameEn: 'Probatoire D', descriptionFr: 'Classe de Première D (mathématiques et sciences de la vie)', nextSessionDate: '2027-06-01',
+    programme: [['1re', 'D']],
     subjects: [['mathematiques', 4], ['physique', 2], ['chimie', 2], ['svt', 4], ['francais', 2]] },
   { slug: 'bac-c', kind: 'exam', level: 'BAC', series: 'C', nameFr: 'Baccalauréat C', nameEn: 'Baccalauréat C', descriptionFr: 'Terminale C : mathématiques et sciences physiques', nextSessionDate: '2027-06-08',
-    subjects: [['mathematiques', 7], ['physique', 4], ['chimie', 2], ['svt', 2], ['francais', 2]] },
+    programme: [['Tle', 'C']],
+    subjects: [['mathematiques', 7], ['physique', 4], ['chimie', 2], ['svt', 2], ['francais', 2], ['philosophie', 2]] },
   { slug: 'bac-d', kind: 'exam', level: 'BAC', series: 'D', nameFr: 'Baccalauréat D', nameEn: 'Baccalauréat D', descriptionFr: 'Terminale D : mathématiques et sciences de la vie et de la Terre', nextSessionDate: '2027-06-08',
-    subjects: [['mathematiques', 4], ['physique', 2], ['chimie', 2], ['svt', 5], ['francais', 2]] },
-  { slug: 'bac-a4', kind: 'exam', level: 'BAC', series: 'A4', nameFr: 'Baccalauréat A4', nameEn: 'Baccalauréat A4', descriptionFr: 'Terminale littéraire', nextSessionDate: '2027-06-08',
-    subjects: [['francais', 4], ['culture-generale', 3], ['mathematiques', 1]] },
+    programme: [['Tle', 'D']],
+    subjects: [['mathematiques', 4], ['physique', 2], ['chimie', 2], ['svt', 5], ['francais', 2], ['philosophie', 2]] },
+  { slug: 'bac-a4', kind: 'exam', level: 'BAC', series: 'A4', nameFr: 'Baccalauréat A4', nameEn: 'Baccalauréat A4', descriptionFr: 'Terminale A4 : lettres, philosophie et langues', nextSessionDate: '2027-06-08',
+    programme: [['Tle', 'A']],
+    subjects: [['philosophie', 4], ['francais', 4], ['mathematiques', 2]] },
   { slug: 'concours-enam', kind: 'contest', level: 'CONCOURS', series: null, nameFr: 'Concours ENAM', nameEn: 'ENAM entrance exam', descriptionFr: 'École nationale d’administration et de magistrature', nextSessionDate: null,
+    programme: [['Tle', 'A'], ['Tle', 'C'], ['Tle', 'D']],
     subjects: [['culture-generale', 3], ['francais', 2]] },
   { slug: 'concours-polytechnique', kind: 'contest', level: 'CONCOURS', series: null, nameFr: 'Concours Polytechnique', nameEn: 'Polytechnique entrance exam', descriptionFr: 'École nationale supérieure polytechnique (cycle ingénieur)', nextSessionDate: null,
+    programme: [['Tle', 'C'], ['1re', 'C']],
     subjects: [['mathematiques', 3], ['physique', 2], ['chimie', 1]] },
   { slug: 'concours-medecine', kind: 'contest', level: 'CONCOURS', series: null, nameFr: 'Concours Médecine', nameEn: 'Medicine entrance exam', descriptionFr: 'Facultés de médecine et des sciences biomédicales', nextSessionDate: null,
+    programme: [['Tle', 'D'], ['Tle', 'C'], ['1re', 'D']],
     subjects: [['svt', 3], ['physique', 2], ['chimie', 2]] },
   { slug: 'concours-ens', kind: 'contest', level: 'CONCOURS', series: null, nameFr: 'Concours ENS', nameEn: 'ENS entrance exam', descriptionFr: 'École normale supérieure (filières scientifiques)', nextSessionDate: null,
+    programme: [['Tle', 'C'], ['Tle', 'D']],
     subjects: [['mathematiques', 2], ['physique', 2], ['culture-generale', 1], ['francais', 1]] },
 ]
 
@@ -85,11 +98,30 @@ const SUBJECTS: { slug: string; nameFr: string; nameEn: string; icon: string; us
     ['geographie-cameroun', 'Géographie du Cameroun', 'Geography of Cameroon'],
     ['institutions-economie', 'Institutions et économie', 'Institutions & economy'],
     ['afrique-monde', 'Afrique et monde', 'Africa & the world'] ] },
+  { slug: 'philosophie', nameFr: 'Philosophie', nameEn: 'Philosophy', icon: '🤔', usesMath: false, chapters: [
+    ['notions', 'Notions et grands auteurs', 'Key concepts & thinkers'],
+    ['philosophie-africaine', 'Philosophie africaine', 'African philosophy'],
+    ['epistemologie', 'Science et épistémologie', 'Philosophy of science'],
+    ['methode-philo', 'Dissertation et commentaire', 'Essay & text analysis'] ] },
 ]
 
 // ---------- Questions : voir ./questions/ (un fichier par matière) ----------
 const Q = QUESTIONS
 
+
+const SCIENCES = ['mathematiques', 'physique', 'chimie', 'svt']
+
+/** Séries d'une question (valeur par défaut selon la matière). */
+export function questionSeries(q: QDef): Serie[] {
+  return q.series ?? (SCIENCES.includes(q.subject) ? ['C', 'D'] : ['A', 'C', 'D'])
+}
+
+/** Le programme d'un examen couvre-t-il cette question ? */
+export function coversQuestion(programme: [Classe, Serie | null][], q: QDef): boolean {
+  return programme.some(([classe, serie]) => q.classes.includes(classe) && (serie === null || questionSeries(q).includes(serie)))
+}
+
+export const TRACK_PROGRAMMES: Record<string, [Classe, Serie | null][]> = Object.fromEntries(TRACKS.map((t) => [t.slug, t.programme]))
 
 // ---------- Offres ----------
 const PLANS: Omit<Plan, 'id'>[] = [
@@ -129,7 +161,7 @@ export function buildSeed(): Seed {
     })),
   )
 
-  const tracks: Track[] = TRACKS.map(({ subjects: _s, ...t }, i) => ({ ...t, id: stableId('track:' + t.slug), position: i, descriptionEn: null }))
+  const tracks: Track[] = TRACKS.map(({ subjects: _s, programme: _p, ...t }, i) => ({ ...t, id: stableId('track:' + t.slug), position: i, descriptionEn: null }))
   const trackSubjects = TRACKS.flatMap((t) =>
     t.subjects.map(([slug, coefficient], i) => ({ trackId: stableId('track:' + t.slug), subjectId: subjectId(slug), coefficient, position: i })),
   )
@@ -158,13 +190,12 @@ export function buildSeed(): Seed {
     }
   })
 
-  // Rattachement question → examens, selon le niveau et les matières de l'examen.
+  // Rattachement question → examens : la matière doit être au programme de l'examen,
+  // et la classe/série de la question doit correspondre au programme couvert.
   const questionTracks: Seed['questionTracks'] = []
   Q.forEach((q, qi) => {
     for (const t of TRACKS) {
-      if (!t.subjects.some(([s]) => s === q.subject)) continue
-      const isCollege = t.slug === 'bepc'
-      if (q.level === 'all' || (q.level === 'college') === isCollege) {
+      if (t.subjects.some(([s]) => s === q.subject) && coversQuestion(t.programme, q)) {
         questionTracks.push({ questionId: questions[qi].id, trackId: stableId('track:' + t.slug) })
       }
     }
