@@ -9,6 +9,8 @@ import { fmt, pick } from '@/lib/i18n'
 import { resolveLocale } from '@/lib/page'
 import { daysUntil, formatScore } from '@/lib/format'
 import { StartButton } from '@/components/StartButton'
+import { SujetStartButton } from '@/components/SujetStartButton'
+import { listSujetsForTrack, sujetSummary } from '@/lib/sujets'
 
 export default async function TrackPage({ params }: { params: Promise<{ locale: string; track: string }> }) {
   const { locale, t } = await resolveLocale(params)
@@ -30,6 +32,8 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
     ? new Set((await Promise.all(papers.filter((p) => p.isFree).map(async (p) => ((await repo.hasAttemptOnPaper(user.id, p.id)) ? p.id : null)))).filter(Boolean))
     : new Set<string>()
   const days = track.nextSessionDate ? daysUntil(track.nextSessionDate) : null
+  const sujets = listSujetsForTrack(track.slug).map(sujetSummary)
+  const sujetAttempts = user && sujets.length ? await repo.listSujetAttempts(user.id, 200) : []
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
@@ -49,6 +53,45 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
             </>
           )}
         </p>
+      )}
+
+      {sujets.length > 0 && (
+        <section id="epreuves" className="mt-8 scroll-mt-20">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">📝 {t.sujet.section}</h2>
+          <p className="mt-1 text-sm text-slate-600">{t.sujet.sectionHint}</p>
+          <ul className="mt-3 space-y-3">
+            {sujets.map((sj) => {
+              const mine = sujetAttempts.filter((a) => a.sujetSlug === sj.slug)
+              const open = mine.find((a) => a.status !== 'completed')
+              const best = Math.max(-1, ...mine.filter((a) => a.status === 'completed').map((a) => a.score20 ?? 0))
+              const freeUsed = !hasPass && sj.free && mine.length > 0
+              const locked = !hasPass && !sj.free
+              return (
+                <li key={sj.slug} className="card flex flex-wrap items-center justify-between gap-3 p-4">
+                  <span className="min-w-0">
+                    <span className="block font-semibold">{sj.title}</span>
+                    <span className="text-xs text-slate-500">
+                      {fmt(t.sujet.duration, { n: sj.durationMinutes })} · {fmt(t.sujet.exercises, { n: sj.exerciseCount })} · {fmt(t.sujet.points, { n: sj.totalPoints })}
+                    </span>
+                    {best >= 0 && <span className="block text-xs font-semibold text-brand-700">{fmt(t.sujet.best, { n: formatScore(best, locale) })}</span>}
+                  </span>
+                  <span className="flex items-center gap-2">
+                    {sj.free && !hasPass && !freeUsed && <span className="chip bg-emerald-100 text-emerald-800">{t.common.free}</span>}
+                    {open ? (
+                      <Link href={`/${locale}/epreuve/${open.id}`} className="btn-sun px-4 py-2 text-sm">{open.status === 'to_review' ? t.sujet.finishReview : t.sujet.resume}</Link>
+                    ) : freeUsed ? (
+                      <Link href={`/${locale}/abonnement?raison=free_sujet_used`} className="text-sm font-semibold text-slate-500">🔒 {t.sujet.freeUsed}</Link>
+                    ) : locked ? (
+                      <Link href={`/${locale}/abonnement?raison=sujet_requires_pass`} className="text-sm font-semibold text-slate-500">🔒 {t.sujet.locked}</Link>
+                    ) : (
+                      <SujetStartButton slug={sj.slug} track={track.slug} label={best >= 0 ? t.sujet.retake : t.sujet.start} />
+                    )}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
       )}
 
       <h2 className="mb-3 mt-8 text-sm font-semibold uppercase tracking-wide text-slate-500">{t.track.subjects}</h2>

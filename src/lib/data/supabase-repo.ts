@@ -9,7 +9,7 @@ import type { AttemptCompletion, NewAttempt, NewPayment, QuestionFilter, Repo } 
 import type { Candidate, QuestionHistory } from '../progression'
 import type {
   AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan, Profile,
-  Subject, SubjectScore, Track, TrackSubject, UserDevice, UserPass, UserSession,
+  Subject, SubjectScore, SujetAttempt, Track, TrackSubject, UserDevice, UserPass, UserSession,
 } from '../types'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -58,6 +58,18 @@ const toQuestion = (r: Row): FullQuestion => ({
     .sort((a: Row, b: Row) => a.position - b.position)
     .map((o: Row) => ({ id: o.id, position: o.position, textFr: o.text_fr, textEn: o.text_en, isCorrect: o.is_correct })),
 })
+const toSujetAttempt = (r: Row): SujetAttempt => ({
+  id: r.id, userId: r.user_id, sujetSlug: r.sujet_slug, trackId: r.track_id, status: r.status, startedAt: r.started_at,
+  expiresAt: r.expires_at, submittedAt: r.submitted_at, completedAt: r.completed_at, answers: r.answers ?? {},
+  selfAssessment: r.self_assessment ?? {}, results: r.results, autoScore: num(r.auto_score), selfScore: num(r.self_score),
+  maxScore: num(r.max_score), score20: num(r.score_20),
+})
+const num = (x: unknown) => (x === null || x === undefined ? null : Number(x))
+const SUJET_COLUMNS: Record<string, string> = {
+  trackId: 'track_id', status: 'status', expiresAt: 'expires_at', submittedAt: 'submitted_at', completedAt: 'completed_at',
+  answers: 'answers', selfAssessment: 'self_assessment', results: 'results', autoScore: 'auto_score', selfScore: 'self_score',
+  maxScore: 'max_score', score20: 'score_20',
+}
 const toAttempt = (r: Row): Attempt => ({
   id: r.id, userId: r.user_id, trackId: r.track_id, subjectId: r.subject_id, chapterId: r.chapter_id, paperId: r.paper_id,
   mode: r.mode, status: r.status, questionIds: r.question_ids, usedFreeQuota: r.used_free_quota,
@@ -235,6 +247,29 @@ export class SupabaseRepo implements Repo {
   }
 
   // ---------- Passes et paiements ----------
+  // ---------- Épreuves complètes ----------
+  async createSujetAttempt(a: Pick<SujetAttempt, 'userId' | 'sujetSlug' | 'trackId' | 'expiresAt'>) {
+    return toSujetAttempt(must(await this.db.from('sujet_attempts')
+      .insert({ user_id: a.userId, sujet_slug: a.sujetSlug, track_id: a.trackId, expires_at: a.expiresAt }).select().single()))
+  }
+  async getSujetAttempt(id: string) {
+    const row = must(await this.db.from('sujet_attempts').select('*').eq('id', id).maybeSingle())
+    return row ? toSujetAttempt(row) : null
+  }
+  async updateSujetAttempt(id: string, patch: Partial<SujetAttempt>) {
+    const row: Row = {}
+    for (const [k, v] of Object.entries(patch)) if (SUJET_COLUMNS[k]) row[SUJET_COLUMNS[k]] = v
+    return toSujetAttempt(must(await this.db.from('sujet_attempts').update(row).eq('id', id).select().single()))
+  }
+  async listSujetAttempts(userId: string, limit: number) {
+    return must(await this.db.from('sujet_attempts').select('*').eq('user_id', userId).order('started_at', { ascending: false }).limit(limit)).map(toSujetAttempt)
+  }
+  async hasSujetAttempt(userId: string, sujetSlug: string) {
+    const { count, error } = await this.db.from('sujet_attempts').select('id', { count: 'exact', head: true }).eq('user_id', userId).eq('sujet_slug', sujetSlug)
+    if (error) throw new Error(error.message)
+    return (count ?? 0) > 0
+  }
+
   async getActivePasses(userId: string) {
     return must(await this.db.from('user_passes').select('*').eq('user_id', userId).eq('status', 'active').gt('ends_at', new Date().toISOString()).order('ends_at')).map(toPass)
   }

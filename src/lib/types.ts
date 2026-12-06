@@ -253,3 +253,28 @@ export interface AdminPaymentRow {
   phone: string | null
   failureReason: string | null
 }
+
+// ---------- Épreuves complètes (sujets types) ----------
+export type SujetAttemptStatus = 'in_progress' | 'to_review' | 'completed'
+
+export interface SujetAttempt {
+  id: string
+  userId: string
+  sujetSlug: string
+  trackId: string | null
+  status: SujetAttemptStatus
+  startedAt: string
+  expiresAt: string | null
+  submittedAt: string | null
+  completedAt: string | null
+  /** id de question → texte saisi ou indices cochés */
+  answers: Record<string, string | number[]>
+  /** id de question rédigée → indices des critères du barème cochés par l'élève */
+  selfAssessment: Record<string, number[]>
+  /** id de question → { points, max, verdict } (rempli à la soumission) */
+  results: Record<string, { points: number; max: number; verdict: 'correct' | 'wrong' | 'blank' | 'self' }> | null
+  autoScore: number | null
+  selfScore: number | null
+  maxScore: number | null
+  score20: number | null
+}

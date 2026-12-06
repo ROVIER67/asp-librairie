@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto'
 import { buildSeed, type Seed } from './seed-data'
 import { computePassWindow, type AttemptCompletion, type NewAttempt, type NewPayment, type QuestionFilter, type Repo } from './repo'
 import type { Candidate, QuestionHistory } from '../progression'
-import type { AdminOverview, AdminPaymentRow, AdminPeriodStats, AdminUserRow, Attempt, AttemptAnswer, ChapterStat, Payment, Profile, SubjectScore, UserPass, UserDevice, UserSession } from '../types'
+import type { AdminOverview, AdminPaymentRow, AdminPeriodStats, AdminUserRow, Attempt, AttemptAnswer, ChapterStat, Payment, Profile, SubjectScore, SujetAttempt, UserPass, UserDevice, UserSession } from '../types'
 
 export interface DemoUser {
   id: string
@@ -27,6 +27,7 @@ interface Store {
   passes: UserPass[]
   devices: UserDevice[]
   sessions: Map<string, UserSession>
+  sujetAttempts: Map<string, SujetAttempt>
   visits: { visitorId: string; userId: string | null; path: string; referrer: string | null; createdAt: string }[]
 }
 
@@ -46,6 +47,7 @@ export function memoryStore(): Store {
     devices: [],
     sessions: new Map(),
     visits: [],
+    sujetAttempts: new Map(),
   }
   return g.__rtemStore
 }
@@ -203,6 +205,32 @@ class MemoryRepo implements Repo {
   }
 
   // ---------- Passes et paiements ----------
+  // ---------- Épreuves complètes ----------
+  async createSujetAttempt(a: Pick<SujetAttempt, 'userId' | 'sujetSlug' | 'trackId' | 'expiresAt'>) {
+    const row: SujetAttempt = {
+      ...a, id: randomUUID(), status: 'in_progress', startedAt: new Date().toISOString(), submittedAt: null, completedAt: null,
+      answers: {}, selfAssessment: {}, results: null, autoScore: null, selfScore: null, maxScore: null, score20: null,
+    }
+    this.s.sujetAttempts ??= new Map()
+    this.s.sujetAttempts.set(row.id, row)
+    return clone(row)
+  }
+  async getSujetAttempt(id: string) { return clone(this.s.sujetAttempts?.get(id) ?? null) }
+  async updateSujetAttempt(id: string, patch: Partial<SujetAttempt>) {
+    const cur = this.s.sujetAttempts.get(id)
+    if (!cur) throw new Error('sujet_attempt_not_found')
+    const next = { ...cur, ...clone(patch), id: cur.id, userId: cur.userId, sujetSlug: cur.sujetSlug, startedAt: cur.startedAt }
+    this.s.sujetAttempts.set(id, next)
+    return clone(next)
+  }
+  async listSujetAttempts(userId: string, limit: number) {
+    return clone([...(this.s.sujetAttempts?.values() ?? [])].filter((a) => a.userId === userId)
+      .sort((a, b) => b.startedAt.localeCompare(a.startedAt)).slice(0, limit))
+  }
+  async hasSujetAttempt(userId: string, sujetSlug: string) {
+    return [...(this.s.sujetAttempts?.values() ?? [])].some((a) => a.userId === userId && a.sujetSlug === sujetSlug)
+  }
+
   async getActivePasses(userId: string) {
     const now = Date.now()
     return clone(this.s.passes.filter((p) => p.userId === userId && p.status === 'active' && new Date(p.endsAt).getTime() > now))

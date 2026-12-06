@@ -7,7 +7,7 @@ import 'server-only'
 import type { Candidate, QuestionHistory } from '../progression'
 import type {
   AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan,
-  Profile, Subject, SubjectScore, Track, TrackSubject, UserDevice, UserPass, UserSession,
+  Profile, Subject, SubjectScore, SujetAttempt, Track, TrackSubject, UserDevice, UserPass, UserSession,
 } from '../types'
 
 export interface QuestionFilter {
@@ -75,6 +75,13 @@ export interface Repo {
   listRecentAttempts(userId: string, limit: number): Promise<Attempt[]>
   getChapterStats(userId: string): Promise<ChapterStat[]>
   getSubjectScores(userId: string): Promise<SubjectScore[]>
+
+  // Épreuves complètes
+  createSujetAttempt(a: Pick<SujetAttempt, 'userId' | 'sujetSlug' | 'trackId' | 'expiresAt'>): Promise<SujetAttempt>
+  getSujetAttempt(id: string): Promise<SujetAttempt | null>
+  updateSujetAttempt(id: string, patch: Partial<Omit<SujetAttempt, 'id' | 'userId' | 'sujetSlug' | 'startedAt'>>): Promise<SujetAttempt>
+  listSujetAttempts(userId: string, limit: number): Promise<SujetAttempt[]>
+  hasSujetAttempt(userId: string, sujetSlug: string): Promise<boolean>
 
   // Passes et paiements
   getActivePasses(userId: string): Promise<UserPass[]>

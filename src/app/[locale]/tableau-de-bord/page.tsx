@@ -10,6 +10,7 @@ import { resolveLocale, type LocaleParams } from '@/lib/page'
 import { formatDate, formatDateTime, formatScore } from '@/lib/format'
 import { StartButton } from '@/components/StartButton'
 import { DifficultyBadge } from '@/components/DifficultyBadge'
+import { getSujet } from '@/lib/sujets'
 import { MASTERY_MIN, MASTERY_RATE, MAX_LEVEL, levelsBySubject } from '@/lib/progression'
 
 export const metadata = { title: 'Ma progression', robots: { index: false } }
@@ -29,6 +30,7 @@ export default async function DashboardPage({ params }: { params: LocaleParams }
     repo.getSubjectScores(user.id), repo.listRecentAttempts(user.id, 8), repo.listSubjects(), repo.listTracks(),
     repo.getQuestionHistory(user.id),
   ])
+  const sujetAttempts = await repo.listSujetAttempts(user.id, 10)
   const levels = [...levelsBySubject(history)].sort((a, b) => b[1].level - a[1].level)
   const chapters = await repo.listChapters(subjects.map((s) => s.id))
   const subjectOf = (id: string | null) => subjects.find((s) => s.id === id)
@@ -75,6 +77,28 @@ export default async function DashboardPage({ params }: { params: LocaleParams }
           </>
         )}
       </div>
+
+      {/* Épreuves complètes */}
+      {sujetAttempts.length > 0 && (
+        <section className="card mt-6">
+          <h2 className="mb-3 font-bold">📝 {t.sujet.historyTitle}</h2>
+          <ul className="divide-y divide-slate-100">
+            {sujetAttempts.map((a) => (
+              <li key={a.id}>
+                <Link href={`/${locale}/epreuve/${a.id}`} className="flex items-center justify-between gap-3 py-2.5">
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-medium">{getSujet(a.sujetSlug)?.title ?? a.sujetSlug}</span>
+                    <span className="text-xs text-slate-500">{formatDateTime(a.completedAt ?? a.startedAt, locale)}</span>
+                  </span>
+                  {a.status === 'completed'
+                    ? <span className={`font-bold ${(a.score20 ?? 0) >= 10 ? 'text-brand-700' : 'text-red-600'}`}>{formatScore(a.score20 ?? 0, locale)}/20</span>
+                    : <span className="chip bg-amber-100 text-amber-800">{a.status === 'to_review' ? t.sujet.toReview : t.sujet.inProgress}</span>}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {totalAttempts === 0 ? (
         <div className="card mt-6 text-center">
