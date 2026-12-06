@@ -8,6 +8,7 @@ import { SUJETS } from './index'
 import { SUBJECT_NAMES, TRACK_NAMES } from '../data/seed-data'
 import type { SujetItem } from './types'
 import { expectedAnswer, fmtNum, letter, toleranceLabel } from './labels'
+import { filterLabel, filterSujets, type SujetFilter } from './filter'
 
 export { expectedAnswer, toleranceLabel }
 
@@ -36,7 +37,9 @@ function header(ws: ExcelJS.Worksheet, cols: [string, number][]) {
   row.height = 32
 }
 
-export async function buildSujetsWorkbook(): Promise<Buffer> {
+export async function buildSujetsWorkbook(filter: SujetFilter = {}): Promise<Buffer> {
+  const list = filterSujets(SUJETS, filter)
+  if (!list.length) throw new Error('empty_selection')
   const wb = new ExcelJS.Workbook()
   wb.creator = 'ReussirTonExamenMax'
   wb.created = new Date()
@@ -48,7 +51,7 @@ export async function buildSujetsWorkbook(): Promise<Buffer> {
   const today = new Date().toLocaleDateString('fr-FR', { timeZone: 'Africa/Douala' })
   const lines: [string, Partial<ExcelJS.Font>][] = [
     ['ReussirTonExamenMax – Épreuves complètes : fichier de relecture pour les enseignants', { name: FONT, size: 14, bold: true }],
-    [`African Scientific Publisher – ${SUJETS.length} sujets types inédits (BEPC, Probatoire C/D, Baccalauréat A4/C/D) – export du ${today}`, bold],
+    [`African Scientific Publisher – ${filterLabel(filter)} : ${list.length} sujets types inédits – export du ${today}`, bold],
     ['', font],
     ['Contenu du fichier', bold],
     ['• Onglet « Sommaire » : un sujet par ligne (examen, matière, durée, nombre de questions, total des points, avancement de la relecture).', font],
@@ -90,7 +93,7 @@ export async function buildSujetsWorkbook(): Promise<Buffer> {
   ]
   header(qs, qcols)
   let r = 2
-  for (const s of SUJETS) {
+  for (const s of list) {
     const series = s.tracks.map((t) => TRACK_NAMES[t] ?? t).join(', ')
     for (const ex of s.exercises) {
       for (const it of ex.items) {
@@ -133,7 +136,7 @@ export async function buildSujetsWorkbook(): Promise<Buffer> {
     ['Exercices', 10], ['Questions', 10], ['Total points', 10], ['Questions relues', 10], ['À corriger', 10], ['Avancement', 12],
   ])
   const QA = `Questions!$A$2:$A$${lastQ}`, QJ = `Questions!$J$2:$J$${lastQ}`, QQ = `Questions!$Q$2:$Q$${lastQ}`
-  SUJETS.forEach((s, k) => {
+  list.forEach((s, k) => {
     const i = k + 2
     const row = sum.getRow(i)
     const values: ExcelJS.CellValue[] = [
@@ -153,7 +156,7 @@ export async function buildSujetsWorkbook(): Promise<Buffer> {
     row.getCell(9).numFmt = '0.0#'
     row.getCell(12).numFmt = '0%'
   })
-  const n = SUJETS.length + 1, t = n + 1
+  const n = list.length + 1, t = n + 1
   const total = sum.getRow(t)
   total.getCell(1).value = 'TOTAL'
   for (const col of ['G', 'H', 'J', 'K']) sum.getCell(`${col}${t}`).value = { formula: `SUM(${col}2:${col}${n})` }

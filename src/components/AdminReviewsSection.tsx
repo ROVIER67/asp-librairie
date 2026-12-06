@@ -7,6 +7,8 @@ import { formatDateTime } from '@/lib/format'
 import type { SujetReview, SujetReviewAvis } from '@/lib/types'
 import type { SujetDef, SujetItem } from '@/lib/sujets/types'
 import { ReviewDecision, ReviewImportForm } from './AdminReviews'
+import { ReviewKit, type KitCombo } from './AdminReviewKit'
+import { SUBJECT_NAMES } from '@/lib/data/seed-data'
 
 const nf = new Intl.NumberFormat('fr-FR')
 const AVIS: Record<SujetReviewAvis, { label: string; className: string }> = {
@@ -14,6 +16,20 @@ const AVIS: Record<SujetReviewAvis, { label: string; className: string }> = {
   a_corriger: { label: 'À corriger', className: 'bg-red-100 text-red-800' },
   a_discuter: { label: 'À discuter', className: 'bg-amber-100 text-amber-800' },
 }
+
+const EXAM_ORDER = ['BEPC', 'Probatoire', 'Baccalauréat']
+const exams = [...new Set(SUJETS.map((s) => s.exam as string))].sort((a, b) => (EXAM_ORDER.indexOf(a) + 1 || 99) - (EXAM_ORDER.indexOf(b) + 1 || 99))
+const combos: KitCombo[] = (() => {
+  const m = new Map<string, KitCombo>()
+  for (const s of SUJETS) {
+    const k = `${s.exam}|${s.subject}`
+    const c = m.get(k) ?? { exam: s.exam, subject: s.subject, subjectName: SUBJECT_NAMES[s.subject] ?? s.subject, sujets: 0, questions: 0 }
+    c.sujets++
+    c.questions += s.exercises.reduce((a, e) => a + e.items.length, 0)
+    m.set(k, c)
+  }
+  return [...m.values()]
+})()
 
 const lookup = new Map<string, { sujet: SujetDef; item: SujetItem; exercise: string }>()
 for (const s of SUJETS) for (const ex of s.exercises) for (const it of ex.items) lookup.set(`${s.slug}|${it.id}`, { sujet: s, item: it, exercise: ex.title })
@@ -82,7 +98,15 @@ export function AdminReviewsSection({ reviews }: { reviews: SujetReview[] }) {
             Fichier Excel à faire relire par les enseignants (réponses, barèmes, corrigés, colonnes d’avis à remplir).
           </p>
         </div>
-        <a href="/api/admin/export-sujets" download className="btn-primary text-sm">⬇ Export Excel des sujets</a>
+        <a href="/api/admin/export-sujets" download className="btn border border-slate-300 bg-white text-sm">⬇ Tout exporter</a>
+      </div>
+
+      <div className="border-t border-slate-100 pt-4">
+        <h3 className="font-semibold">Kit enseignants : test pilote</h3>
+        <p className="mb-3 text-sm text-slate-500">
+          Envoie à chaque enseignant uniquement sa matière : un fichier plus court est relu plus vite et mieux.
+        </p>
+        <ReviewKit combos={combos} exams={exams} />
       </div>
 
       <div className="border-t border-slate-100 pt-4">
