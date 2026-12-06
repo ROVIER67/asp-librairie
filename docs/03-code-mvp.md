@@ -269,6 +269,7 @@ En production, les questions vivent dans la table `questions` : on peut les impo
 
 - Adresse : `/fr/admin` (bouton **Admin** dans l'en-tête). Visible uniquement par les comptes dont `profiles.role = 'admin'` ; les autres reçoivent une page 404.
 - Donner l'accès à un compte : `update profiles set role = 'admin' where phone = '+2376XXXXXXXX';` (éditeur SQL Supabase). En mode démo, la variable `ADMIN_PHONES` (numéros séparés par des virgules) fait le même effet.
+- Deuxième verrou : mot de passe d'administration `ADMIN_PASSWORD` (variable Railway, 8 caractères minimum). Demandé à chaque ouverture, valable 30 minutes sur l'appareil (cookie signé), bouton « Verrouiller », blocage 15 minutes après 5 erreurs. Sans cette variable, l'administration reste fermée. Changer la variable ferme tous les accès ouverts.
 - Contenu : visiteurs uniques et pages vues, inscriptions (avec taux), paiements et recettes (aujourd'hui, 7 jours, 30 jours, total), ventes par pass, liste des inscrits (nom, téléphone, lien WhatsApp, pass achetés, total payé, fin du pass, dernière visite) avec recherche et filtre « payants seulement », derniers paiements avec statut.
 - Visites : `src/components/VisitTracker.tsx` envoie chaque page ouverte à `/api/track` (table `site_visits`). Comptées depuis le navigateur, donc sans les robots ni les aperçus de lien WhatsApp ; les visites des administrateurs sont ignorées.
 - Sécurité : les fonctions SQL `admin_overview`, `admin_users`, `admin_payments` (migration `0003_admin.sql`) ne sont exécutables que par la clé service_role.

@@ -2,7 +2,8 @@
 // Réservé aux comptes au rôle « admin » ; tout autre visiteur voit une page 404.
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { getAdminUser } from '@/lib/admin'
+import { adminPasswordConfigured, getAdminUser, isAdminUnlocked } from '@/lib/admin'
+import { AdminLockButton, AdminUnlockForm } from '@/components/AdminLock'
 import { getRepo } from '@/lib/data/repo'
 import { formatDateTime, formatXaf } from '@/lib/format'
 import type { AdminPeriodStats } from '@/lib/types'
@@ -61,7 +62,11 @@ export default async function AdminPage({ params, searchParams }: {
   searchParams: Promise<{ q?: string; payants?: string }>
 }) {
   const { locale } = await params
-  if (!(await getAdminUser())) notFound()
+  const admin = await getAdminUser()
+  if (!admin) notFound()
+  if (!(await isAdminUnlocked(admin.id))) {
+    return <div className="px-4 py-16"><AdminUnlockForm configured={adminPasswordConfigured()} /></div>
+  }
   const { q = '', payants } = await searchParams
   const paidOnly = payants === '1'
 
@@ -81,7 +86,10 @@ export default async function AdminPage({ params, searchParams }: {
           <h1 className="text-2xl font-bold sm:text-3xl">Administration</h1>
           <p className="text-sm text-slate-500">Heures du Cameroun · vos propres visites ne sont pas comptées</p>
         </div>
-        <Link href={`/${locale}/admin`} className="btn-ghost text-sm">↻ Actualiser</Link>
+        <div className="flex gap-2">
+          <Link href={`/${locale}/admin`} className="btn-ghost text-sm">↻ Actualiser</Link>
+          <AdminLockButton />
+        </div>
       </div>
 
       {/* Chiffres clés */}
