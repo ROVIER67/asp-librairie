@@ -281,6 +281,14 @@ export const en: Dict = {
   },
   footer: {
     rights: 'ReussirTonExamenMax. All rights reserved.',
+    terms: 'Terms',
+    privacy: 'Privacy',
+    refund: 'Refunds',
+    signupLegal: 'By creating an account, you accept the {terms} and the {privacy}.',
+    termsLink: 'terms and conditions',
+    privacyLink: 'privacy policy',
+    payLegal: 'By paying, you accept the {terms} and the {refund}.',
+    refundLink: 'refund policy',
   },
   errors: {
     no_questions: 'No questions yet for this selection. Try another subject.',

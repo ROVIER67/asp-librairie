@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { fmt, useI18n } from './I18nProvider'
+import { LegalConsent } from './LegalConsent'
 import type { Plan } from '@/lib/types'
 
 type Phase = { kind: 'form' } | { kind: 'redirecting' } | { kind: 'waiting'; paymentId: string; resumed?: boolean } | { kind: 'success'; endsAt: string | null } | { kind: 'failed'; reason: string } | { kind: 'expired' }
@@ -198,7 +199,10 @@ export function PaymentFlow({
         </label>
         {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
         {isLoggedIn ? (
-          <button className="btn-primary w-full text-lg" disabled={busy}>{busy ? '…' : fmt(t.pricing.pay, { price: label.price })}</button>
+          <>
+            <button className="btn-primary w-full text-lg" disabled={busy}>{busy ? '…' : fmt(t.pricing.pay, { price: label.price })}</button>
+            <LegalConsent kind="pay" />
+          </>
         ) : (
           <Link href={`/${locale}/inscription?next=/${locale}/abonnement`} className="btn-primary w-full">{t.pricing.loginToPay}</Link>
         )}

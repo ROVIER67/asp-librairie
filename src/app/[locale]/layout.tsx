@@ -44,9 +44,12 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <footer className="mt-16 border-t border-slate-200 bg-white">
             <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-slate-500">
               <span>© {new Date().getFullYear()} African Scientific Publisher · {t.footer.rights}</span>
-              <span className="flex gap-4">
+              <span className="flex flex-wrap gap-x-4 gap-y-2">
                 <Link href={`/${locale}/examens`}>{t.nav.exams}</Link>
                 <Link href={`/${locale}/abonnement`}>{t.nav.pricing}</Link>
+                <Link href={`/${locale}/conditions`}>{t.footer.terms}</Link>
+                <Link href={`/${locale}/confidentialite`}>{t.footer.privacy}</Link>
+                <Link href={`/${locale}/remboursement`}>{t.footer.refund}</Link>
               </span>
             </div>
           </footer>

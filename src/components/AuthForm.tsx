@@ -3,6 +3,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useI18n } from './I18nProvider'
+import { LegalConsent } from './LegalConsent'
 
 export function AuthForm({ kind, next }: { kind: 'login' | 'signup'; next: string }) {
   const { t, locale } = useI18n()
@@ -90,6 +91,7 @@ export function AuthForm({ kind, next }: { kind: 'login' | 'signup'; next: strin
         </div>
       )}
       <button className="btn-primary w-full" disabled={busy}>{busy ? '…' : isSignup ? t.auth.submitSignup : t.auth.submitLogin}</button>
+      {isSignup && <LegalConsent kind="signup" />}
       <p className="text-center text-sm text-slate-600">
         {isSignup ? t.auth.hasAccount : t.auth.noAccount}{' '}
         <Link className="font-semibold text-brand-700" href={`/${locale}/${other}?next=${encodeURIComponent(next)}`}>

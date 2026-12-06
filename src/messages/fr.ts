@@ -280,6 +280,14 @@ export const fr = {
   },
   footer: {
     rights: 'ReussirTonExamenMax. Tous droits réservés.',
+    terms: 'Conditions générales',
+    privacy: 'Confidentialité',
+    refund: 'Remboursement',
+    signupLegal: 'En créant ton compte, tu acceptes les {terms} et la {privacy}.',
+    termsLink: 'conditions générales',
+    privacyLink: 'politique de confidentialité',
+    payLegal: 'En payant, tu acceptes les {terms} et la {refund}.',
+    refundLink: 'politique de remboursement',
   },
   errors: {
     no_questions: 'Pas encore de questions pour cette sélection. Essaie une autre matière.',
