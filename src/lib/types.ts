@@ -196,3 +196,23 @@ export interface SubjectScore {
   avgScore20: number
   bestScore20: number
 }
+
+// ---------- Appareils et sessions (anti-partage de compte) ----------
+export interface UserDevice {
+  userId: string
+  deviceId: string
+  label: string | null
+  createdAt: string
+  lastSeenAt: string
+  revokedAt: string | null
+}
+
+export interface UserSession {
+  id: string
+  userId: string
+  deviceId: string
+  createdAt: string
+  revokedAt: string | null
+  /** 'replaced' = une connexion plus récente l'a remplacée ; 'logout' ; 'device_removed' */
+  revokedReason: string | null
+}

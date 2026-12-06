@@ -152,8 +152,8 @@ export const TRACK_PROGRAMMES: Record<string, [Classe, Serie | null][]> = Object
 // ---------- Offres ----------
 const PLANS: Omit<Plan, 'id'>[] = [
   { code: 'WEEK', nameFr: 'Pass Semaine', nameEn: 'Weekly pass', descriptionFr: 'Idéal pour tester ou réviser un chapitre', priceXaf: 500, durationDays: 7, fixedEndDate: null, trackId: null, isHighlighted: false, position: 1 },
-  { code: 'MONTH', nameFr: 'Pass Mois', nameEn: 'Monthly pass', descriptionFr: 'Le plus choisi pour progresser régulièrement', priceXaf: 1500, durationDays: 30, fixedEndDate: null, trackId: null, isHighlighted: true, position: 2 },
-  { code: 'SESSION_2027', nameFr: 'Pass Session 2027', nameEn: '2027 session pass', descriptionFr: 'Accès illimité jusqu’à la fin des examens 2027', priceXaf: 5000, durationDays: null, fixedEndDate: '2027-07-31', trackId: null, isHighlighted: false, position: 3 },
+  { code: 'MONTH', nameFr: 'Pass Mois', nameEn: 'Monthly pass', descriptionFr: 'Le plus choisi pour progresser régulièrement', priceXaf: 2000, durationDays: 30, fixedEndDate: null, trackId: null, isHighlighted: true, position: 2 },
+  { code: 'SESSION_2027', nameFr: 'Pass Session 2027', nameEn: '2027 session pass', descriptionFr: 'Accès illimité jusqu’à la fin des examens 2027', priceXaf: 8000, durationDays: null, fixedEndDate: '2027-07-31', trackId: null, isHighlighted: false, position: 3 },
 ]
 
 // =====================================================================

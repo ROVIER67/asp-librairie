@@ -9,19 +9,30 @@ export function AuthForm({ kind, next }: { kind: 'login' | 'signup'; next: strin
   const router = useRouter()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // Compte déjà lié à un autre appareil : proposition de remplacement
+  const [deviceLimit, setDeviceLimit] = useState<{ canReplace: boolean; nextReplaceAt: string | null; fields: Record<string, FormDataEntryValue> } | null>(null)
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    await send(Object.fromEntries(new FormData(e.currentTarget)))
+  }
+
+  async function send(fields: Record<string, FormDataEntryValue>, replaceDevice = false) {
     setBusy(true)
     setError(null)
-    const form = new FormData(e.currentTarget)
+    setDeviceLimit(null)
     try {
       const res = await fetch(`/api/auth/${kind}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(form)),
+        body: JSON.stringify({ ...fields, replaceDevice }),
       })
       const data = await res.json().catch(() => ({}))
+      if (data.error === 'device_limit') {
+        setDeviceLimit({ canReplace: !!data.canReplace, nextReplaceAt: data.nextReplaceAt ?? null, fields })
+        setBusy(false)
+        return
+      }
       if (!res.ok) {
         const key = data.error as keyof typeof t.auth.errors
         setError(t.auth.errors[key] ?? t.common.error)
@@ -59,6 +70,22 @@ export function AuthForm({ kind, next }: { kind: 'login' | 'signup'; next: strin
         {isSignup && <span className="mt-1 block text-xs text-slate-500">{t.auth.passwordHint}</span>}
       </label>
       {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">{error}</p>}
+      {deviceLimit && (
+        <div className="space-y-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900" role="alert">
+          <p className="font-semibold">{t.auth.deviceLimitTitle}</p>
+          <p>{t.auth.deviceLimitText}</p>
+          {deviceLimit.canReplace ? (
+            <>
+              <p>{t.auth.deviceReplaceWarning}</p>
+              <button type="button" className="btn-ghost w-full" disabled={busy} onClick={() => send(deviceLimit.fields, true)}>
+                {t.auth.deviceReplace}
+              </button>
+            </>
+          ) : (
+            <p>{t.auth.deviceReplaceLater.replace('{date}', new Date(deviceLimit.nextReplaceAt!).toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}</p>
+          )}
+        </div>
+      )}
       <button className="btn-primary w-full" disabled={busy}>{busy ? '…' : isSignup ? t.auth.submitSignup : t.auth.submitLogin}</button>
       <p className="text-center text-sm text-slate-600">
         {isSignup ? t.auth.hasAccount : t.auth.noAccount}{' '}

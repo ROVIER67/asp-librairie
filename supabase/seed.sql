@@ -5409,8 +5409,8 @@ on conflict do nothing;
 
 insert into plans (id, code, name_fr, name_en, description_fr, price_xaf, duration_days, fixed_end_date, track_id, is_highlighted, position) values
   ('670e9108-60c3-5d30-a73c-aefed06d1abb', 'WEEK', 'Pass Semaine', 'Weekly pass', 'Idéal pour tester ou réviser un chapitre', 500, 7, null, null, false, 1),
-  ('9dec35fc-9221-567e-a6b6-36b13e8c9017', 'MONTH', 'Pass Mois', 'Monthly pass', 'Le plus choisi pour progresser régulièrement', 1500, 30, null, null, true, 2),
-  ('b3f611d2-8f25-5397-a520-3bbb6ae71b2f', 'SESSION_2027', 'Pass Session 2027', '2027 session pass', 'Accès illimité jusqu’à la fin des examens 2027', 5000, null, '2027-07-31', null, false, 3)
+  ('9dec35fc-9221-567e-a6b6-36b13e8c9017', 'MONTH', 'Pass Mois', 'Monthly pass', 'Le plus choisi pour progresser régulièrement', 2000, 30, null, null, true, 2),
+  ('b3f611d2-8f25-5397-a520-3bbb6ae71b2f', 'SESSION_2027', 'Pass Session 2027', '2027 session pass', 'Accès illimité jusqu’à la fin des examens 2027', 8000, null, '2027-07-31', null, false, 3)
 on conflict do nothing;
 
 commit;

@@ -6,7 +6,7 @@ import 'server-only'
 import { randomUUID } from 'node:crypto'
 import { buildSeed, type Seed } from './seed-data'
 import { computePassWindow, type AttemptCompletion, type NewAttempt, type NewPayment, type QuestionFilter, type Repo } from './repo'
-import type { Attempt, AttemptAnswer, ChapterStat, Payment, Profile, SubjectScore, UserPass } from '../types'
+import type { Attempt, AttemptAnswer, ChapterStat, Payment, Profile, SubjectScore, UserPass, UserDevice, UserSession } from '../types'
 
 export interface DemoUser {
   id: string
@@ -24,6 +24,8 @@ interface Store {
   payments: Map<string, Payment>
   paymentEvents: Set<string>
   passes: UserPass[]
+  devices: UserDevice[]
+  sessions: Map<string, UserSession>
 }
 
 // Conservé sur globalThis pour survivre au rechargement à chaud en développement.
@@ -39,6 +41,8 @@ export function memoryStore(): Store {
     payments: new Map(),
     paymentEvents: new Set(),
     passes: [],
+    devices: [],
+    sessions: new Map(),
   }
   return g.__rtemStore
 }
@@ -224,6 +228,34 @@ class MemoryRepo implements Repo {
     }
     this.s.passes.push(pass)
     return clone(pass)
+  }
+
+  // ---------- Appareils et sessions ----------
+  async listDevices(userId: string) { return clone(this.s.devices.filter((d) => d.userId === userId)) }
+  async addDevice(userId: string, deviceId: string, label: string) {
+    const now = new Date().toISOString()
+    this.s.devices.push({ userId, deviceId, label, createdAt: now, lastSeenAt: now, revokedAt: null })
+  }
+  async touchDevice(userId: string, deviceId: string) {
+    const d = this.s.devices.find((x) => x.userId === userId && x.deviceId === deviceId && !x.revokedAt)
+    if (d) d.lastSeenAt = new Date().toISOString()
+  }
+  async revokeDevices(userId: string, deviceIds: string[]) {
+    const now = new Date().toISOString()
+    for (const d of this.s.devices) if (d.userId === userId && deviceIds.includes(d.deviceId) && !d.revokedAt) d.revokedAt = now
+    for (const x of this.s.sessions.values()) if (x.userId === userId && deviceIds.includes(x.deviceId) && !x.revokedAt) { x.revokedAt = now; x.revokedReason = 'device_removed' }
+  }
+  async createSession(userId: string, deviceId: string) {
+    const now = new Date().toISOString()
+    for (const x of this.s.sessions.values()) if (x.userId === userId && !x.revokedAt) { x.revokedAt = now; x.revokedReason = 'replaced' }
+    const session: UserSession = { id: randomUUID(), userId, deviceId, createdAt: now, revokedAt: null, revokedReason: null }
+    this.s.sessions.set(session.id, session)
+    return clone(session)
+  }
+  async getSession(id: string) { const x = this.s.sessions.get(id); return x ? clone(x) : null }
+  async revokeSession(id: string, reason: string) {
+    const x = this.s.sessions.get(id)
+    if (x && !x.revokedAt) { x.revokedAt = new Date().toISOString(); x.revokedReason = reason }
   }
 }
 

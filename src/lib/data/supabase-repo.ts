@@ -8,7 +8,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { AttemptCompletion, NewAttempt, NewPayment, QuestionFilter, Repo } from './repo'
 import type {
   Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan, Profile,
-  Subject, SubjectScore, Track, TrackSubject, UserPass,
+  Subject, SubjectScore, Track, TrackSubject, UserDevice, UserPass, UserSession,
 } from '../types'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -27,6 +27,12 @@ function must<T>(res: { data: T | null; error: { message: string } | null }): T 
 }
 
 // ---------- Conversions SQL (snake_case) → types métier ----------
+const toDevice = (r: Row): UserDevice => ({
+  userId: r.user_id, deviceId: r.device_id, label: r.label, createdAt: r.created_at, lastSeenAt: r.last_seen_at, revokedAt: r.revoked_at,
+})
+const toSession = (r: Row): UserSession => ({
+  id: r.id, userId: r.user_id, deviceId: r.device_id, createdAt: r.created_at, revokedAt: r.revoked_at, revokedReason: r.revoked_reason,
+})
 const toTrack = (r: Row): Track => ({
   id: r.id, slug: r.slug, kind: r.kind, level: r.level, series: r.series, nameFr: r.name_fr, nameEn: r.name_en,
   descriptionFr: r.description_fr, descriptionEn: r.description_en, nextSessionDate: r.next_session_date, position: r.position,
@@ -267,5 +273,33 @@ export class SupabaseRepo implements Repo {
     // Transaction + verrou de ligne dans la fonction SQL (voir 0001_init.sql)
     const passId = must(await this.db.rpc('activate_pass_from_payment', { p_payment_id: paymentId })) as string
     return toPass(must(await this.db.from('user_passes').select('*').eq('id', passId).single()))
+  }
+
+  // ---------- Appareils et sessions ----------
+  async listDevices(userId: string) {
+    return must(await this.db.from('user_devices').select('*').eq('user_id', userId)).map(toDevice)
+  }
+  async addDevice(userId: string, deviceId: string, label: string) {
+    must(await this.db.from('user_devices').upsert({ user_id: userId, device_id: deviceId, label, last_seen_at: new Date().toISOString(), revoked_at: null }))
+  }
+  async touchDevice(userId: string, deviceId: string) {
+    must(await this.db.from('user_devices').update({ last_seen_at: new Date().toISOString() }).eq('user_id', userId).eq('device_id', deviceId))
+  }
+  async revokeDevices(userId: string, deviceIds: string[]) {
+    if (!deviceIds.length) return
+    const now = new Date().toISOString()
+    must(await this.db.from('user_devices').update({ revoked_at: now }).eq('user_id', userId).in('device_id', deviceIds).is('revoked_at', null))
+    must(await this.db.from('user_sessions').update({ revoked_at: now, revoked_reason: 'device_removed' }).eq('user_id', userId).in('device_id', deviceIds).is('revoked_at', null))
+  }
+  async createSession(userId: string, deviceId: string) {
+    must(await this.db.from('user_sessions').update({ revoked_at: new Date().toISOString(), revoked_reason: 'replaced' }).eq('user_id', userId).is('revoked_at', null))
+    return toSession(must(await this.db.from('user_sessions').insert({ user_id: userId, device_id: deviceId }).select('*').single()))
+  }
+  async getSession(id: string) {
+    const r = must(await this.db.from('user_sessions').select('*').eq('id', id).maybeSingle<Row>())
+    return r ? toSession(r) : null
+  }
+  async revokeSession(id: string, reason: string) {
+    must(await this.db.from('user_sessions').update({ revoked_at: new Date().toISOString(), revoked_reason: reason }).eq('id', id).is('revoked_at', null))
   }
 }

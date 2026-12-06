@@ -115,7 +115,7 @@ de fournisseur ou en ajouter un deuxième (secours) sans toucher au reste du cod
 
 ### 5.2 Flux de paiement
 ```
-1. L'utilisateur choisit un pass (ex. « Pass Mois — 1 500 FCFA ») et saisit son numéro MoMo/OM
+1. L'utilisateur choisit un pass (ex. « Pass Mois — 2 000 FCFA ») et saisit son numéro MoMo/OM
 2. POST /api/payments  → crée payments(status = 'pending', idempotency_key)
                        → provider.initiate()  → l'utilisateur reçoit une demande de validation sur son téléphone
 3. L'écran affiche « Valide le paiement sur ton téléphone (code PIN) » et
@@ -141,8 +141,8 @@ de fournisseur ou en ajouter un deuxième (secours) sans toucher au reste du cod
 |---|---|---|
 | Gratuit | 0 | 10 questions par jour + 1 mini-test par matière |
 | Semaine | 500 FCFA | 7 jours |
-| Mois | 1 500 FCFA | 30 jours |
-| Session d'examen | 5 000 FCFA | jusqu'à la fin de la session officielle |
+| Mois | 2 000 FCFA | 30 jours |
+| Session d'examen | 8 000 FCFA | jusqu'à la fin de la session officielle |
 
 Les petits montants (≤ 500 FCFA) convertissent bien en Mobile Money : ils servent de porte d'entrée.
 

@@ -130,6 +130,22 @@ parseWebhook(rawBody, headers)            // lit et authentifie le webhook
 - les passes se cumulent (un nouveau pass commence à la fin de l'actuel) ;
 - les webhooks perdus sont rattrapés par la tâche planifiée.
 
+## 6 bis. Empêcher le partage de compte
+
+Un élève ne peut pas « prêter » son compte payant à un ami :
+
+| Règle | Effet |
+|---|---|
+| **Un seul appareil par compte** (`MAX_DEVICES=1`) | Chaque navigateur reçoit un identifiant aléatoire (cookie `rtem_device`, 2 ans). Une connexion depuis un autre appareil est refusée. Effacer ses cookies ne sert à rien : l'appareil est alors vu comme un nouvel appareil. |
+| **Changement d'appareil limité** (`DEVICE_REPLACE_COOLDOWN_DAYS=30`) | Un élève qui change de téléphone peut remplacer lui-même son ancien appareil, mais au plus une fois tous les 30 jours. Prêter son compte bloquerait donc son propre téléphone pendant un mois. |
+| **Une seule connexion à la fois** | Chaque connexion ferme les sessions précédentes du compte (cookie `rtem_sid`, table `user_sessions`). La personne déconnectée voit un message qui l'explique. |
+
+- Code : `src/lib/auth/devices.ts` (règles, testées dans `devices.test.ts`) et `src/lib/auth/session.ts`.
+- Tables : `supabase/migrations/0002_devices.sql`.
+- **Support** (téléphone perdu ou volé) : dans Supabase, mettre `revoked_at = now()` sur l'appareil de l'élève dans `user_devices`. Il pourra alors se connecter sur son nouveau téléphone.
+- Pour autoriser deux appareils (par exemple un téléphone et un ordinateur), passer `MAX_DEVICES=2`.
+- **Limite** : un élève peut toujours montrer son écran ou donner son téléphone. Aucune application web ne peut l'empêcher. Le prix modéré des passes reste le meilleur argument.
+
 ## 7. La banque de questions
 
 ### Ce qui est fourni

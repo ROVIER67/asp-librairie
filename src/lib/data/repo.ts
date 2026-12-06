@@ -6,7 +6,7 @@
 import 'server-only'
 import type {
   Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan,
-  Profile, Subject, SubjectScore, Track, TrackSubject, UserPass,
+  Profile, Subject, SubjectScore, Track, TrackSubject, UserDevice, UserPass, UserSession,
 } from '../types'
 
 export interface QuestionFilter {
@@ -84,6 +84,17 @@ export interface Repo {
   recordPaymentEvent(e: { provider: string; providerEventId: string; paymentId: string | null; signatureValid: boolean; payload: unknown }): Promise<boolean>
   /** Idempotent : un paiement n'active jamais deux passes. */
   activatePassFromPayment(paymentId: string): Promise<UserPass>
+
+  // Appareils et sessions (anti-partage)
+  listDevices(userId: string): Promise<UserDevice[]>
+  addDevice(userId: string, deviceId: string, label: string): Promise<void>
+  touchDevice(userId: string, deviceId: string): Promise<void>
+  /** Retire des appareils et ferme leurs sessions. */
+  revokeDevices(userId: string, deviceIds: string[]): Promise<void>
+  /** Ouvre une session et ferme toutes les autres sessions du compte (une seule connexion à la fois). */
+  createSession(userId: string, deviceId: string): Promise<UserSession>
+  getSession(id: string): Promise<UserSession | null>
+  revokeSession(id: string, reason: string): Promise<void>
 }
 
 export function dataBackend(): 'memory' | 'supabase' {
