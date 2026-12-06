@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/* Palette inspirée du drapeau camerounais : vert, rouge, jaune */
+@theme {
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-600: #008751;
+  --color-brand-700: #007a4a;
+  --color-brand-800: #065f3b;
+  --color-sun-300: #fde68a;
+  --color-sun-400: #fcd116;
+  --color-flag-red: #ce1126;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+/* Sécurité : jamais de défilement horizontal sur mobile */
+html, body { overflow-x: clip; }
+body { @apply bg-slate-50 text-slate-900 antialiased; }
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none; }
+@utility btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700 shadow-sm; }
+@utility btn-sun { @apply btn bg-sun-400 text-slate-900 hover:bg-sun-300 shadow-sm; }
+@utility btn-ghost { @apply btn bg-white text-slate-800 ring-1 ring-slate-200 hover:bg-slate-50; }
+@utility card { @apply rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70; }
+@utility chip { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+@utility input { @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100; }
+@utility option { @apply flex w-full items-start gap-3 rounded-xl border-2 border-slate-200 bg-white p-3.5 text-left transition; }
+@utility option-letter { @apply mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold text-slate-600; }
+
+
+/* Formules KaTeX : éviter les débordements sur petit écran */
+.rich .katex-display, .rich .katex { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.rich .katex { font-size: 1.05em; }

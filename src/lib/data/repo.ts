@@ -1,0 +1,115 @@
+// =====================================================================
+// Couche d'accès aux données. Toute l'application passe par `getRepo()`.
+// • memory   : démo sans base (données de test en mémoire)
+// • supabase : production (Postgres via la clé service_role, côté serveur)
+// =====================================================================
+import 'server-only'
+import type {
+  Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan,
+  Profile, Subject, SubjectScore, Track, TrackSubject, UserPass,
+} from '../types'
+
+export interface QuestionFilter {
+  trackId: string
+  subjectId?: string | null
+  chapterId?: string | null
+  freeOnly: boolean
+}
+
+export type NewAttempt = Omit<Attempt,
+  'id' | 'status' | 'startedAt' | 'submittedAt' | 'correctCount' | 'wrongCount' | 'blankCount' | 'rawScore' | 'maxScore' | 'score20'>
+
+export interface AttemptCompletion {
+  correctCount: number
+  wrongCount: number
+  blankCount: number
+  rawScore: number
+  maxScore: number
+  score20: number
+  answers: AttemptAnswer[] // une ligne par question (y compris sans réponse)
+}
+
+export type NewPayment = Pick<Payment, 'userId' | 'planId' | 'amountXaf' | 'provider' | 'operator' | 'payerPhone' | 'idempotencyKey'>
+
+export interface Repo {
+  // Catalogue
+  listTracks(): Promise<Track[]>
+  getTrackBySlug(slug: string): Promise<Track | null>
+  getTrack(id: string): Promise<Track | null>
+  listTrackSubjects(trackId: string): Promise<TrackSubject[]>
+  getSubject(id: string): Promise<Subject | null>
+  listSubjects(): Promise<Subject[]>
+  listChapters(subjectIds: string[]): Promise<Chapter[]>
+  listPapers(trackId: string): Promise<ExamPaper[]>
+  getPaper(id: string): Promise<ExamPaper | null>
+  listPlans(): Promise<Plan[]>
+  getPlan(id: string): Promise<Plan | null>
+  countPublishedQuestions(): Promise<number>
+
+  // Contenu (serveur uniquement)
+  listCandidateQuestionIds(filter: QuestionFilter): Promise<string[]>
+  getPaperQuestionIds(paperId: string): Promise<string[]>
+  /** Renvoie les questions complètes DANS L'ORDRE des ids demandés. */
+  getQuestions(ids: string[]): Promise<FullQuestion[]>
+  listDemoQuestions(limit: number): Promise<FullQuestion[]>
+
+  // Profils
+  getProfile(userId: string): Promise<Profile | null>
+  updateProfile(userId: string, patch: Partial<Pick<Profile, 'fullName' | 'locale' | 'targetTrackId'>>): Promise<void>
+
+  // Quota gratuit
+  getFreeUsage(userId: string, day: string): Promise<number>
+  consumeFreeQuota(userId: string, day: string, count: number): Promise<number>
+
+  // Tentatives
+  createAttempt(a: NewAttempt): Promise<Attempt>
+  getAttempt(id: string): Promise<Attempt | null>
+  hasAttemptOnPaper(userId: string, paperId: string): Promise<boolean>
+  listAnswers(attemptId: string): Promise<AttemptAnswer[]>
+  upsertAnswers(attemptId: string, answers: AttemptAnswer[]): Promise<void>
+  completeAttempt(attemptId: string, c: AttemptCompletion): Promise<Attempt>
+  listRecentAttempts(userId: string, limit: number): Promise<Attempt[]>
+  getChapterStats(userId: string): Promise<ChapterStat[]>
+  getSubjectScores(userId: string): Promise<SubjectScore[]>
+
+  // Passes et paiements
+  getActivePasses(userId: string): Promise<UserPass[]>
+  createPayment(p: NewPayment): Promise<Payment>
+  getPayment(id: string): Promise<Payment | null>
+  findPaymentByIdempotencyKey(key: string): Promise<Payment | null>
+  findPaymentByProviderTx(provider: string, providerTxId: string): Promise<Payment | null>
+  updatePayment(id: string, patch: Partial<Pick<Payment, 'providerTxId' | 'status' | 'failureReason'>>): Promise<Payment>
+  listStalePendingPayments(olderThanMs: number): Promise<Payment[]>
+  /** Enregistre un webhook. Renvoie false si l'événement a déjà été reçu (rejeu). */
+  recordPaymentEvent(e: { provider: string; providerEventId: string; paymentId: string | null; signatureValid: boolean; payload: unknown }): Promise<boolean>
+  /** Idempotent : un paiement n'active jamais deux passes. */
+  activatePassFromPayment(paymentId: string): Promise<UserPass>
+}
+
+export function dataBackend(): 'memory' | 'supabase' {
+  const explicit = process.env.DATA_BACKEND
+  if (explicit === 'memory' || explicit === 'supabase') return explicit
+  return process.env.NEXT_PUBLIC_SUPABASE_URL ? 'supabase' : 'memory'
+}
+
+let repo: Repo | null = null
+
+export async function getRepo(): Promise<Repo> {
+  if (repo) return repo
+  repo = dataBackend() === 'supabase'
+    ? new (await import('./supabase-repo')).SupabaseRepo()
+    : (await import('./memory-repo')).getMemoryRepo()
+  return repo
+}
+
+/** Calcule les dates d'un nouveau pass (cumul avec un pass en cours de même portée). */
+export function computePassWindow(plan: Plan, existing: UserPass[], now = new Date()): { startsAt: Date; endsAt: Date } {
+  if (plan.fixedEndDate) {
+    // Fin de journée à Douala (UTC+1) le jour de fin de session
+    return { startsAt: now, endsAt: new Date(`${plan.fixedEndDate}T23:00:00Z`) }
+  }
+  const sameScope = existing.filter((p) => p.status === 'active' && (p.trackId ?? '*') === (plan.trackId ?? '*'))
+  const latestEnd = Math.max(now.getTime(), ...sameScope.map((p) => new Date(p.endsAt).getTime()))
+  const startsAt = new Date(latestEnd)
+  return { startsAt, endsAt: new Date(startsAt.getTime() + (plan.durationDays ?? 0) * 86_400_000) }
+}

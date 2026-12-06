@@ -12,7 +12,7 @@
 | Contrainte terrain | Décision d'architecture |
 |---|---|
 | Smartphones Android d'entrée de gamme, 3G/4G instable, data chère | **PWA** (pas d'app store au départ), budget JS initial **< 150 Ko gzip**, rendu serveur, pas de librairie UI lourde, images WebP, polices système |
-| Coupures réseau en plein test | Réponses sauvegardées **localement d'abord** (IndexedDB), puis envoyées en arrière-plan ; le chrono est **calculé côté serveur** (`expires_at`) et ne dépend pas du téléphone |
+| Coupures réseau en plein test | Réponses sauvegardées **localement d'abord** (localStorage), puis envoyées en arrière-plan ; le chrono est **calculé côté serveur** (`expires_at`) et ne dépend pas du téléphone |
 | Petite équipe, budget serré | **Un seul dépôt, un seul langage (TypeScript)**, services managés : pas de serveur à administrer |
 | Le contenu (banque de questions) est l'actif principal | Les questions, les bonnes réponses et les explications ne sont **jamais lisibles directement par le client** : tout passe par l'API serveur |
 | Paiement Mobile Money asynchrone (l'utilisateur valide sur son téléphone) | Paiement en **3 temps** : initiation → webhook → **re-vérification serveur à serveur** → activation idempotente du pass |
@@ -24,11 +24,11 @@
 
 | Couche | Choix | Pourquoi |
 |---|---|---|
-| **Frontend + API** | **Next.js 15 (App Router) + TypeScript** | SSR/Server Components = peu de JS envoyé ; les Route Handlers servent d'API (pas de backend séparé à déployer) |
+| **Frontend + API** | **Next.js 16 (App Router) + TypeScript** | SSR/Server Components = peu de JS envoyé ; les Route Handlers servent d'API (pas de backend séparé à déployer) |
 | **UI** | **Tailwind CSS** + composants maison (éventuellement shadcn/ui pour quelques primitives) | CSS généré minimal, aucun runtime JS |
-| **PWA / hors-ligne** | `@serwist/next` (service worker) + **IndexedDB** (`idb-keyval`) | Installation sur l'écran d'accueil, cache de l'app, file d'attente des réponses |
+| **PWA / hors-ligne** | Service worker maison (`public/sw.js`) + **localStorage** | Installation sur l'écran d'accueil, cache de l'app, file d'attente des réponses, sans dépendance |
 | **Maths / formules** | **KaTeX**, chargé à la demande uniquement sur les matières scientifiques | Rendu rapide, sans le poids de MathJax |
-| **i18n** | `next-intl` | Routage `/fr` `/en`, messages typés |
+| **i18n** | Dictionnaires typés maison (`src/messages`) | Routage `/fr` `/en`, aucune dépendance |
 | **Base de données** | **Supabase (PostgreSQL)** | SQL relationnel (idéal pour les stats), Row Level Security, sauvegardes, Realtime, Storage pour les images de questions, offre gratuite pour démarrer |
 | **Authentification** | **Supabase Auth** | Voir §4 |
 | **Validation** | `zod` | Mêmes schémas côté client et serveur |
@@ -50,7 +50,7 @@
 ```
  Smartphone (PWA Next.js)
    │  ├─ Service Worker : cache de l'app + pages déjà vues
-   │  └─ IndexedDB : réponses en attente d'envoi, dernier test en cours
+   │  └─ localStorage : réponses en attente d'envoi, dernier test en cours
    │
    ▼ HTTPS
  Next.js (Vercel / Railway)
@@ -152,50 +152,15 @@ Les petits montants (≤ 500 FCFA) convertissent bien en Mobile Money : ils serv
 
 - Pages **SSR / statiques** pour la landing et le catalogue (mises en cache au CDN, revalidées toutes les heures).
 - **Chargement par lots** : un test de 20 questions est chargé en **une seule requête** au démarrage (≈ 10 à 20 Ko JSON), puis tout se joue en local ; il n'y a pas d'aller-retour serveur entre deux questions.
-- Réponses envoyées en **arrière-plan** et regroupées ; en cas de coupure, elles restent dans IndexedDB et repartent au retour du réseau.
+- Réponses envoyées en **arrière-plan** et regroupées ; en cas de coupure, elles restent dans le stockage local et repartent au retour du réseau.
 - **Mode « économie de données »** : images des questions chargées seulement si l'utilisateur appuie dessus.
 - Cibles Lighthouse mobile (profil « Slow 4G ») : LCP < 2,5 s, TBT < 200 ms.
 
 ---
 
-## 7. Organisation du code (monodépôt Next.js)
+## 7. Organisation du code
 
-```
-reussirtonexamenmax/
-├─ src/
-│  ├─ app/
-│  │  ├─ [locale]/
-│  │  │  ├─ page.tsx                     # Landing
-│  │  │  ├─ examens/page.tsx             # Choix examen / concours
-│  │  │  ├─ examens/[track]/page.tsx     # Matières de l'examen
-│  │  │  ├─ entrainement/[attemptId]/page.tsx   # Écran de test (entraînement / chrono)
-│  │  │  ├─ resultats/[attemptId]/page.tsx      # Score + corrections
-│  │  │  ├─ tableau-de-bord/page.tsx     # Progression
-│  │  │  ├─ abonnement/page.tsx          # Offres + paiement
-│  │  │  └─ (auth)/connexion, inscription
-│  │  └─ api/
-│  │     ├─ attempts/route.ts                    # POST : démarrer
-│  │     ├─ attempts/[id]/answers/route.ts       # PUT  : enregistrer des réponses
-│  │     ├─ attempts/[id]/submit/route.ts        # POST : soumettre → score
-│  │     ├─ me/progress/route.ts                 # GET
-│  │     ├─ me/pass/route.ts                     # GET  : statut du pass
-│  │     ├─ payments/route.ts                    # POST : initier
-│  │     ├─ payments/[id]/route.ts               # GET  : statut
-│  │     ├─ webhooks/[provider]/route.ts         # POST : confirmation
-│  │     └─ cron/reconcile-payments/route.ts
-│  ├─ lib/
-│  │  ├─ supabase/{server,client,admin}.ts
-│  │  ├─ scoring.ts              # calcul du score (fonction pure, testée)
-│  │  ├─ access.ts               # droits : quota gratuit / pass actif
-│  │  ├─ payments/{provider.ts, notchpay.ts, cinetpay.ts, mock.ts}
-│  │  └─ offline/queue.ts        # file IndexedDB
-│  ├─ components/
-│  └─ messages/{fr,en}.json
-├─ supabase/
-│  ├─ migrations/0001_init.sql
-│  └─ seed.sql                   # données de test (à remplacer par la vraie banque)
-└─ docs/
-```
+Voir [03-code-mvp.md](03-code-mvp.md#3-structure-du-code) : c'est la structure réellement implémentée.
 
 ---
 

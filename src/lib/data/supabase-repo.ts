@@ -1,0 +1,271 @@
+// =====================================================================
+// Implémentation SUPABASE (production).
+// Utilise la clé service_role : CE FICHIER NE DOIT JAMAIS ÊTRE IMPORTÉ
+// CÔTÉ CLIENT ('server-only' fait échouer le build si c'est le cas).
+// =====================================================================
+import 'server-only'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import type { AttemptCompletion, NewAttempt, NewPayment, QuestionFilter, Repo } from './repo'
+import type {
+  Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan, Profile,
+  Subject, SubjectScore, Track, TrackSubject, UserPass,
+} from '../types'
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Row = Record<string, any>
+
+export function supabaseAdmin(): SupabaseClient {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!url || !key) throw new Error('NEXT_PUBLIC_SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY sont requis')
+  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
+}
+
+function must<T>(res: { data: T | null; error: { message: string } | null }): T {
+  if (res.error) throw new Error(res.error.message)
+  return res.data as T
+}
+
+// ---------- Conversions SQL (snake_case) → types métier ----------
+const toTrack = (r: Row): Track => ({
+  id: r.id, slug: r.slug, kind: r.kind, level: r.level, series: r.series, nameFr: r.name_fr, nameEn: r.name_en,
+  descriptionFr: r.description_fr, descriptionEn: r.description_en, nextSessionDate: r.next_session_date, position: r.position,
+})
+const toSubject = (r: Row): Subject => ({ id: r.id, slug: r.slug, nameFr: r.name_fr, nameEn: r.name_en, icon: r.icon, usesMath: r.uses_math })
+const toChapter = (r: Row): Chapter => ({ id: r.id, subjectId: r.subject_id, slug: r.slug, nameFr: r.name_fr, nameEn: r.name_en, position: r.position })
+const toPaper = (r: Row): ExamPaper => ({
+  id: r.id, trackId: r.track_id, subjectId: r.subject_id, titleFr: r.title_fr, titleEn: r.title_en,
+  durationMinutes: r.duration_minutes, pointsCorrect: Number(r.points_correct), pointsWrong: Number(r.points_wrong),
+  pointsBlank: Number(r.points_blank), isFree: r.is_free, position: r.position,
+  questionCount: r.exam_paper_questions?.[0]?.count ?? 0,
+})
+const toPlan = (r: Row): Plan => ({
+  id: r.id, code: r.code, nameFr: r.name_fr, nameEn: r.name_en, descriptionFr: r.description_fr, priceXaf: r.price_xaf,
+  durationDays: r.duration_days, fixedEndDate: r.fixed_end_date, trackId: r.track_id, isHighlighted: r.is_highlighted, position: r.position,
+})
+const toQuestion = (r: Row): FullQuestion => ({
+  id: r.id, subjectId: r.subject_id, chapterId: r.chapter_id, type: r.type, stemFr: r.stem_fr, stemEn: r.stem_en,
+  mediaUrl: r.media_url, difficulty: r.difficulty, sourceLabel: r.source_label, explanationFr: r.explanation_fr,
+  explanationEn: r.explanation_en, isFree: r.is_free,
+  options: (r.question_options ?? [])
+    .sort((a: Row, b: Row) => a.position - b.position)
+    .map((o: Row) => ({ id: o.id, position: o.position, textFr: o.text_fr, textEn: o.text_en, isCorrect: o.is_correct })),
+})
+const toAttempt = (r: Row): Attempt => ({
+  id: r.id, userId: r.user_id, trackId: r.track_id, subjectId: r.subject_id, chapterId: r.chapter_id, paperId: r.paper_id,
+  mode: r.mode, status: r.status, questionIds: r.question_ids, usedFreeQuota: r.used_free_quota,
+  pointsCorrect: Number(r.points_correct), pointsWrong: Number(r.points_wrong), pointsBlank: Number(r.points_blank),
+  startedAt: r.started_at, expiresAt: r.expires_at, submittedAt: r.submitted_at, correctCount: r.correct_count,
+  wrongCount: r.wrong_count, blankCount: r.blank_count,
+  rawScore: r.raw_score === null ? null : Number(r.raw_score), maxScore: r.max_score === null ? null : Number(r.max_score),
+  score20: r.score_20 === null ? null : Number(r.score_20),
+})
+const toAnswer = (r: Row): AttemptAnswer => ({
+  questionId: r.question_id, selectedOptionIds: r.selected_option_ids ?? [], isCorrect: r.is_correct,
+  timeSpentMs: r.time_spent_ms, answeredAt: r.answered_at,
+})
+const toPayment = (r: Row): Payment => ({
+  id: r.id, userId: r.user_id, planId: r.plan_id, amountXaf: r.amount_xaf, provider: r.provider, providerTxId: r.provider_tx_id,
+  operator: r.operator, payerPhone: r.payer_phone, status: r.status, failureReason: r.failure_reason,
+  idempotencyKey: r.idempotency_key, createdAt: r.created_at, confirmedAt: r.confirmed_at,
+})
+const toPass = (r: Row): UserPass => ({
+  id: r.id, userId: r.user_id, planId: r.plan_id, paymentId: r.payment_id, trackId: r.track_id,
+  startsAt: r.starts_at, endsAt: r.ends_at, status: r.status,
+})
+
+const QUESTION_COLUMNS = '*, question_options(*)'
+const PAPER_COLUMNS = '*, exam_paper_questions(count)'
+
+export class SupabaseRepo implements Repo {
+  private db = supabaseAdmin()
+
+  // ---------- Catalogue ----------
+  async listTracks() {
+    return must(await this.db.from('tracks').select('*').eq('is_active', true).order('position')).map(toTrack)
+  }
+  async getTrackBySlug(slug: string) {
+    const r = must(await this.db.from('tracks').select('*').eq('slug', slug).maybeSingle())
+    return r ? toTrack(r) : null
+  }
+  async getTrack(id: string) {
+    const r = must(await this.db.from('tracks').select('*').eq('id', id).maybeSingle())
+    return r ? toTrack(r) : null
+  }
+  async listTrackSubjects(trackId: string): Promise<TrackSubject[]> {
+    const rows = must(await this.db.from('track_subjects').select('coefficient, position, subjects(*)').eq('track_id', trackId).order('position'))
+    return rows.map((r: Row) => ({ ...toSubject(r.subjects), coefficient: Number(r.coefficient) }))
+  }
+  async getSubject(id: string) {
+    const r = must(await this.db.from('subjects').select('*').eq('id', id).maybeSingle())
+    return r ? toSubject(r) : null
+  }
+  async listSubjects() { return must(await this.db.from('subjects').select('*')).map(toSubject) }
+  async listChapters(subjectIds: string[]) {
+    if (!subjectIds.length) return []
+    return must(await this.db.from('chapters').select('*').in('subject_id', subjectIds).order('position')).map(toChapter)
+  }
+  async listPapers(trackId: string) {
+    return must(await this.db.from('exam_papers').select(PAPER_COLUMNS).eq('track_id', trackId).eq('status', 'published').order('position')).map(toPaper)
+  }
+  async getPaper(id: string) {
+    const r = must(await this.db.from('exam_papers').select(PAPER_COLUMNS).eq('id', id).maybeSingle())
+    return r ? toPaper(r) : null
+  }
+  async listPlans() { return must(await this.db.from('plans').select('*').eq('is_active', true).order('position')).map(toPlan) }
+  async getPlan(id: string) {
+    const r = must(await this.db.from('plans').select('*').eq('id', id).maybeSingle())
+    return r ? toPlan(r) : null
+  }
+  async countPublishedQuestions() {
+    const { count, error } = await this.db.from('questions').select('id', { count: 'exact', head: true }).eq('status', 'published')
+    if (error) throw new Error(error.message)
+    return count ?? 0
+  }
+
+  // ---------- Contenu ----------
+  async listCandidateQuestionIds(f: QuestionFilter) {
+    // Seuls les identifiants sont rapatriés (léger), le tirage aléatoire se fait côté Node.
+    // À grande échelle : remplacer par une fonction SQL `order by random() limit n`.
+    let q = this.db.from('questions').select('id, question_tracks!inner(track_id)')
+      .eq('status', 'published').eq('question_tracks.track_id', f.trackId)
+    if (f.subjectId) q = q.eq('subject_id', f.subjectId)
+    if (f.chapterId) q = q.eq('chapter_id', f.chapterId)
+    if (f.freeOnly) q = q.eq('is_free', true)
+    return must(await q.limit(2000)).map((r: Row) => r.id as string)
+  }
+  async getPaperQuestionIds(paperId: string) {
+    return must(await this.db.from('exam_paper_questions').select('question_id').eq('paper_id', paperId).order('position')).map((r: Row) => r.question_id as string)
+  }
+  async getQuestions(ids: string[]) {
+    if (!ids.length) return []
+    const rows = must(await this.db.from('questions').select(QUESTION_COLUMNS).in('id', ids)).map(toQuestion)
+    const byId = new Map(rows.map((q) => [q.id, q]))
+    return ids.map((id) => byId.get(id)).filter((q) => q !== undefined)
+  }
+  async listDemoQuestions(limit: number) {
+    const rows = must(await this.db.from('questions').select(QUESTION_COLUMNS).eq('status', 'published').eq('is_free', true).limit(100)).map(toQuestion)
+    const seen = new Set<string>()
+    return rows.filter((q) => !seen.has(q.subjectId) && seen.add(q.subjectId)).slice(0, limit)
+  }
+
+  // ---------- Profils ----------
+  async getProfile(userId: string): Promise<Profile | null> {
+    const r = must<Row | null>(await this.db.from('profiles').select('*').eq('id', userId).maybeSingle())
+    return r ? { id: r.id, fullName: r.full_name, phone: r.phone, locale: r.locale, targetTrackId: r.target_track_id, role: r.role } : null
+  }
+  async updateProfile(userId: string, patch: Partial<Pick<Profile, 'fullName' | 'locale' | 'targetTrackId'>>) {
+    const row: Row = {}
+    if (patch.fullName !== undefined) row.full_name = patch.fullName
+    if (patch.locale !== undefined) row.locale = patch.locale
+    if (patch.targetTrackId !== undefined) row.target_track_id = patch.targetTrackId
+    must(await this.db.from('profiles').update(row).eq('id', userId))
+  }
+
+  // ---------- Quota ----------
+  async getFreeUsage(userId: string, day: string) {
+    const r = must<Row | null>(await this.db.from('user_daily_usage').select('questions_served').eq('user_id', userId).eq('day', day).maybeSingle())
+    return r?.questions_served ?? 0
+  }
+  async consumeFreeQuota(userId: string, _day: string, count: number) {
+    // Fonction SQL atomique (le jour y est calculé en heure de Douala)
+    return must(await this.db.rpc('consume_free_quota', { p_user: userId, p_count: count })) as number
+  }
+
+  // ---------- Tentatives ----------
+  async createAttempt(a: NewAttempt) {
+    return toAttempt(must(await this.db.from('attempts').insert({
+      user_id: a.userId, track_id: a.trackId, subject_id: a.subjectId, chapter_id: a.chapterId, paper_id: a.paperId,
+      mode: a.mode, question_ids: a.questionIds, used_free_quota: a.usedFreeQuota, expires_at: a.expiresAt,
+      points_correct: a.pointsCorrect, points_wrong: a.pointsWrong, points_blank: a.pointsBlank,
+    }).select().single()))
+  }
+  async getAttempt(id: string) {
+    const r = must(await this.db.from('attempts').select('*').eq('id', id).maybeSingle())
+    return r ? toAttempt(r) : null
+  }
+  async hasAttemptOnPaper(userId: string, paperId: string) {
+    const { count, error } = await this.db.from('attempts').select('id', { count: 'exact', head: true }).eq('user_id', userId).eq('paper_id', paperId)
+    if (error) throw new Error(error.message)
+    return (count ?? 0) > 0
+  }
+  async listAnswers(attemptId: string) {
+    return must(await this.db.from('attempt_answers').select('*').eq('attempt_id', attemptId)).map(toAnswer)
+  }
+  async upsertAnswers(attemptId: string, answers: AttemptAnswer[]) {
+    if (!answers.length) return
+    must(await this.db.from('attempt_answers').upsert(answers.map((a) => ({
+      attempt_id: attemptId, question_id: a.questionId, selected_option_ids: a.selectedOptionIds,
+      is_correct: a.isCorrect, time_spent_ms: a.timeSpentMs, answered_at: a.answeredAt,
+    })), { onConflict: 'attempt_id,question_id' }))
+  }
+  async completeAttempt(attemptId: string, c: AttemptCompletion) {
+    await this.upsertAnswers(attemptId, c.answers)
+    return toAttempt(must(await this.db.from('attempts').update({
+      status: 'submitted', submitted_at: new Date().toISOString(), correct_count: c.correctCount, wrong_count: c.wrongCount,
+      blank_count: c.blankCount, raw_score: c.rawScore, max_score: c.maxScore, score_20: c.score20,
+    }).eq('id', attemptId).eq('status', 'in_progress').select().single()))
+  }
+  async listRecentAttempts(userId: string, limit: number) {
+    return must(await this.db.from('attempts').select('*').eq('user_id', userId).eq('status', 'submitted').order('started_at', { ascending: false }).limit(limit)).map(toAttempt)
+  }
+  async getChapterStats(userId: string): Promise<ChapterStat[]> {
+    return must(await this.db.from('v_user_chapter_stats').select('*').eq('user_id', userId)).map((r: Row) => ({
+      subjectId: r.subject_id, chapterId: r.chapter_id, answered: Number(r.answered), correct: Number(r.correct), successRate: Number(r.success_rate),
+    }))
+  }
+  async getSubjectScores(userId: string): Promise<SubjectScore[]> {
+    return must(await this.db.from('v_user_subject_scores').select('*').eq('user_id', userId)).map((r: Row) => ({
+      trackId: r.track_id, subjectId: r.subject_id, mode: r.mode, attempts: Number(r.attempts),
+      avgScore20: Number(r.avg_score_20), bestScore20: Number(r.best_score_20),
+    }))
+  }
+
+  // ---------- Passes et paiements ----------
+  async getActivePasses(userId: string) {
+    return must(await this.db.from('user_passes').select('*').eq('user_id', userId).eq('status', 'active').gt('ends_at', new Date().toISOString()).order('ends_at')).map(toPass)
+  }
+  async createPayment(p: NewPayment) {
+    return toPayment(must(await this.db.from('payments').insert({
+      user_id: p.userId, plan_id: p.planId, amount_xaf: p.amountXaf, provider: p.provider, operator: p.operator,
+      payer_phone: p.payerPhone, idempotency_key: p.idempotencyKey,
+    }).select().single()))
+  }
+  async getPayment(id: string) {
+    const r = must(await this.db.from('payments').select('*').eq('id', id).maybeSingle())
+    return r ? toPayment(r) : null
+  }
+  async findPaymentByIdempotencyKey(key: string) {
+    const r = must(await this.db.from('payments').select('*').eq('idempotency_key', key).maybeSingle())
+    return r ? toPayment(r) : null
+  }
+  async findPaymentByProviderTx(provider: string, txId: string) {
+    const r = must(await this.db.from('payments').select('*').eq('provider', provider).eq('provider_tx_id', txId).maybeSingle())
+    return r ? toPayment(r) : null
+  }
+  async updatePayment(id: string, patch: Partial<Pick<Payment, 'providerTxId' | 'status' | 'failureReason'>>) {
+    const row: Row = {}
+    if (patch.providerTxId !== undefined) row.provider_tx_id = patch.providerTxId
+    if (patch.status !== undefined) row.status = patch.status
+    if (patch.failureReason !== undefined) row.failure_reason = patch.failureReason
+    return toPayment(must(await this.db.from('payments').update(row).eq('id', id).select().single()))
+  }
+  async listStalePendingPayments(olderThanMs: number) {
+    const limit = new Date(Date.now() - olderThanMs).toISOString()
+    return must(await this.db.from('payments').select('*').eq('status', 'pending').lt('created_at', limit).limit(200)).map(toPayment)
+  }
+  async recordPaymentEvent(e: { provider: string; providerEventId: string; paymentId: string | null; signatureValid: boolean; payload: unknown }) {
+    const { error } = await this.db.from('payment_events').insert({
+      provider: e.provider, provider_event_id: e.providerEventId, payment_id: e.paymentId,
+      signature_valid: e.signatureValid, payload: e.payload,
+    })
+    if (error?.code === '23505') return false // déjà reçu
+    if (error) throw new Error(error.message)
+    return true
+  }
+  async activatePassFromPayment(paymentId: string) {
+    // Transaction + verrou de ligne dans la fonction SQL (voir 0001_init.sql)
+    const passId = must(await this.db.rpc('activate_pass_from_payment', { p_payment_id: paymentId })) as string
+    return toPass(must(await this.db.from('user_passes').select('*').eq('id', passId).single()))
+  }
+}

@@ -1,0 +1,159 @@
+# ReussirTonExamenMax : Partie 4, le code du MVP
+
+## 1. Lancer l'application en 2 minutes (mode démo, sans base de données)
+
+```bash
+npm install
+npm run dev          # http://localhost:3000 → redirige vers /fr
+```
+
+Sans configuration, l'application tourne en **mode démo** :
+- données de test en mémoire (10 examens, 45 questions corrigées) ;
+- comptes et paiements **simulés**. Le paiement est confirmé au bout de 5 secondes, et un numéro qui finit par `000` simule un refus.
+
+Les données de démo sont perdues à chaque redémarrage du serveur.
+
+Autres commandes :
+
+| Commande | Rôle |
+|---|---|
+| `npm test` | tests unitaires (calcul du score, droits d'accès, téléphone) |
+| `npm run typecheck` | vérification TypeScript |
+| `npm run build && npm start` | version de production |
+| `npm run seed:sql` | régénère `supabase/seed.sql` depuis les données de test |
+
+## 2. Captures (smartphone 390 px)
+
+| Landing | Entraînement | Résultat | Progression | Paiement |
+|---|---|---|---|---|
+| ![](captures/01-landing.png) | ![](captures/06-entrainement-correction.png) | ![](captures/07-resultat.png) | ![](captures/09-tableau-de-bord.png) | ![](captures/12-paiement-succes.png) |
+
+## 3. Structure du code
+
+```
+src/
+├─ proxy.ts                         # redirection /fr|/en + rafraîchissement de session Supabase
+├─ app/
+│  ├─ [locale]/                     # toutes les pages, en /fr et /en
+│  │  ├─ page.tsx                   # LANDING (héro, compte à rebours, mini-quiz, prix, FAQ)
+│  │  ├─ examens/page.tsx           # choix examen / concours
+│  │  ├─ examens/[track]/page.tsx   # matières, chapitres, mini-tests, épreuves blanches
+│  │  ├─ test/[id]/page.tsx         # écran de test (prépare les questions SANS réponses)
+│  │  ├─ resultats/[id]/page.tsx    # note /20, mention, par chapitre, corrections
+│  │  ├─ tableau-de-bord/page.tsx   # progression, chapitres à renforcer
+│  │  ├─ abonnement/page.tsx        # passes + paiement Mobile Money
+│  │  └─ connexion/ inscription/
+│  └─ api/                          # voir §4
+├─ components/
+│  ├─ ExamRunner.tsx                # moteur du test côté téléphone (chrono, sauvegarde hors-ligne)
+│  ├─ DemoQuiz.tsx                  # mini-quiz de la landing
+│  ├─ PaymentFlow.tsx               # choix du pass → numéro → attente → succès/échec
+│  ├─ OptionList.tsx, StartButton.tsx, AuthForm.tsx, Header.tsx…
+├─ lib/
+│  ├─ scoring.ts        ★ calcul du score (fonction pure, testée)
+│  ├─ access.ts         ★ règles freemium (fonction pure, testée)
+│  ├─ attempts.ts       ★ démarrer / sauvegarder / corriger / noter (serveur)
+│  ├─ payments/         ★ provider.ts (interface), mock.ts, notchpay.ts, service.ts
+│  ├─ data/             ★ repo.ts (interface), memory-repo.ts, supabase-repo.ts, seed-data.ts
+│  ├─ auth/session.ts     connexion par téléphone + mot de passe
+│  ├─ rich-text.ts        formules LaTeX rendues EN HTML CÔTÉ SERVEUR (KaTeX)
+│  └─ phone.ts, format.ts, i18n.ts
+└─ messages/fr.ts, en.ts            # textes de l'interface (TypeScript vérifie que les clés sont identiques)
+```
+
+### Choix qui comptent pour le Cameroun
+- **Formules mathématiques rendues sur le serveur** : le téléphone reçoit du HTML prêt à afficher et ne télécharge jamais la librairie KaTeX (~270 Ko).
+- **Un test = une seule requête** : toutes les questions arrivent ensemble, il n'y a pas d'aller-retour réseau entre deux questions.
+- **Réponses gardées sur le téléphone** (`localStorage`), puis envoyées par lots toutes les ~1 s. Après une coupure, elles repartent automatiquement au retour du réseau, et un test interrompu reprend où il en était.
+- **Chrono côté serveur** (`expiresAt`) : le décalage d'horloge du téléphone est corrigé, avec 30 s de tolérance réseau. Une réponse envoyée après la fin est ignorée.
+- **PWA** : `public/sw.js` + `manifest.webmanifest`. L'application s'installe sur l'écran d'accueil, et les pages déjà vues restent consultables hors-ligne.
+
+## 4. Routes de l'API
+
+| Méthode | Route | Rôle | Auth |
+|---|---|---|---|
+| POST | `/api/auth/signup` · `/login` · `/logout` | compte par téléphone | : |
+| POST | `/api/attempts` | démarrer (droits vérifiés : pass, quota, mini-test) → `402` + raison si refusé | ✔ |
+| PUT | `/api/attempts/:id/answers` | sauvegarde intermédiaire | ✔ |
+| POST | `/api/attempts/:id/check` | correction immédiate (entraînement) | ✔ |
+| POST | `/api/attempts/:id/submit` | rendre la copie → **score calculé sur le serveur** | ✔ |
+| GET | `/api/me/pass` · `/api/me/progress` | statut d'accès, statistiques | ✔ |
+| POST | `/api/payments` | initier un paiement Mobile Money (idempotent) | ✔ |
+| GET | `/api/payments/:id` | statut (l'écran d'attente l'interroge toutes les 3 s) | ✔ |
+| POST | `/api/webhooks/:provider` | confirmation de l'agrégateur (signature + rejeu ignoré) | signature |
+| GET | `/api/cron/reconcile-payments` | rattrapage des webhooks perdus (toutes les 10 min, `vercel.json`) | `CRON_SECRET` |
+
+### Le calcul du score (`src/lib/scoring.ts`)
+- Réponse unique : juste si l'option choisie est la bonne.
+- Réponses multiples : **tout ou rien**, l'ensemble choisi doit être exactement l'ensemble des bonnes réponses.
+- Barème par épreuve : `pointsCorrect`, `pointsWrong` (ex. **−0,25** pour les concours), `pointsBlank`.
+- Note ramenée **sur 20**, bornée entre 0 et 20, avec la mention camerounaise (Passable, Assez bien, Bien, Très bien).
+
+## 5. Passer en production avec Supabase
+
+1. Crée un projet sur supabase.com (région **eu-west-3, Paris**).
+2. Dans l'éditeur SQL, exécute `supabase/migrations/0001_init.sql`, puis `supabase/seed.sql` (données de test).
+3. Copie `.env.example` en `.env.local` et renseigne :
+   ```
+   DATA_BACKEND=supabase
+   NEXT_PUBLIC_SUPABASE_URL=...
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+   SUPABASE_SERVICE_ROLE_KEY=...      # JAMAIS côté client
+   APP_URL=https://ton-domaine
+   CRON_SECRET=une-longue-chaine
+   ```
+4. Dans Supabase Auth, active « Email » (les comptes sont créés avec un pseudo-e-mail dérivé du numéro, déjà confirmé) et **désactive les inscriptions publiques** : elles passent par `/api/auth/signup`.
+5. Déploie sur Vercel (ou Railway) avec ces variables. Le cron de `vercel.json` s'active tout seul.
+
+## 6. Brancher le vrai paiement Mobile Money
+
+Tout passe par l'interface `PaymentProvider` (`src/lib/payments/provider.ts`) :
+
+```ts
+initiate(payment, { plan, callbackUrl })  // déclenche la demande sur le téléphone de l'élève
+verify(payment)                           // interroge l'agrégateur : SEULE source de vérité
+parseWebhook(rawBody, headers)            // lit et authentifie le webhook
+```
+
+**Étapes :**
+1. Ouvre un compte marchand chez l'agrégateur (NotchPay, CinetPay, Campay ou Monetbil) et récupère les clés du **bac à sable**.
+2. NotchPay : un adaptateur est fourni dans `src/lib/payments/notchpay.ts`. ⚠️ **Il n'a pas été testé contre un compte réel** : la documentation NotchPay n'était pas accessible pendant le développement. Vérifie avec leur documentation les chemins d'API, les valeurs de `channel` (`cm.orange` / `cm.mtn`), les statuts et l'en-tête de signature (`x-notch-signature`). Ensuite, renseigne `PAYMENT_PROVIDER=notchpay`, `NOTCHPAY_PUBLIC_KEY` et `NOTCHPAY_HASH_KEY`.
+3. Autre agrégateur : copie `notchpay.ts`, adapte les 3 méthodes, puis ajoute-le dans `providers` (`src/lib/payments/service.ts`).
+4. Dans le tableau de bord de l'agrégateur, déclare l'URL de webhook `https://ton-domaine/api/webhooks/notchpay`.
+5. Teste en bac à sable : paiement réussi, refusé, abandonné (expiration après 30 min), webhook rejoué.
+
+**Garanties déjà en place, quel que soit l'agrégateur :**
+- un webhook n'est jamais cru sur parole : on rappelle `verify()` de serveur à serveur ;
+- montant vérifié avant activation ;
+- `activate_pass_from_payment()` (SQL, verrou de ligne) ne crée jamais deux passes pour un même paiement ;
+- un double clic sur « Payer » ne crée pas deux paiements (`idempotencyKey`) ;
+- les passes se cumulent (un nouveau pass commence à la fin de l'actuel) ;
+- les webhooks perdus sont rattrapés par la tâche planifiée.
+
+## 7. Remplacer les données de test par les vraies
+
+| Donnée | Où | Comment |
+|---|---|---|
+| Examens, séries, coefficients, dates de session | `src/lib/data/seed-data.ts` (`TRACKS`) | ⚠️ les coefficients et les dates sont **indicatifs** : à vérifier auprès de l'OBC et du MINESEC |
+| Questions | `seed-data.ts` (`Q`) pour démarrer, puis la table `questions` | import CSV (`matiere, chapitre, enonce, A, B, C, D, bonne_reponse, explication, source`) ; seules les questions `status = 'published'` sont servies |
+| Formules | dans le texte, entre `$…$` | syntaxe LaTeX, ex. `$\dfrac{1}{x}$` |
+| Prix des passes | `PLANS` dans `seed-data.ts` / table `plans` | |
+| Quota gratuit | variable `FREE_DAILY_QUESTIONS` (10 par défaut) | |
+| Textes de l'interface | `src/messages/fr.ts` et `en.ts` | |
+
+## 8. Ce qui a été vérifié
+
+- 16 tests unitaires (score, points négatifs, chrono, droits d'accès, téléphone).
+- Build de production Next.js et TypeScript sans erreur.
+- `0001_init.sql` + `seed.sql` chargés dans PostgreSQL 16 ; activation de pass idempotente et cumul testés en SQL.
+- Parcours complet dans un vrai navigateur, sur un écran de 390 px, en mode démo : landing et mini-quiz, inscription, entraînement avec correction, mini-test chronométré, résultat, mini-test « déjà utilisé », épreuve verrouillée, tableau de bord, paiement refusé puis réussi, épreuve débloquée, version anglaise. Aucune erreur dans la console, aucun débordement horizontal.
+- Sécurité de l'API : `401` sans session, un élève ne peut ni lire ni soumettre la copie d'un autre (`404`), aucune bonne réponse n'est envoyée pendant un test, webhook à signature invalide refusé (`401`), rejeu ignoré, tâche planifiée protégée.
+
+**Pas encore vérifié** : le mode Supabase contre un vrai projet (seul le SQL a été testé, sur un PostgreSQL local), et l'adaptateur NotchPay contre leur API.
+
+## 9. Prochaines étapes conseillées
+1. Brancher Supabase et l'agrégateur en bac à sable, puis refaire le parcours.
+2. Constituer la banque de questions (objectif : 200 questions par matière et par série avant le lancement).
+3. Back-office de saisie pour le rôle `editor`.
+4. Vérification du numéro par OTP (WhatsApp ou SMS local).
+5. Analytics du tunnel de conversion : landing → mini-quiz → inscription → 1er test → paiement.
