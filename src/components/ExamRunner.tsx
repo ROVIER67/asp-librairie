@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import type { Correction, RenderedQuestion } from '@/lib/attempts'
+import { DifficultyBadge } from './DifficultyBadge'
 import { OptionList, toggleSelection } from './OptionList'
 import { fmt, useI18n } from './I18nProvider'
 
@@ -233,7 +234,10 @@ export function ExamRunner({ attemptId, mode, title, expiresAt, serverNow, quest
 
       <article className="card mt-4">
         <div className="mb-3 flex items-center justify-between text-sm text-slate-500">
-          <span className="font-semibold text-slate-700">{fmt(t.test.question, { i: index + 1, n: questions.length })}</span>
+          <span className="flex flex-wrap items-center gap-2">
+            <span className="font-semibold text-slate-700">{fmt(t.test.question, { i: index + 1, n: questions.length })}</span>
+            <DifficultyBadge level={q.difficulty} locale={locale} />
+          </span>
           {q.sourceLabel && <span className="text-xs">{fmt(t.test.source, { s: q.sourceLabel })}</span>}
         </div>
         <div className="rich mb-4 text-[17px] font-medium leading-relaxed" dangerouslySetInnerHTML={{ __html: q.stemHtml }} />

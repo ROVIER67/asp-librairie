@@ -9,6 +9,8 @@ import { fmt, pick } from '@/lib/i18n'
 import { resolveLocale, type LocaleParams } from '@/lib/page'
 import { formatDate, formatDateTime, formatScore } from '@/lib/format'
 import { StartButton } from '@/components/StartButton'
+import { DifficultyBadge } from '@/components/DifficultyBadge'
+import { MASTERY_MIN, MASTERY_RATE, MAX_LEVEL, levelsBySubject } from '@/lib/progression'
 
 export const metadata = { title: 'Ma progression', robots: { index: false } }
 
@@ -22,10 +24,12 @@ export default async function DashboardPage({ params }: { params: LocaleParams }
   if (!user) redirect(`/${locale}/connexion?next=/${locale}/tableau-de-bord`)
 
   const repo = await getRepo()
-  const [passes, freeUsed, chapterStats, subjectScores, recent, subjects, tracks] = await Promise.all([
+  const [passes, freeUsed, chapterStats, subjectScores, recent, subjects, tracks, history] = await Promise.all([
     repo.getActivePasses(user.id), repo.getFreeUsage(user.id, cameroonDay()), repo.getChapterStats(user.id),
     repo.getSubjectScores(user.id), repo.listRecentAttempts(user.id, 8), repo.listSubjects(), repo.listTracks(),
+    repo.getQuestionHistory(user.id),
   ])
+  const levels = [...levelsBySubject(history)].sort((a, b) => b[1].level - a[1].level)
   const chapters = await repo.listChapters(subjects.map((s) => s.id))
   const subjectOf = (id: string | null) => subjects.find((s) => s.id === id)
   const subjectLabel = (id: string | null) => { const s = subjectOf(id); return s ? `${s.icon ?? ''} ${pick(locale, s.nameFr, s.nameEn)}` : '—' }
@@ -89,6 +93,33 @@ export default async function DashboardPage({ params }: { params: LocaleParams }
               </div>
             ))}
           </section>
+
+          {/* Niveau par matière (progression des quiz) */}
+          {levels.length > 0 && (
+            <section className="card mt-6">
+              <h2 className="font-bold">📈 {t.dashboard.levelTitle}</h2>
+              <p className="mt-1 text-xs text-slate-500">{fmt(t.dashboard.levelIntro, { n: MASTERY_MIN })}</p>
+              <ul className="mt-3 space-y-4">
+                {levels.map(([subjectId, p]) => {
+                  // Avancement : au moins MASTERY_MIN questions de ce niveau ET 80 % de réussite
+                  const rate = p.answered ? p.correct / p.answered : 0
+                  const pct = p.level === MAX_LEVEL ? 100 : Math.round(Math.min(rate / MASTERY_RATE, 1) * Math.min(p.answered / MASTERY_MIN, 1) * 100)
+                  return (
+                    <li key={subjectId} className="flex items-center justify-between gap-3">
+                      <div className="min-w-0 flex-1">
+                        <p className="flex flex-wrap items-center gap-2 text-sm font-medium">{subjectLabel(subjectId)} <DifficultyBadge level={p.level} locale={locale} /></p>
+                        <div className="mt-1 h-2 rounded-full bg-slate-100"><div className="h-2 rounded-full bg-brand-600" style={{ width: `${Math.max(pct, 3)}%` }} /></div>
+                        <p className="mt-0.5 text-xs text-slate-500">
+                          {p.level === MAX_LEVEL ? t.dashboard.levelMax : fmt(t.dashboard.levelProgress, { rate: Math.round(rate * 100), answered: p.answered, min: MASTERY_MIN })}
+                        </p>
+                      </div>
+                      <StartButton trackId={trackForSubject(subjectId)} subjectId={subjectId} label={t.dashboard.levelTrain} className="btn-ghost shrink-0 px-3 py-2 text-sm" />
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          )}
 
           {/* Chapitres à renforcer */}
           <section className="card mt-6">

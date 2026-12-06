@@ -6,6 +6,7 @@ import 'server-only'
 import { randomUUID } from 'node:crypto'
 import { buildSeed, type Seed } from './seed-data'
 import { computePassWindow, type AttemptCompletion, type NewAttempt, type NewPayment, type QuestionFilter, type Repo } from './repo'
+import type { Candidate, QuestionHistory } from '../progression'
 import type { AdminOverview, AdminPaymentRow, AdminPeriodStats, AdminUserRow, Attempt, AttemptAnswer, ChapterStat, Payment, Profile, SubjectScore, UserPass, UserDevice, UserSession } from '../types'
 
 export interface DemoUser {
@@ -76,14 +77,32 @@ class MemoryRepo implements Repo {
   async countPublishedQuestions() { return this.s.seed.questions.length }
 
   // ---------- Contenu ----------
-  async listCandidateQuestionIds(f: QuestionFilter) {
+  async listCandidateQuestions(f: QuestionFilter): Promise<Candidate[]> {
     const inTrack = new Set(this.s.seed.questionTracks.filter((x) => x.trackId === f.trackId).map((x) => x.questionId))
     return this.s.seed.questions
       .filter((q) => inTrack.has(q.id)
         && (!f.subjectId || q.subjectId === f.subjectId)
         && (!f.chapterId || q.chapterId === f.chapterId)
         && (!f.freeOnly || q.isFree))
-      .map((q) => q.id)
+      .map((q) => ({ id: q.id, subjectId: q.subjectId, difficulty: q.difficulty }))
+  }
+  async getQuestionHistory(userId: string, subjectIds?: string[]): Promise<QuestionHistory[]> {
+    const byId = new Map(this.s.seed.questions.map((q) => [q.id, q]))
+    const last = new Map<string, QuestionHistory>()
+    for (const a of this.s.attempts.values()) {
+      if (a.userId !== userId) continue
+      for (const ans of this.s.answers.get(a.id)?.values() ?? []) {
+        const q = byId.get(ans.questionId)
+        if (ans.isCorrect === null || !q || (subjectIds && !subjectIds.includes(q.subjectId))) continue
+        const prev = last.get(q.id)
+        if (prev && prev.lastAnsweredAt > ans.answeredAt) { prev.timesAnswered++; continue }
+        last.set(q.id, {
+          questionId: q.id, subjectId: q.subjectId, difficulty: q.difficulty, lastCorrect: ans.isCorrect,
+          lastAnsweredAt: ans.answeredAt, timesAnswered: (prev?.timesAnswered ?? 0) + 1,
+        })
+      }
+    }
+    return [...last.values()]
   }
   async getPaperQuestionIds(paperId: string) {
     return this.s.seed.paperQuestions.filter((x) => x.paperId === paperId).sort((a, b) => a.position - b.position).map((x) => x.questionId)

@@ -6,6 +6,7 @@
 import 'server-only'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { AttemptCompletion, NewAttempt, NewPayment, QuestionFilter, Repo } from './repo'
+import type { Candidate, QuestionHistory } from '../progression'
 import type {
   AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan, Profile,
   Subject, SubjectScore, Track, TrackSubject, UserDevice, UserPass, UserSession,
@@ -130,15 +131,21 @@ export class SupabaseRepo implements Repo {
   }
 
   // ---------- Contenu ----------
-  async listCandidateQuestionIds(f: QuestionFilter) {
-    // Seuls les identifiants sont rapatriés (léger), le tirage aléatoire se fait côté Node.
-    // À grande échelle : remplacer par une fonction SQL `order by random() limit n`.
-    let q = this.db.from('questions').select('id, question_tracks!inner(track_id)')
+  async listCandidateQuestions(f: QuestionFilter): Promise<Candidate[]> {
+    // Seuls id, matière et difficulté sont rapatriés (léger) ; le tirage pondéré se fait côté Node.
+    let q = this.db.from('questions').select('id, subject_id, difficulty, question_tracks!inner(track_id)')
       .eq('status', 'published').eq('question_tracks.track_id', f.trackId)
     if (f.subjectId) q = q.eq('subject_id', f.subjectId)
     if (f.chapterId) q = q.eq('chapter_id', f.chapterId)
     if (f.freeOnly) q = q.eq('is_free', true)
-    return must(await q.limit(2000)).map((r: Row) => r.id as string)
+    return must(await q.limit(5000)).map((r: Row) => ({ id: r.id, subjectId: r.subject_id, difficulty: r.difficulty }))
+  }
+  async getQuestionHistory(userId: string, subjectIds?: string[]): Promise<QuestionHistory[]> {
+    const rows = must(await this.db.rpc('user_question_history', { p_user: userId, p_subjects: subjectIds?.length ? subjectIds : null }))
+    return (rows as Row[]).map((r) => ({
+      questionId: r.question_id, subjectId: r.subject_id, difficulty: r.difficulty, lastCorrect: r.last_correct,
+      lastAnsweredAt: r.last_answered_at, timesAnswered: Number(r.times_answered),
+    }))
   }
   async getPaperQuestionIds(paperId: string) {
     return must(await this.db.from('exam_paper_questions').select('question_id').eq('paper_id', paperId).order('position')).map((r: Row) => r.question_id as string)

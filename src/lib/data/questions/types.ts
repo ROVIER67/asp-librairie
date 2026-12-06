@@ -25,6 +25,7 @@ export interface QDef {
   explanation: string
   /** Visible dans l'offre gratuite */
   free?: boolean
-  difficulty?: 1 | 2 | 3
+  /** 1 Facile · 2 Moyen · 3 Difficile · 4 Niveau examen (défaut : 2) */
+  difficulty?: 1 | 2 | 3 | 4
   source?: string
 }

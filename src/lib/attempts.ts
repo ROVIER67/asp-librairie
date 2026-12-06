@@ -6,7 +6,7 @@ import 'server-only'
 import { getRepo, type Repo } from './data/repo'
 import { cameroonDay, decideAccess, passCoversNow, type AccessDecision } from './access'
 import { DEFAULT_SCORING, gradeQuestion, isPastDeadline, scoreAttempt } from './scoring'
-import { shuffle } from './format'
+import { pickQuestions } from './progression'
 import { renderRich } from './rich-text'
 import type { Attempt, AttemptAnswer, AttemptMode, FullQuestion, PublicQuestion } from './types'
 
@@ -51,10 +51,13 @@ export async function startAttempt(input: StartInput): Promise<Attempt> {
   if (paper) {
     questionIds = await repo.getPaperQuestionIds(paper.id)
   } else {
-    const candidates = await repo.listCandidateQuestionIds({
+    const candidates = await repo.listCandidateQuestions({
       trackId: track.id, subjectId: input.subjectId, chapterId: input.chapterId, freeOnly: decision.plan === 'free_quota',
     })
-    questionIds = shuffle(candidates).slice(0, 'questionCount' in decision ? decision.questionCount : 0)
+    // Tirage adapté au niveau de l'élève, sans reposer ce qu'il a déjà réussi tant qu'il reste du neuf.
+    const subjectIds = [...new Set(candidates.map((c) => c.subjectId))]
+    const history = candidates.length ? await repo.getQuestionHistory(input.userId, subjectIds) : []
+    questionIds = pickQuestions(candidates, history, 'questionCount' in decision ? decision.questionCount : 0)
   }
   if (!questionIds.length) throw new AttemptError('no_questions', 404)
 
@@ -196,6 +199,7 @@ export interface RenderedQuestion {
   type: PublicQuestion['type']
   chapterId: string | null
   sourceLabel: string | null
+  difficulty: number
   stemHtml: string
   options: RenderedOption[]
 }
@@ -207,6 +211,7 @@ export function renderPublicQuestion(q: FullQuestion, locale: 'fr' | 'en'): Rend
     type: q.type,
     chapterId: q.chapterId,
     sourceLabel: q.sourceLabel,
+    difficulty: q.difficulty,
     stemHtml: renderRich(locale === 'en' && q.stemEn ? q.stemEn : q.stemFr),
     options: q.options.map((o) => ({ id: o.id, html: renderRich(locale === 'en' && o.textEn ? o.textEn : o.textFr) })),
   }

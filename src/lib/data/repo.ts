@@ -4,6 +4,7 @@
 // • supabase : production (Postgres via la clé service_role, côté serveur)
 // =====================================================================
 import 'server-only'
+import type { Candidate, QuestionHistory } from '../progression'
 import type {
   AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan,
   Profile, Subject, SubjectScore, Track, TrackSubject, UserDevice, UserPass, UserSession,
@@ -47,7 +48,10 @@ export interface Repo {
   countPublishedQuestions(): Promise<number>
 
   // Contenu (serveur uniquement)
-  listCandidateQuestionIds(filter: QuestionFilter): Promise<string[]>
+  /** Questions publiées correspondant au filtre, avec matière et difficulté (pour la progression). */
+  listCandidateQuestions(filter: QuestionFilter): Promise<Candidate[]>
+  /** Dernière réponse corrigée de l'élève à chaque question (filtrable par matières). */
+  getQuestionHistory(userId: string, subjectIds?: string[]): Promise<QuestionHistory[]>
   getPaperQuestionIds(paperId: string): Promise<string[]>
   /** Renvoie les questions complètes DANS L'ORDRE des ids demandés. */
   getQuestions(ids: string[]): Promise<FullQuestion[]>
