@@ -62,7 +62,7 @@ describe('banque de questions', () => {
       const qs = seed.questions.filter((q) => q.subjectId === ts.subjectId && ids.has(q.id))
       const track = seed.tracks.find((t) => t.id === ts.trackId)!.slug
       const subject = seed.subjects.find((s) => s.id === ts.subjectId)!.slug
-      if (qs.length < 10) problems.push(`${track}/${subject} : ${qs.length} questions`)
+      if (qs.length < 30) problems.push(`${track}/${subject} : ${qs.length} questions (30 au moins)`)
       if (qs.filter((q) => q.isFree).length < 3) problems.push(`${track}/${subject} : ${qs.filter((q) => q.isFree).length} gratuites`)
     }
     expect(problems).toEqual([])
