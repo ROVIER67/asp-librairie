@@ -182,6 +182,20 @@ export interface UserPass {
   status: 'active' | 'cancelled'
 }
 
+/** Pass offert par l'administration (sans paiement), pour la liste « Pass offerts ». */
+export interface GiftedPassRow {
+  id: string
+  userId: string
+  fullName: string | null
+  phone: string | null
+  planName: string
+  startsAt: string
+  endsAt: string
+  status: 'active' | 'cancelled'
+  note: string | null
+  createdAt: string
+}
+
 export interface ChapterStat {
   subjectId: string
   chapterId: string | null

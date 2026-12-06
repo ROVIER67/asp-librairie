@@ -8,7 +8,7 @@ import type { Candidate, QuestionHistory } from '../progression'
 import type {
   AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan,
   Profile, Subject, SubjectScore, SujetAttempt, Track, TrackSubject, UserDevice, UserPass, UserSession, SujetReview, SujetReviewInput, SujetReviewStatus,
-  PasswordReset,
+  PasswordReset, GiftedPassRow,
 } from '../types'
 
 export interface QuestionFilter {
@@ -102,6 +102,11 @@ export interface Repo {
   recordPaymentEvent(e: { provider: string; providerEventId: string; paymentId: string | null; signatureValid: boolean; payload: unknown }): Promise<boolean>
   /** Idempotent : un paiement n'active jamais deux passes. */
   activatePassFromPayment(paymentId: string): Promise<UserPass>
+  /** Pass offert (sans paiement) : cumulé avec un pass en cours comme un pass payé. */
+  grantPass(input: { userId: string; planId: string; grantedBy: string; note: string | null }): Promise<UserPass>
+  listGiftedPasses(limit?: number): Promise<GiftedPassRow[]>
+  /** Annule un pass offert (jamais un pass payé). Renvoie false si introuvable ou payé. */
+  cancelGiftedPass(passId: string): Promise<boolean>
 
   // Appareils et sessions (anti-partage)
   listDevices(userId: string): Promise<UserDevice[]>

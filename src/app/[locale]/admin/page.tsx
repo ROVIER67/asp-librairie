@@ -9,6 +9,7 @@ import { formatDateTime, formatXaf } from '@/lib/format'
 import type { AdminPeriodStats } from '@/lib/types'
 import { AdminReviewsSection } from '@/components/AdminReviewsSection'
 import { ResetCodeButton } from '@/components/AdminResetCode'
+import { CancelGiftButton, GiftPassButton, type GiftPlan } from '@/components/AdminGiftPass'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Administration', robots: { index: false, follow: false } }
@@ -73,12 +74,19 @@ export default async function AdminPage({ params, searchParams }: {
   const paidOnly = payants === '1'
 
   const repo = await getRepo()
-  const [overview, users, payments, reviews] = await Promise.all([
+  const [overview, users, payments, reviews, gifted, plans] = await Promise.all([
     repo.getAdminOverview(),
     repo.listAdminUsers({ search: q.trim(), paidOnly, limit: 500 }),
     repo.listAdminPayments(100),
     repo.listSujetReviews(),
+    repo.listGiftedPasses(200),
+    repo.listPlans(),
   ])
+  const giftPlans: GiftPlan[] = plans.sort((a, b) => a.position - b.position).map((p) => ({
+    id: p.id, name: p.nameFr, duration: p.fixedEndDate ? `jusqu’au ${new Date(`${p.fixedEndDate}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}` : `${p.durationDays} jours`,
+  }))
+  const nowMs = Date.now()
+  const giftedActive = gifted.filter((g) => g.status === 'active' && new Date(g.endsAt).getTime() > nowMs)
   const totalSold = overview.plans.reduce((a, p) => a + p.count, 0)
   const totalRevenue = overview.plans.reduce((a, p) => a + p.revenue, 0)
 
@@ -127,7 +135,7 @@ export default async function AdminPage({ params, searchParams }: {
           </table>
         </div>
         <p className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-slate-600">
-          <span>✅ Élèves avec un pass actif : <b>{nf.format(overview.activePasses)}</b></span>
+          <span>✅ Élèves avec un pass actif : <b>{nf.format(overview.activePasses)}</b>{giftedActive.length > 0 && <> (dont {nf.format(new Set(giftedActive.map((g) => g.userId)).size)} avec un pass offert)</>}</span>
           <span>⏳ Paiements en attente : <b>{nf.format(overview.pending)}</b></span>
           <span>❌ Échoués ou abandonnés : <b>{nf.format(overview.failed)}</b></span>
         </p>
@@ -161,13 +169,53 @@ export default async function AdminPage({ params, searchParams }: {
                   <td className="py-2 text-right font-bold">{u.paidTotal ? xaf(u.paidTotal) : '—'}</td>
                   <td className="py-2 whitespace-nowrap">{dt(u.passEndsAt)}</td>
                   <td className="py-2 whitespace-nowrap text-slate-500">{dt(u.lastSeenAt)}</td>
-                  <td className="py-2"><ResetCodeButton userId={u.id} name={u.fullName} phone={u.phone} /></td>
+                  <td className="py-2"><div className="flex flex-col items-start gap-1">
+                    <ResetCodeButton userId={u.id} name={u.fullName} phone={u.phone} />
+                    <GiftPassButton userId={u.id} name={u.fullName} phone={u.phone} plans={giftPlans} />
+                  </div></td>
                 </tr>
               ))}
               {users.length === 0 && <tr><td colSpan={8} className="py-6 text-center text-slate-500">Aucun inscrit pour ce filtre.</td></tr>}
             </tbody>
           </table>
         </div>
+      </section>
+
+      {/* Pass offerts */}
+      <section className="card" id="pass-offerts">
+        <h2 className="text-lg font-bold">Pass offerts <span className="text-sm font-normal text-slate-500">({nf.format(giftedActive.length)} actif{giftedActive.length > 1 ? 's' : ''} · {nf.format(gifted.length)} au total)</span></h2>
+        <p className="text-sm text-slate-500">
+          Pour le test pilote : offre un pass depuis la liste des inscrits (🎁 Offrir un pass). Ces pass sont gratuits et ne comptent pas dans les ventes.
+        </p>
+        {gifted.length > 0 && (
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full [&_td]:pr-4 [&_th]:pr-4 min-w-[760px] text-sm">
+              <thead className="text-left text-slate-500">
+                <tr><th className="py-2">Offert le</th><th className="py-2">Élève</th><th className="py-2">Téléphone</th><th className="py-2">Pass</th><th className="py-2">Jusqu’au</th><th className="py-2">Note</th><th className="py-2">Statut</th></tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {gifted.map((g) => {
+                  const expired = new Date(g.endsAt).getTime() <= nowMs
+                  return (
+                    <tr key={g.id}>
+                      <td className="py-2 whitespace-nowrap">{dt(g.createdAt)}</td>
+                      <td className="py-2">{g.fullName ?? '—'}</td>
+                      <td className="py-2"><Phone phone={g.phone} /></td>
+                      <td className="py-2">{g.planName}</td>
+                      <td className="py-2 whitespace-nowrap">{dt(g.endsAt)}</td>
+                      <td className="py-2 text-slate-600">{g.note ?? '—'}</td>
+                      <td className="py-2">
+                        {g.status === 'cancelled' ? <span className="chip bg-slate-100 text-slate-600">Annulé</span>
+                          : expired ? <span className="chip bg-slate-100 text-slate-600">Terminé</span>
+                          : <span className="flex flex-wrap items-center gap-2"><span className="chip bg-emerald-100 text-emerald-800">Actif</span><CancelGiftButton passId={g.id} name={g.fullName} /></span>}
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
 
       {/* Paiements */}

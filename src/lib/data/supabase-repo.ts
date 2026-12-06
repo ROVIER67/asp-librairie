@@ -5,11 +5,11 @@
 // =====================================================================
 import 'server-only'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-import type { AttemptCompletion, NewAttempt, NewPayment, QuestionFilter, Repo } from './repo'
+import { computePassWindow, type AttemptCompletion, type NewAttempt, type NewPayment, type QuestionFilter, type Repo } from './repo'
 import type { Candidate, QuestionHistory } from '../progression'
 import { planReviewUpsert, reviewerKey } from '../sujets/review-plan'
 import type {
-  AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan, Profile,
+  GiftedPassRow, AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan, Profile,
   Subject, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, PasswordReset, Track, TrackSubject, UserDevice, UserPass, UserSession,
 } from '../types'
 
@@ -346,6 +346,31 @@ export class SupabaseRepo implements Repo {
     // Transaction + verrou de ligne dans la fonction SQL (voir 0001_init.sql)
     const passId = must(await this.db.rpc('activate_pass_from_payment', { p_payment_id: paymentId })) as string
     return toPass(must(await this.db.from('user_passes').select('*').eq('id', passId).single()))
+  }
+
+  async grantPass(input: { userId: string; planId: string; grantedBy: string; note: string | null }) {
+    const plan = toPlan(must(await this.db.from('plans').select('*').eq('id', input.planId).single()))
+    const { startsAt, endsAt } = computePassWindow(plan, await this.getActivePasses(input.userId))
+    return toPass(must(await this.db.from('user_passes').insert({
+      user_id: input.userId, plan_id: plan.id, payment_id: null, track_id: plan.trackId,
+      starts_at: startsAt.toISOString(), ends_at: endsAt.toISOString(),
+      granted_by: input.grantedBy, grant_note: input.note,
+    }).select('*').single()))
+  }
+  async listGiftedPasses(limit = 200) {
+    const rows = must(await this.db.from('user_passes').select('*, plans(name_fr)').is('payment_id', null).order('created_at', { ascending: false }).limit(limit)) as Row[]
+    const ids = [...new Set(rows.map((r) => r.user_id as string))]
+    const profiles = ids.length ? must(await this.db.from('profiles').select('id, full_name, phone').in('id', ids)) as Row[] : []
+    const byId = new Map(profiles.map((p) => [p.id as string, p]))
+    return rows.map((r): GiftedPassRow => ({
+      id: r.id, userId: r.user_id, fullName: byId.get(r.user_id)?.full_name ?? null, phone: byId.get(r.user_id)?.phone ?? null,
+      planName: r.plans?.name_fr ?? '—', startsAt: r.starts_at, endsAt: r.ends_at, status: r.status, note: r.grant_note, createdAt: r.created_at,
+    }))
+  }
+  async cancelGiftedPass(passId: string) {
+    const rows = must(await this.db.from('user_passes').update({ status: 'cancelled', cancelled_at: new Date().toISOString() })
+      .eq('id', passId).is('payment_id', null).select('id')) as Row[]
+    return rows.length > 0
   }
 
   // ---------- Appareils et sessions ----------

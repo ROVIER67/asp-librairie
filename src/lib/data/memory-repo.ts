@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto'
 import { buildSeed, type Seed } from './seed-data'
 import { computePassWindow, type AttemptCompletion, type NewAttempt, type NewPayment, type QuestionFilter, type Repo } from './repo'
 import type { Candidate, QuestionHistory } from '../progression'
-import type { AdminOverview, AdminPaymentRow, AdminPeriodStats, AdminUserRow, Attempt, AttemptAnswer, ChapterStat, Payment, Profile, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, PasswordReset, UserPass, UserDevice, UserSession } from '../types'
+import type { AdminOverview, AdminPaymentRow, AdminPeriodStats, AdminUserRow, Attempt, AttemptAnswer, ChapterStat, Payment, Profile, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, PasswordReset, GiftedPassRow, UserPass, UserDevice, UserSession } from '../types'
 import { planReviewUpsert } from '../sujets/review-plan'
 
 export interface DemoUser {
@@ -25,7 +25,7 @@ interface Store {
   answers: Map<string, Map<string, AttemptAnswer>> // attemptId → questionId → réponse
   payments: Map<string, Payment>
   paymentEvents: Set<string>
-  passes: UserPass[]
+  passes: (UserPass & { grantedBy?: string | null; grantNote?: string | null; createdAt?: string })[]
   devices: UserDevice[]
   sessions: Map<string, UserSession>
   sujetAttempts: Map<string, SujetAttempt>
@@ -305,6 +305,40 @@ class MemoryRepo implements Repo {
     }
     this.s.passes.push(pass)
     return clone(pass)
+  }
+
+  async grantPass(input: { userId: string; planId: string; grantedBy: string; note: string | null }) {
+    const plan = this.s.seed.plans.find((p) => p.id === input.planId)
+    if (!plan) throw new Error('plan not found')
+    const active = this.s.passes.filter((p) => p.userId === input.userId && p.status === 'active' && new Date(p.endsAt).getTime() > Date.now())
+    const { startsAt, endsAt } = computePassWindow(plan, active)
+    const pass = {
+      id: randomUUID(), userId: input.userId, planId: plan.id, paymentId: null, trackId: plan.trackId,
+      startsAt: startsAt.toISOString(), endsAt: endsAt.toISOString(), status: 'active' as const,
+      grantedBy: input.grantedBy, grantNote: input.note, createdAt: new Date().toISOString(),
+    }
+    this.s.passes.push(pass)
+    const { grantedBy: _g, grantNote: _n, createdAt: _c, ...out } = pass
+    return clone(out)
+  }
+  async listGiftedPasses(limit = 200) {
+    return this.s.passes.filter((p) => p.paymentId === null)
+      .sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''))
+      .slice(0, limit)
+      .map((p): GiftedPassRow => {
+        const u = this.s.profiles.get(p.userId)
+        return {
+          id: p.id, userId: p.userId, fullName: u?.fullName ?? null, phone: u?.phone ?? null,
+          planName: this.s.seed.plans.find((x) => x.id === p.planId)?.nameFr ?? '—',
+          startsAt: p.startsAt, endsAt: p.endsAt, status: p.status, note: p.grantNote ?? null, createdAt: p.createdAt ?? p.startsAt,
+        }
+      })
+  }
+  async cancelGiftedPass(passId: string) {
+    const p = this.s.passes.find((x) => x.id === passId && x.paymentId === null)
+    if (!p) return false
+    p.status = 'cancelled'
+    return true
   }
 
   // ---------- Appareils et sessions ----------
