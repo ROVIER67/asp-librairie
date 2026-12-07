@@ -1,8 +1,10 @@
 // Espace administrateur : visites, inscriptions et paiements.
-// Réservé aux comptes au rôle « admin » ; tout autre visiteur voit une page 404.
-import { notFound } from 'next/navigation'
+// Réservé aux comptes au rôle « admin ». Visiteur non connecté : renvoyé vers
+// la connexion (retour ici ensuite) ; compte connecté non admin : page 404.
+import { notFound, redirect } from 'next/navigation'
 import Link from 'next/link'
 import { adminPasswordConfigured, getAdminUser, isAdminUnlocked } from '@/lib/admin'
+import { getCurrentUser } from '@/lib/auth/session'
 import { AdminLockButton, AdminUnlockForm } from '@/components/AdminLock'
 import { getRepo } from '@/lib/data/repo'
 import { formatDateTime, formatXaf } from '@/lib/format'
@@ -65,6 +67,7 @@ export default async function AdminPage({ params, searchParams }: {
   searchParams: Promise<{ q?: string; payants?: string }>
 }) {
   const { locale } = await params
+  if (!(await getCurrentUser())) redirect(`/${locale}/connexion?next=/${locale}/admin`)
   const admin = await getAdminUser()
   if (!admin) notFound()
   if (!(await isAdminUnlocked(admin.id))) {
