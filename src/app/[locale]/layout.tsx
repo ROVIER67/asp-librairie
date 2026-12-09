@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import Script from 'next/script'
 import 'katex/dist/katex.min.css'
 import '../globals.css'
 import { getDictionary, isLocale, locales } from '@/lib/i18n'
@@ -54,6 +55,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             </div>
           </footer>
         </I18nProvider>
+        {/* Assistant client « Une question ? » (fonction Supabase assistant, textes dans sites.ts) */}
+        <Script src="https://hqtqpsclblziryiihkem.supabase.co/functions/v1/assistant?site=examens" strategy="afterInteractive" />
       </body>
     </html>
   )
