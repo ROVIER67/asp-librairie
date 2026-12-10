@@ -18,3 +18,7 @@ create table if not exists sequence_copies (
 create index if not exists idx_sequence_copies_user on sequence_copies(user_id, sequence_id);
 alter table sequence_copies enable row level security;
 -- Aucune politique : seul le serveur (service_role) lit et écrit.
+
+-- Seau privé des copies (créé le 10 déc. 2026) : images acceptées, 2 Mo max par fichier.
+insert into storage.buckets (id, name, public) values ('epreuves-sequence', 'epreuves-sequence', false) on conflict (id) do nothing;
+update storage.buckets set allowed_mime_types = array['application/pdf','image/jpeg','image/png','image/webp'], file_size_limit = 2000000 where id = 'epreuves-sequence';
