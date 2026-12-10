@@ -234,6 +234,11 @@ export const fr = {
     },
   },
   sequences: {
+    camTake: 'Prendre la photo',
+    camSend: 'Envoyer ({n})',
+    camCancel: 'Annuler',
+    camPages: '{n} page(s) photographiée(s) sur {max} au plus. Appuie sur le rond pour chaque page, puis sur Envoyer.',
+    camDenied: 'L’appareil photo est bloqué. Autorise la caméra pour ce site dans ton navigateur, ou utilise « Choisir des photos déjà prises ».',
     copyHintShort: 'Traite l’épreuve sur papier, puis prends ta copie en photo : le corrigé s’ouvre aussitôt. Plusieurs pages ?',
     fromGallery: 'Choisir des photos déjà prises',
     sendCopy: 'Photographier ma copie pour débloquer le corrigé',

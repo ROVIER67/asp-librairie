@@ -2,14 +2,14 @@
 // Corrigé d'une épreuve de séquence : l'élève envoie d'abord la photo de sa copie
 // (compressée ici, dans le téléphone), puis le corrigé s'ouvre ; après lecture,
 // il se donne une note sur 20 qui alimente son suivi.
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useI18n } from './I18nProvider'
 
 const MAX_FILES = 4
 const MAX_SIDE = 1600
 const MAX_BYTES = 1_400_000
 
-async function compress(file: File): Promise<Blob> {
+async function compress(file: Blob): Promise<Blob> {
   const bitmap = await createImageBitmap(file)
   const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height))
   const canvas = document.createElement('canvas')
@@ -34,7 +34,9 @@ export function SequenceCorrection({
   const [score, setScore] = useState<number | null>(scoreInitially)
   const [scoreInput, setScoreInput] = useState('')
 
-  async function send(list: FileList | null) {
+  const [camera, setCamera] = useState(false)
+
+  async function send(list: FileList | Blob[] | null) {
     const files = Array.from(list ?? []).slice(0, MAX_FILES)
     if (!files.length) return
     setBusy(true); setError(null)
@@ -43,7 +45,7 @@ export function SequenceCorrection({
       for (const [i, f] of files.entries()) form.append('photos', await compress(f), `copie-${i + 1}.jpg`)
       const res = await fetch(`/api/sequences/${id}/copie`, { method: 'POST', body: form })
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? 'upload_failed')
-      setSent(true)
+      setSent(true); setCamera(false)
     } catch (e) {
       setError((e as Error).message === 'photo_too_big' ? s.errorTooBig : s.errorUpload)
     } finally { setBusy(false) }
@@ -63,11 +65,20 @@ export function SequenceCorrection({
     // affiche le sélecteur de fichiers) ; la photo part dès qu'elle est prise.
     return (
       <span id={`copie-${id}`} className="block w-full">
-        <label className={`inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-brand-700 ${busy ? 'opacity-50' : ''}`}>
-          {busy ? s.sending : `📸 ${s.sendCopy}`}
-          <input type="file" accept="image/*" capture="environment" className="hidden" disabled={busy}
-            onChange={(e) => { send(e.target.files); e.target.value = '' }} />
-        </label>
+        {canUseCamera() ? (
+          <button type="button" onClick={() => setCamera(true)} disabled={busy}
+            className={`inline-flex items-center gap-1 text-left text-sm font-semibold text-brand-700 ${busy ? 'opacity-50' : ''}`}>
+            {busy ? s.sending : `📸 ${s.sendCopy}`}
+          </button>
+        ) : (
+          <label className={`inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-brand-700 ${busy ? 'opacity-50' : ''}`}>
+            {busy ? s.sending : `📸 ${s.sendCopy}`}
+            <input type="file" accept="image/*" capture="environment" className="hidden" disabled={busy}
+              onChange={(e) => { send(e.target.files); e.target.value = '' }} />
+          </label>
+        )}
+        {camera && <CameraSheet busy={busy} onClose={() => setCamera(false)} onSend={(shots) => send(shots)}
+          labels={{ take: s.camTake, send: s.camSend, cancel: s.camCancel, pages: s.camPages, denied: s.camDenied }} />}
         <span className="mt-1 block text-xs text-slate-500">
           {s.copyHintShort}{' '}
           <label className="cursor-pointer underline">
@@ -96,6 +107,61 @@ export function SequenceCorrection({
         </span>
       )}
       {error && <span className="mt-1 block text-xs font-semibold text-red-600">{error}</span>}
+    </span>
+  )
+}
+
+function canUseCamera(): boolean {
+  return typeof navigator !== 'undefined' && !!navigator.mediaDevices?.getUserMedia
+}
+
+/** Appareil photo dans la page : aucun écran de fichiers, l'élève vise sa copie et appuie. */
+function CameraSheet({ busy, onClose, onSend, labels }: {
+  busy: boolean
+  onClose: () => void
+  onSend: (shots: Blob[]) => void
+  labels: { take: string; send: string; cancel: string; pages: string; denied: string }
+}) {
+  const video = useRef<HTMLVideoElement>(null)
+  const [shots, setShots] = useState<Blob[]>([])
+  const [failed, setFailed] = useState(false)
+
+  useEffect(() => {
+    let stream: MediaStream | null = null
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 } }, audio: false })
+      .then((st) => { stream = st; if (video.current) { video.current.srcObject = st; video.current.play().catch(() => {}) } })
+      .catch(() => setFailed(true))
+    return () => stream?.getTracks().forEach((tr) => tr.stop())
+  }, [])
+
+  function take() {
+    const v = video.current
+    if (!v || !v.videoWidth) return
+    const c = document.createElement('canvas')
+    c.width = v.videoWidth; c.height = v.videoHeight
+    c.getContext('2d')!.drawImage(v, 0, 0)
+    c.toBlob((b) => { if (b) setShots((xs) => [...xs, b].slice(0, MAX_FILES)) }, 'image/jpeg', 0.85)
+  }
+
+  return (
+    <span className="fixed inset-0 z-50 flex flex-col bg-black">
+      {failed ? (
+        <span className="m-auto max-w-xs p-6 text-center text-sm text-white">{labels.denied}</span>
+      ) : (
+        <video ref={video} playsInline muted className="min-h-0 flex-1 object-contain" />
+      )}
+      <span className="flex items-center justify-between gap-3 bg-black p-4 text-white">
+        <button type="button" onClick={onClose} className="text-sm">{labels.cancel}</button>
+        {!failed && (
+          <button type="button" onClick={take} disabled={busy || shots.length >= MAX_FILES} aria-label={labels.take}
+            className="h-16 w-16 rounded-full border-4 border-white bg-white/30 disabled:opacity-40" />
+        )}
+        <button type="button" onClick={() => onSend(shots)} disabled={busy || shots.length === 0}
+          className="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold disabled:opacity-40">
+          {labels.send.replace('{n}', String(shots.length))}
+        </button>
+      </span>
+      <span className="bg-black pb-4 text-center text-xs text-white/70">{labels.pages.replace('{n}', String(shots.length)).replace('{max}', String(MAX_FILES))}</span>
     </span>
   )
 }

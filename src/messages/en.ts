@@ -235,6 +235,11 @@ export const en: Dict = {
     },
   },
   sequences: {
+    camTake: 'Take photo',
+    camSend: 'Send ({n})',
+    camCancel: 'Cancel',
+    camPages: '{n} page(s) taken, {max} at most. Tap the circle for each page, then Send.',
+    camDenied: 'The camera is blocked. Allow the camera for this site in your browser, or use “Pick photos already taken”.',
     copyHintShort: 'Do the test on paper, then photograph your script: the solutions open right away. Several pages?',
     fromGallery: 'Pick photos already taken',
     sendCopy: 'Photograph my script to unlock the solutions',
