@@ -21,6 +21,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <h2>2. Données collectées</h2>
       <ul>
         <li><strong>Compte</strong> : nom et prénom, numéro de téléphone, mot de passe (enregistré uniquement sous forme chiffrée : personne, pas même l’équipe, ne peut le lire), langue, examen et série choisis.</li>
+        <li><strong>Inscription non terminée</strong> : si tu tapes ton numéro (et ton nom) sur la page d’inscription sans aller au bout, nous les gardons pour pouvoir te recontacter nous-mêmes sur WhatsApp. Aucun message n’est envoyé automatiquement. Tu peux demander leur suppression à tout moment.</li>
         <li><strong>Apprentissage</strong> : réponses aux questions, scores, épreuves passées, temps passé, chapitres à renforcer.</li>
         <li><strong>Paiements</strong> : pass acheté, montant, opérateur (Orange Money ou MTN Mobile Money), numéro Mobile Money utilisé, référence et statut de la transaction. Nous ne recevons jamais ton code secret Mobile Money.</li>
         <li><strong>Sécurité du compte</strong> : un identifiant aléatoire de l’appareil, son type (par exemple « Android · Chrome »), les dates de connexion, et les codes de réinitialisation du mot de passe (enregistrés chiffrés).</li>

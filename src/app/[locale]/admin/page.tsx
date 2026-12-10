@@ -76,13 +76,14 @@ export default async function AdminPage({ params, searchParams }: {
   const paidOnly = payants === '1'
 
   const repo = await getRepo()
-  const [overview, users, payments, reviews, gifted, plans] = await Promise.all([
+  const [overview, users, payments, reviews, gifted, plans, leads] = await Promise.all([
     repo.getAdminOverview(),
     repo.listAdminUsers({ search: q.trim(), paidOnly, limit: 500 }),
     repo.listAdminPayments(100),
     repo.listSujetReviews(),
     repo.listGiftedPasses(200),
     repo.listPlans(),
+    repo.listSignupLeads(200),
   ])
   const giftPlans: GiftPlan[] = plans.sort((a, b) => a.position - b.position).map((p) => ({
     id: p.id, name: p.nameFr, duration: p.fixedEndDate ? `jusqu’au ${new Date(`${p.fixedEndDate}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}` : `${p.durationDays} jours`,
@@ -181,6 +182,34 @@ export default async function AdminPage({ params, searchParams }: {
             </tbody>
           </table>
         </div>
+      </section>
+
+      {/* Numéros tapés sans inscription terminée */}
+      <section className="card" id="a-relancer">
+        <h2 className="text-lg font-bold">À relancer <span className="text-sm font-normal text-slate-500">({nf.format(leads.length)})</span></h2>
+        <p className="text-sm text-slate-500">
+          Élèves qui ont tapé leur numéro sur la page d’inscription sans terminer. Ils disparaissent de cette liste dès qu’ils créent leur compte.
+          Ceux qui ont commencé un paiement sans le finir sont dans « Derniers paiements » (statut Abandonné ou Échoué).
+        </p>
+        {leads.length > 0 && (
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full [&_td]:pr-4 [&_th]:pr-4 min-w-[560px] text-sm">
+              <thead className="text-left text-slate-500">
+                <tr><th className="py-2">Nom tapé</th><th className="py-2">Téléphone / WhatsApp</th><th className="py-2">Première fois</th><th className="py-2">Dernière fois</th></tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {leads.map((l) => (
+                  <tr key={l.phone}>
+                    <td className="py-2">{l.fullName ?? '—'}</td>
+                    <td className="py-2"><Phone phone={l.phone} name={l.fullName} /></td>
+                    <td className="py-2 whitespace-nowrap">{dt(l.createdAt)}</td>
+                    <td className="py-2 whitespace-nowrap text-slate-500">{dt(l.updatedAt)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
 
       {/* Pass offerts */}

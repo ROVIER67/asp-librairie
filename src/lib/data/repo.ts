@@ -8,7 +8,7 @@ import type { Candidate, QuestionHistory } from '../progression'
 import type {
   AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan,
   Profile, Subject, SubjectScore, SujetAttempt, Track, TrackSubject, UserDevice, UserPass, UserSession, SujetReview, SujetReviewInput, SujetReviewStatus,
-  PasswordReset, GiftedPassRow, SequenceCopy,
+  PasswordReset, GiftedPassRow, SequenceCopy, SignupLead,
 } from '../types'
 
 export interface QuestionFilter {
@@ -88,6 +88,10 @@ export interface Repo {
   recordSequenceCopy(userId: string, sequenceId: string, files: string[], totalBytes: number): Promise<void>
   /** Une ligne par épreuve (la dernière copie envoyée), la plus récente d'abord. */
   listSequenceCopies(userId: string): Promise<SequenceCopy[]>
+  /** Numéro tapé à l'inscription, même si l'élève ne valide pas. */
+  recordSignupLead(phone: string, fullName: string | null): Promise<void>
+  /** Numéros tapés sans compte créé ensuite (les plus récents d'abord). */
+  listSignupLeads(limit?: number): Promise<SignupLead[]>
   /** Note que l'élève se donne après avoir lu le corrigé (sur sa dernière copie). */
   setSequenceSelfScore(userId: string, sequenceId: string, score20: number): Promise<boolean>
 

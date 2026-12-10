@@ -197,6 +197,7 @@ export const en: Dict = {
     phone: 'Phone number',
     password: 'Password',
     passwordHint: 'At least 6 characters',
+    leadNotice: 'As soon as you type your number, we keep it so we can contact you on WhatsApp, even if you do not finish signing up.',
     submitLogin: 'Log in',
     submitSignup: 'Create my account',
     noAccount: 'No account yet?',

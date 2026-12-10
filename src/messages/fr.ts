@@ -196,6 +196,7 @@ export const fr = {
     phone: 'Numéro de téléphone',
     password: 'Mot de passe',
     passwordHint: '6 caractères minimum',
+    leadNotice: 'Dès que tu tapes ton numéro, nous le gardons pour pouvoir te recontacter sur WhatsApp, même si tu ne termines pas ton inscription.',
     submitLogin: 'Se connecter',
     submitSignup: 'Créer mon compte',
     noAccount: 'Pas encore de compte ?',

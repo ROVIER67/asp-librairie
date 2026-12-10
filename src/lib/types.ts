@@ -329,6 +329,13 @@ export interface PasswordReset {
 }
 
 /** Copie d'épreuve de séquence envoyée par un élève (la plus récente par épreuve). */
+export interface SignupLead {
+  phone: string
+  fullName: string | null
+  createdAt: string
+  updatedAt: string
+}
+
 export interface SequenceCopy {
   sequenceId: string
   createdAt: string

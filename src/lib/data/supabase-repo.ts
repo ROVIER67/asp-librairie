@@ -10,7 +10,7 @@ import type { Candidate, QuestionHistory } from '../progression'
 import { planReviewUpsert, reviewerKey } from '../sujets/review-plan'
 import type {
   GiftedPassRow, AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan, Profile,
-  Subject, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, PasswordReset, Track, TrackSubject, UserDevice, UserPass, UserSession, SequenceCopy } from '../types'
+  Subject, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, PasswordReset, Track, TrackSubject, UserDevice, UserPass, UserSession, SequenceCopy, SignupLead } from '../types'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = Record<string, any>
@@ -267,6 +267,18 @@ export class SupabaseRepo implements Repo {
     const row: Row = {}
     for (const [k, v] of Object.entries(patch)) if (SUJET_COLUMNS[k]) row[SUJET_COLUMNS[k]] = v
     return toSujetAttempt(must(await this.db.from('sujet_attempts').update(row).eq('id', id).select().single()))
+  }
+  async recordSignupLead(phone: string, fullName: string | null) {
+    const row: Row = { phone, updated_at: new Date().toISOString() }
+    if (fullName) row.full_name = fullName
+    must(await this.db.from('signup_leads').upsert(row, { onConflict: 'phone' }))
+  }
+  async listSignupLeads(limit = 200) {
+    const rows = must(await this.db.from('signup_leads').select('*').order('updated_at', { ascending: false }).limit(limit)) as Row[]
+    if (!rows.length) return []
+    const taken = must(await this.db.from('profiles').select('phone').in('phone', rows.map((r) => r.phone))) as Row[]
+    const has = new Set(taken.map((t) => t.phone as string))
+    return rows.filter((r) => !has.has(r.phone)).map((r): SignupLead => ({ phone: r.phone, fullName: r.full_name, createdAt: r.created_at, updatedAt: r.updated_at }))
   }
   async recordSequenceCopy(userId: string, sequenceId: string, files: string[], totalBytes: number) {
     must(await this.db.from('sequence_copies').insert({ user_id: userId, sequence_id: sequenceId, files, total_bytes: totalBytes }))

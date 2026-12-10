@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto'
 import { buildSeed, type Seed } from './seed-data'
 import { computePassWindow, type AttemptCompletion, type NewAttempt, type NewPayment, type QuestionFilter, type Repo } from './repo'
 import type { Candidate, QuestionHistory } from '../progression'
-import type { AdminOverview, AdminPaymentRow, AdminPeriodStats, AdminUserRow, Attempt, AttemptAnswer, ChapterStat, Payment, Profile, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, PasswordReset, GiftedPassRow, UserPass, UserDevice, UserSession, SequenceCopy } from '../types'
+import type { AdminOverview, AdminPaymentRow, AdminPeriodStats, AdminUserRow, Attempt, AttemptAnswer, ChapterStat, Payment, Profile, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, PasswordReset, GiftedPassRow, UserPass, UserDevice, UserSession, SequenceCopy, SignupLead } from '../types'
 import { planReviewUpsert } from '../sujets/review-plan'
 
 export interface DemoUser {
@@ -32,6 +32,7 @@ interface Store {
   sujetReviews: SujetReview[]
   passwordResets: PasswordReset[]
   sequenceCopies: { userId: string; sequenceId: string; files: string[]; totalBytes: number; createdAt: string; selfScore20: number | null }[]
+  signupLeads: Map<string, SignupLead>
   visits: { visitorId: string; userId: string | null; path: string; referrer: string | null; createdAt: string }[]
 }
 
@@ -55,6 +56,7 @@ export function memoryStore(): Store {
     sujetReviews: [],
     passwordResets: [],
     sequenceCopies: [],
+    signupLeads: new Map(),
   }
   return g.__rtemStore
 }
@@ -229,6 +231,15 @@ class MemoryRepo implements Repo {
     const next = { ...cur, ...clone(patch), id: cur.id, userId: cur.userId, sujetSlug: cur.sujetSlug, startedAt: cur.startedAt }
     this.s.sujetAttempts.set(id, next)
     return clone(next)
+  }
+  async recordSignupLead(phone: string, fullName: string | null) {
+    const now = new Date().toISOString()
+    const prev = this.s.signupLeads.get(phone)
+    this.s.signupLeads.set(phone, { phone, fullName: fullName ?? prev?.fullName ?? null, createdAt: prev?.createdAt ?? now, updatedAt: now })
+  }
+  async listSignupLeads(limit = 200) {
+    return [...this.s.signupLeads.values()].filter((l) => !this.s.users.has(l.phone))
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, limit).map(clone)
   }
   async recordSequenceCopy(userId: string, sequenceId: string, files: string[], totalBytes: number) {
     this.s.sequenceCopies.push({ userId, sequenceId, files, totalBytes, createdAt: new Date().toISOString(), selfScore20: null })

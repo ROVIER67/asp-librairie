@@ -49,21 +49,34 @@ export function AuthForm({ kind, next }: { kind: 'login' | 'signup'; next: strin
   }
 
   const isSignup = kind === 'signup'
+  // Inscription : le numéro est gardé dès qu'il est tapé (mention visible sous la case),
+  // pour que l'équipe puisse relancer l'élève à la main s'il ne termine pas.
+  const [leadSent, setLeadSent] = useState('')
+  function saveLead(e: React.FocusEvent<HTMLInputElement>) {
+    if (!isSignup || !e.currentTarget.form) return
+    const f = new FormData(e.currentTarget.form)
+    const phone = String(f.get('phone') ?? '').replace(/\D/g, '')
+    const fullName = String(f.get('fullName') ?? '').trim()
+    if (phone.length < 9 || `${phone}|${fullName}` === leadSent) return
+    setLeadSent(`${phone}|${fullName}`)
+    fetch('/api/auth/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone, fullName }), keepalive: true }).catch(() => {})
+  }
   const other = isSignup ? 'connexion' : 'inscription'
   return (
     <form onSubmit={onSubmit} className="card space-y-4">
       {isSignup && (
         <label className="block">
           <span className="mb-1 block text-sm font-medium">{t.auth.fullName}</span>
-          <input name="fullName" className="input" autoComplete="name" required minLength={2} maxLength={80} />
+          <input name="fullName" className="input" autoComplete="name" onBlur={saveLead} required minLength={2} maxLength={80} />
         </label>
       )}
       <label className="block">
         <span className="mb-1 block text-sm font-medium">{t.auth.phone}</span>
         <div className="flex gap-2">
           <span className="flex items-center rounded-xl bg-slate-100 px-3 text-slate-600">🇨🇲 +237</span>
-          <input name="phone" className="input" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="6XX XX XX XX" required />
+          <input name="phone" className="input" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="6XX XX XX XX" onBlur={saveLead} required />
         </div>
+        {isSignup && <span className="mt-1 block text-xs text-slate-500">{t.auth.leadNotice}</span>}
       </label>
       <label className="block">
         <span className="mb-1 block text-sm font-medium">{t.auth.password}</span>
