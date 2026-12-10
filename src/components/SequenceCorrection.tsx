@@ -29,7 +29,6 @@ export function SequenceCorrection({
   const { t } = useI18n()
   const s = t.sequences
   const [sent, setSent] = useState(sentInitially)
-  const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [score, setScore] = useState<number | null>(scoreInitially)
@@ -44,7 +43,7 @@ export function SequenceCorrection({
       for (const [i, f] of files.entries()) form.append('photos', await compress(f), `copie-${i + 1}.jpg`)
       const res = await fetch(`/api/sequences/${id}/copie`, { method: 'POST', body: form })
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? 'upload_failed')
-      setSent(true); setOpen(false)
+      setSent(true)
     } catch (e) {
       setError((e as Error).message === 'photo_too_big' ? s.errorTooBig : s.errorUpload)
     } finally { setBusy(false) }
@@ -60,22 +59,24 @@ export function SequenceCorrection({
   }
 
   if (!sent) {
+    // Bouton principal : ouvre directement l'appareil photo (sans « multiple », sinon Android
+    // affiche le sélecteur de fichiers) ; la photo part dès qu'elle est prise.
     return (
       <span id={`copie-${id}`} className="block w-full">
-        {!open ? (
-          <button type="button" onClick={() => setOpen(true)} className="text-sm font-semibold text-brand-700">📸 {s.sendCopy}</button>
-        ) : (
-          <span className="mt-2 block rounded-xl border border-brand-100 bg-white p-3 text-sm">
-            <span className="block text-slate-700">{s.copyHint}</span>
-            <label className={`btn-primary mt-3 inline-block cursor-pointer px-4 py-2 text-sm ${busy ? 'opacity-50' : ''}`}>
-              {busy ? s.sending : `📷 ${s.takePhotos}`}
-              <input type="file" accept="image/*" capture="environment" multiple className="hidden" disabled={busy}
-                onChange={(e) => send(e.target.files)} />
-            </label>
-            <span className="mt-2 block text-xs text-slate-500">{s.copyLimits}</span>
-            {error && <span className="mt-2 block text-xs font-semibold text-red-600">{error}</span>}
-          </span>
-        )}
+        <label className={`inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-brand-700 ${busy ? 'opacity-50' : ''}`}>
+          {busy ? s.sending : `📸 ${s.sendCopy}`}
+          <input type="file" accept="image/*" capture="environment" className="hidden" disabled={busy}
+            onChange={(e) => { send(e.target.files); e.target.value = '' }} />
+        </label>
+        <span className="mt-1 block text-xs text-slate-500">
+          {s.copyHintShort}{' '}
+          <label className="cursor-pointer underline">
+            {s.fromGallery}
+            <input type="file" accept="image/*" multiple className="hidden" disabled={busy}
+              onChange={(e) => { send(e.target.files); e.target.value = '' }} />
+          </label>
+        </span>
+        {error && <span className="mt-1 block text-xs font-semibold text-red-600">{error}</span>}
       </span>
     )
   }

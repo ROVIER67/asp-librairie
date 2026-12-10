@@ -234,7 +234,9 @@ export const fr = {
     },
   },
   sequences: {
-    sendCopy: 'Envoie ta copie pour débloquer le corrigé',
+    copyHintShort: 'Traite l’épreuve sur papier, puis prends ta copie en photo : le corrigé s’ouvre aussitôt. Plusieurs pages ?',
+    fromGallery: 'Choisir des photos déjà prises',
+    sendCopy: 'Photographier ma copie pour débloquer le corrigé',
     copyHint: 'Traite d’abord l’épreuve sur une feuille. Prends ensuite ta copie en photo (1 à 4 pages) : le corrigé s’ouvre dès l’envoi. Ta copie n’est pas notée, c’est pour t’entraîner pour de vrai.',
     takePhotos: 'Prendre ma copie en photo',
     copyLimits: 'Jusqu’à 4 photos. Elles sont réduites automatiquement pour économiser ta connexion.',

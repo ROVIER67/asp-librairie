@@ -235,7 +235,9 @@ export const en: Dict = {
     },
   },
   sequences: {
-    sendCopy: 'Send your script to unlock the solutions',
+    copyHintShort: 'Do the test on paper, then photograph your script: the solutions open right away. Several pages?',
+    fromGallery: 'Pick photos already taken',
+    sendCopy: 'Photograph my script to unlock the solutions',
     copyHint: 'First do the test on paper. Then take a photo of your script (1 to 4 pages): the solutions open as soon as it is sent. Your script is not marked; it is so you really practise.',
     takePhotos: 'Photograph my script',
     copyLimits: 'Up to 4 photos. They are shrunk automatically to save data.',
