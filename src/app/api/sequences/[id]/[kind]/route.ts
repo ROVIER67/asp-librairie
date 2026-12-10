@@ -1,5 +1,6 @@
 // GET  /api/sequences/<id>/<sujet|correction> : ouvre le PDF d'une épreuve de séquence.
-//      Le sujet est libre ; le corrigé demande un Pass ET la copie de l'élève déjà envoyée.
+//      Sujet et corrigé demandent un Pass (décision de Rovier, 10 déc. 2026) ; le corrigé demande
+//      en plus la copie de l'élève déjà envoyée.
 // POST /api/sequences/<id>/note {score20} : note que l'élève se donne après lecture du corrigé.
 // POST /api/sequences/<id>/copie : l'élève envoie les photos de sa copie (1 à 4, compressées
 //      dans le navigateur). Personne ne les corrige : c'est pour qu'il essaie avant de voir le corrigé.
@@ -21,10 +22,10 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const origin = new URL(req.url)
   const base = (process.env.APP_URL ?? origin.origin).replace(/\/$/, '')
 
+  const user = await getCurrentUser()
+  if (!user) return NextResponse.redirect(new URL(`/fr/connexion?next=${encodeURIComponent(origin.searchParams.get('retour') ?? '/fr/examens')}`, base))
+  if (!(await hasPassFor(user, ep))) return NextResponse.redirect(new URL('/fr/abonnement?raison=correction_requires_pass', base))
   if (kind === 'correction') {
-    const user = await getCurrentUser()
-    if (!user) return NextResponse.redirect(new URL(`/fr/connexion?next=${encodeURIComponent(origin.searchParams.get('retour') ?? '/fr/examens')}`, base))
-    if (!(await hasPassFor(user, ep))) return NextResponse.redirect(new URL('/fr/abonnement?raison=correction_requires_pass', base))
     const repo = await getRepo()
     if (!(await repo.listSequenceCopies(user.id)).some((c) => c.sequenceId === ep.id)) {
       return NextResponse.redirect(new URL(`${origin.searchParams.get('retour') ?? '/fr/examens'}#copie-${ep.id}`, base))
@@ -38,7 +39,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
       headers: {
         'Content-Type': 'application/pdf',
         'Content-Disposition': `inline; filename="${file}"`,
-        'Cache-Control': kind === 'sujet' ? 'public, max-age=86400' : 'private, no-store',
+        'Cache-Control': 'private, no-store',
         'X-Robots-Tag': 'noindex',
       },
     })

@@ -107,6 +107,12 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
         <section id="sequences" className="mt-8 scroll-mt-20">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">🗂️ {t.sequences.section}</h2>
           <p className="mt-1 text-sm text-slate-600">{t.sequences.hint}</p>
+          {!hasPass && (
+            <div className="mt-3 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
+              <p>{t.sequences.lockedBanner}</p>
+              <Link href={`/${locale}/abonnement?raison=correction_requires_pass`} className="btn-primary mt-3 inline-block px-4 py-2 text-sm">{t.sequences.lockedCta}</Link>
+            </div>
+          )}
           <div className="mt-3 space-y-3">
             {sequences.map((g) => (
               <details key={g.matiere} className="card p-4">
@@ -121,12 +127,12 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
                         {ep.annee && <span className="text-xs text-slate-500">{ep.annee}</span>}
                       </span>
                       <span className="flex flex-wrap items-center gap-3 text-sm">
-                        <a href={`/api/sequences/${ep.id}/sujet`} target="_blank" rel="noopener" className="font-semibold text-brand-700">📄 {t.sequences.sujet}</a>
-                        {hasPass ? (
+                        {hasPass ? (<>
+                          <a href={`/api/sequences/${ep.id}/sujet`} target="_blank" rel="noopener" className="font-semibold text-brand-700">📄 {t.sequences.sujet}</a>
                           <SequenceCorrection id={ep.id} returnTo={`/${locale}/examens/${track.slug}`}
                             sent={myCopies.some((c) => c.sequenceId === ep.id)}
                             score={myCopies.find((c) => c.sequenceId === ep.id)?.selfScore20 ?? null} />
-                        ) : (
+                        </>) : (
                           <Link href={`/${locale}/abonnement?raison=correction_requires_pass`} className="font-semibold text-slate-500">🔒 {t.sequences.locked}</Link>
                         )}
                       </span>
