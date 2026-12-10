@@ -28,3 +28,6 @@ export function shuffle<T>(items: T[]): T[] {
   }
   return a
 }
+
+/** Fin d'un pass : la borne est exclusive (minuit du lendemain), on affiche le dernier jour inclus. */
+export const formatPassEnd = (iso: string, l: Locale) => formatDate(new Date(new Date(iso).getTime() - 1000).toISOString(), l)

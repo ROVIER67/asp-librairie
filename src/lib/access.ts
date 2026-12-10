@@ -62,3 +62,16 @@ export function passCoversNow(
     && now < new Date(p.endsAt).getTime()
     && (p.trackId === null || p.trackId === trackId))
 }
+
+/**
+ * Le pass couvre-t-il ce parcours ? Le bonus Seconde C (level SECONDE) est ouvert à tout
+ * abonné, quelle que soit sa série (décision de Rovier, 11 déc. 2026).
+ */
+export function passCoversTrack(
+  passes: { status: string; startsAt: string; endsAt: string; trackId: string | null }[],
+  track: { id: string; level: string },
+  now = Date.now(),
+): boolean {
+  if (track.level === 'SECONDE') return passes.some((p) => passCoversNow([p], p.trackId, now))
+  return passCoversNow(passes, track.id, now)
+}

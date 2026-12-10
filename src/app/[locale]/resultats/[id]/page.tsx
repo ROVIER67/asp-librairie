@@ -94,7 +94,7 @@ export default async function ResultPage({ params }: { params: Promise<{ locale:
         <section className="mt-4 rounded-2xl bg-sun-300 p-5">
           <h2 className="font-bold">{t.results.upsellTitle}</h2>
           <p className="mt-1 text-sm">{fmt(t.results.upsellText, { price: formatXaf(Math.min(...plans.map((p) => p.priceXaf)), locale) })}</p>
-          <Link href={`/${locale}/abonnement`} className="btn-primary mt-3">{t.results.upsellCta}</Link>
+          <Link href={`/${locale}/abonnement?serie=${attempt.trackId ?? ""}`} className="btn-primary mt-3">{t.results.upsellCta}</Link>
         </section>
       )}
 

@@ -24,7 +24,7 @@ export function SujetStartButton({ slug, track, label, className = 'btn-sun px-4
       })
       const data = await res.json().catch(() => ({}))
       if (res.status === 401) return router.push(`/${locale}/connexion?next=${encodeURIComponent(location.pathname)}`)
-      if (res.status === 402) return router.push(`/${locale}/abonnement?raison=${data.error}`)
+      if (res.status === 402) return router.push(`/${locale}/abonnement?raison=${data.error}&serie=${track}`)
       if (!res.ok) throw new Error(data.error)
       router.push(`/${locale}/epreuve/${data.id}`)
     } catch {

@@ -137,7 +137,14 @@ export default async function Landing({ params }: { params: LocaleParams }) {
             <p className="mt-1 text-2xl font-extrabold">0 FCFA</p>
             <p className="text-sm text-slate-500">{fmt(t.landing.freePerDay, { n: FREE_DAILY_QUESTIONS })}</p>
           </div>
-          {plans.map((p) => (
+          {plans.length > 3 ? (
+            // Un pass par série : une seule carte, l'élève choisit sa série sur la page Abonnement.
+            <div className="card ring-2 ring-brand-600 sm:col-span-2">
+              <p className="font-semibold">{t.pricing.title}</p>
+              <p className="mt-1 text-2xl font-extrabold text-brand-700">{formatXaf(cheapest, locale)}</p>
+              <p className="text-sm text-slate-500">{t.pricing.subtitle}</p>
+            </div>
+          ) : plans.map((p) => (
             <div key={p.id} className={`card ${p.isHighlighted ? 'ring-2 ring-brand-600' : ''}`}>
               <p className="font-semibold">{pick(locale, p.nameFr, p.nameEn)}</p>
               <p className="mt-1 text-2xl font-extrabold text-brand-700">{formatXaf(p.priceXaf, locale)}</p>

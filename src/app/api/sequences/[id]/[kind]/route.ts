@@ -9,7 +9,7 @@ import { getCurrentUser } from '@/lib/auth/session'
 import { getRepo } from '@/lib/data/repo'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
-import { passCoversNow } from '@/lib/access'
+import { passCoversTrack } from '@/lib/access'
 import { getSequence, sequenceFile, SEQUENCE_DIR, COPY_BUCKET, MAX_COPY_FILES, MAX_COPY_BYTES } from '@/lib/sequences'
 import { supabaseAdmin } from '@/lib/data/supabase-repo'
 import type { SequenceEpreuve } from '@/lib/sequences'
@@ -24,7 +24,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
 
   const user = await getCurrentUser()
   if (!user) return NextResponse.redirect(new URL(`/fr/connexion?next=${encodeURIComponent(origin.searchParams.get('retour') ?? '/fr/examens')}`, base))
-  if (!(await hasPassFor(user, ep))) return NextResponse.redirect(new URL('/fr/abonnement?raison=correction_requires_pass', base))
+  if (!(await hasPassFor(user, ep))) return NextResponse.redirect(new URL(`/fr/abonnement?raison=correction_requires_pass&serie=${ep.tracks[0]}`, base))
   if (kind === 'correction') {
     const repo = await getRepo()
     if (!(await repo.listSequenceCopies(user.id)).some((c) => c.sequenceId === ep.id)) {
@@ -52,7 +52,7 @@ async function hasPassFor(user: SessionUser, ep: SequenceEpreuve): Promise<boole
   const repo = await getRepo()
   const passes = await repo.getActivePasses(user.id)
   const tracks = await Promise.all(ep.tracks.map((slug) => repo.getTrackBySlug(slug)))
-  return tracks.some((t) => t && passCoversNow(passes, t.id))
+  return tracks.some((t) => t && passCoversTrack(passes, t))
 }
 
 const IMAGE_TYPES: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }

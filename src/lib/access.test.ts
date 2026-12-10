@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cameroonDay, decideAccess } from './access'
+import { cameroonDay, decideAccess, passCoversTrack } from './access'
 import { guessOperator, normalizeCameroonPhone } from './phone'
 import type { ExamPaper } from './types'
 
@@ -43,5 +43,16 @@ describe('téléphone', () => {
   it('suggère l’opérateur', () => {
     expect(guessOperator('+237677123456')).toBe('mtn')
     expect(guessOperator('+237699123456')).toBe('orange')
+  })
+})
+
+describe('passCoversTrack', () => {
+  const now = Date.parse('2027-01-10T12:00:00Z')
+  const pass = { status: 'active', startsAt: '2026-12-11T00:00:00Z', endsAt: '2027-08-31T23:00:00Z', trackId: 'bac-d' }
+  it('ouvre la série achetée et le bonus Seconde C, pas les autres séries', () => {
+    expect(passCoversTrack([pass], { id: 'bac-d', level: 'BAC' }, now)).toBe(true)
+    expect(passCoversTrack([pass], { id: 'bac-c', level: 'BAC' }, now)).toBe(false)
+    expect(passCoversTrack([pass], { id: 'seconde-c', level: 'SECONDE' }, now)).toBe(true)
+    expect(passCoversTrack([], { id: 'seconde-c', level: 'SECONDE' }, now)).toBe(false)
   })
 })

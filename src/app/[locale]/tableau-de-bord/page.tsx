@@ -7,7 +7,7 @@ import { getCurrentUser } from '@/lib/auth/session'
 import { cameroonDay, FREE_DAILY_QUESTIONS } from '@/lib/access'
 import { fmt, pick } from '@/lib/i18n'
 import { resolveLocale, type LocaleParams } from '@/lib/page'
-import { formatDate, formatDateTime, formatScore } from '@/lib/format'
+import { formatDate, formatDateTime, formatPassEnd, formatScore } from '@/lib/format'
 import { StartButton } from '@/components/StartButton'
 import { DifficultyBadge } from '@/components/DifficultyBadge'
 import { getSujet } from '@/lib/sujets'
@@ -80,7 +80,7 @@ export default async function DashboardPage({ params }: { params: LocaleParams }
       {/* Statut d'accès */}
       <div className={`mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4 ${activePass ? 'bg-emerald-50 text-emerald-900' : 'bg-white ring-1 ring-slate-200'}`}>
         {activePass && lastEnd ? (
-          <span>✅ {fmt(t.dashboard.passUntil, { date: formatDate(lastEnd, locale) })}</span>
+          <span>✅ {fmt(t.dashboard.passUntil, { date: formatPassEnd(lastEnd, locale) })}</span>
         ) : (
           <>
             <span className="text-sm">{fmt(t.dashboard.freePlan, { used: Math.min(freeUsed, FREE_DAILY_QUESTIONS), limit: FREE_DAILY_QUESTIONS })}</span>

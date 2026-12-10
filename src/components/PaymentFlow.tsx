@@ -36,7 +36,7 @@ export function PaymentFlow({
   isLoggedIn: boolean
   isMock: boolean
   /** Libellés prêts à afficher (prix, durée) calculés côté serveur. */
-  planLabels: Record<string, { price: string; duration: string; name: string }>
+  planLabels: Record<string, { price: string; duration: string; name: string; series?: string }>
   /** Retour de la page de paiement Fapshi (?paiement=id) : on reprend l'attente. */
   resumePaymentId?: string
 }) {
@@ -60,6 +60,7 @@ export function PaymentFlow({
 
   async function pay(e: React.FormEvent) {
     e.preventDefault()
+    if (!planId) return setError(t.pricing.chooseSeriesPlaceholder)
     const n = normalize(phone)
     if (!n) return setError(t.pricing.invalidPhone)
     setError(null)
@@ -132,13 +133,13 @@ export function PaymentFlow({
       <div className="card text-center" aria-live="polite">
         <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-brand-100 border-t-brand-600" />
         <h2 className="text-xl font-bold">{t.pricing.waitingTitle}</h2>
-        <p className="mt-2 text-slate-600">{fmt(t.pricing.waitingText, { price: label.price, phone: (normalize(phone) ?? '').replace(/^(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/, '+237 $1 $2 $3 $4 $5') })}</p>
+        <p className="mt-2 text-slate-600">{fmt(t.pricing.waitingText, { price: label?.price ?? '', phone: (normalize(phone) ?? '').replace(/^(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/, '+237 $1 $2 $3 $4 $5') })}</p>
         <p className="mt-4 rounded-xl bg-slate-50 p-3 text-sm text-slate-500">{t.pricing.waitingHint}</p>
       </div>
     )
   }
   if (phase.kind === 'success') {
-    const date = phase.endsAt ? new Intl.DateTimeFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Douala' }).format(new Date(phase.endsAt)) : ''
+    const date = phase.endsAt ? new Intl.DateTimeFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Douala' }).format(new Date(new Date(phase.endsAt).getTime() - 1000)) : ''
     return (
       <div className="card text-center" aria-live="polite">
         <p className="text-5xl">🎉</p>
@@ -159,6 +160,25 @@ export function PaymentFlow({
 
   return (
     <form onSubmit={pay} className="space-y-5">
+      {plans.length > 3 ? (
+        // Un pass par série : l'élève choisit sa série, le pass ne couvre que celle-ci.
+        <div className="card space-y-3">
+          <label className="block">
+            <span className="mb-1 block font-bold">{t.pricing.chooseSeries}</span>
+            <select className="input" value={planId} onChange={(e) => setPlanId(e.target.value)} required>
+              {!planId && <option value="">{t.pricing.chooseSeriesPlaceholder}</option>}
+              {plans.map((p) => <option key={p.id} value={p.id}>{planLabels[p.id].series ?? planLabels[p.id].name}</option>)}
+            </select>
+          </label>
+          {label && (
+            <p className="text-sm">
+              <span className="text-2xl font-extrabold text-brand-700">{label.price}</span>{' '}
+              <span className="text-slate-500">· {t.pricing.paidOnce} · {label.duration}</span>
+            </p>
+          )}
+          <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">⚠️ {label?.series ? fmt(t.pricing.seriesOnly, { series: label.series }) : t.pricing.seriesOnlyGeneric}</p>
+        </div>
+      ) : (
       <fieldset className="grid gap-3 sm:grid-cols-3">
         <legend className="sr-only">Pass</legend>
         {plans.map((p) => {
@@ -175,6 +195,7 @@ export function PaymentFlow({
           )
         })}
       </fieldset>
+      )}
 
       <div className="card space-y-4">
         <h2 className="font-bold">{t.pricing.payTitle}</h2>
@@ -200,7 +221,7 @@ export function PaymentFlow({
         {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
         {isLoggedIn ? (
           <>
-            <button className="btn-primary w-full text-lg" disabled={busy}>{busy ? '…' : fmt(t.pricing.pay, { price: label.price })}</button>
+            <button className="btn-primary w-full text-lg" disabled={busy}>{busy ? '…' : fmt(t.pricing.pay, { price: label?.price ?? '' })}</button>
             <LegalConsent kind="pay" />
           </>
         ) : (

@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getRepo } from '@/lib/data/repo'
 import { getCurrentUser } from '@/lib/auth/session'
-import { cameroonDay, FREE_DAILY_QUESTIONS, passCoversNow } from '@/lib/access'
+import { cameroonDay, FREE_DAILY_QUESTIONS, passCoversTrack } from '@/lib/access'
 import { fmt, pick } from '@/lib/i18n'
 import { resolveLocale } from '@/lib/page'
 import { daysUntil, formatScore } from '@/lib/format'
@@ -29,7 +29,7 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
     user ? repo.getFreeUsage(user.id, cameroonDay()) : Promise.resolve(0),
   ])
   const chapters = await repo.listChapters(subjects.map((s) => s.id))
-  const hasPass = passCoversNow(passes, track.id)
+  const hasPass = passCoversTrack(passes, track)
   const usedFreePapers = user
     ? new Set((await Promise.all(papers.filter((p) => p.isFree).map(async (p) => ((await repo.hasAttemptOnPaper(user.id, p.id)) ? p.id : null)))).filter(Boolean))
     : new Set<string>()
@@ -53,7 +53,7 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
           {hasPass ? `✅ ${t.track.passActive}` : (
             <>
               {fmt(t.track.freeLeft, { n: Math.max(0, FREE_DAILY_QUESTIONS - freeUsed) })} ·{' '}
-              <Link href={`/${locale}/abonnement`} className="font-semibold text-brand-700">{t.dashboard.upgrade}</Link>
+              <Link href={`/${locale}/abonnement?serie=${track.slug}`} className="font-semibold text-brand-700">{t.dashboard.upgrade}</Link>
             </>
           )}
         </p>
@@ -87,9 +87,9 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
                     {open ? (
                       <Link href={`/${locale}/epreuve/${open.id}`} className="btn-sun px-4 py-2 text-sm">{open.status === 'to_review' ? t.sujet.finishReview : t.sujet.resume}</Link>
                     ) : freeUsed ? (
-                      <Link href={`/${locale}/abonnement?raison=free_sujet_used`} className="text-sm font-semibold text-slate-500">🔒 {t.sujet.freeUsed}</Link>
+                      <Link href={`/${locale}/abonnement?raison=free_sujet_used&serie=${track.slug}`} className="text-sm font-semibold text-slate-500">🔒 {t.sujet.freeUsed}</Link>
                     ) : locked ? (
-                      <Link href={`/${locale}/abonnement?raison=sujet_requires_pass`} className="text-sm font-semibold text-slate-500">🔒 {t.sujet.locked}</Link>
+                      <Link href={`/${locale}/abonnement?raison=sujet_requires_pass&serie=${track.slug}`} className="text-sm font-semibold text-slate-500">🔒 {t.sujet.locked}</Link>
                     ) : (
                       <SujetStartButton slug={sj.slug} track={track.slug} label={best >= 0 ? t.sujet.retake : t.sujet.start} />
                     )}
@@ -109,8 +109,8 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
           <p className="mt-1 text-sm text-slate-600">{t.sequences.hint}</p>
           {!hasPass && (
             <div className="mt-3 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
-              <p>{t.sequences.lockedBanner}</p>
-              <Link href={`/${locale}/abonnement?raison=correction_requires_pass`} className="btn-primary mt-3 inline-block px-4 py-2 text-sm">{t.sequences.lockedCta}</Link>
+              <p>{track.level === 'SECONDE' ? t.sequences.bonusBanner : t.sequences.lockedBanner}</p>
+              <Link href={`/${locale}/abonnement?raison=correction_requires_pass&serie=${track.slug}`} className="btn-primary mt-3 inline-block px-4 py-2 text-sm">{t.sequences.lockedCta}</Link>
             </div>
           )}
           <div className="mt-3 space-y-3">
@@ -135,7 +135,7 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
                         </>) : (
                           <span className="flex flex-wrap items-center gap-2">
                             <span className="font-semibold text-slate-500">🔒 {t.sequences.locked}</span>
-                            <Link href={`/${locale}/abonnement?raison=correction_requires_pass`} className="rounded-full bg-brand-600 px-3 py-1 text-xs font-semibold text-white">{t.sequences.subscribeBtn}</Link>
+                            <Link href={`/${locale}/abonnement?raison=correction_requires_pass&serie=${track.slug}`} className="rounded-full bg-brand-600 px-3 py-1 text-xs font-semibold text-white">{t.sequences.subscribeBtn}</Link>
                           </span>
                         )}
                       </span>
@@ -197,7 +197,7 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
                           {used ? (
                             <span className="text-xs text-slate-400">{t.track.alreadyUsed}</span>
                           ) : locked ? (
-                            <Link href={`/${locale}/abonnement?raison=paper_requires_pass`} className="shrink-0 text-sm font-semibold text-slate-500">🔒 {t.track.locked}</Link>
+                            <Link href={`/${locale}/abonnement?raison=paper_requires_pass&serie=${track.slug}`} className="shrink-0 text-sm font-semibold text-slate-500">🔒 {t.track.locked}</Link>
                           ) : (
                             <StartButton trackId={track.id} paperId={p.id} mode="timed" label={t.track.start} className="btn-sun shrink-0 px-4 py-2 text-sm" />
                           )}

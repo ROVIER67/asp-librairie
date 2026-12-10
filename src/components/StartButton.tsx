@@ -33,7 +33,7 @@ export function StartButton({
       })
       const data = await res.json().catch(() => ({}))
       if (res.status === 401) return router.push(`/${locale}/connexion?next=${encodeURIComponent(location.pathname)}`)
-      if (res.status === 402) return router.push(`/${locale}/abonnement?raison=${data.error}`)
+      if (res.status === 402) return router.push(`/${locale}/abonnement?raison=${data.error}&serie=${trackId}`)
       if (!res.ok) throw new Error(data.error)
       router.push(`/${locale}/test/${data.id}`)
     } catch (e) {
