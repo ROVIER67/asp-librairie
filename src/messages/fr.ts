@@ -36,6 +36,8 @@ export const fr = {
     countdown: '{exam} dans {n} jours',
     statQuestions: 'questions corrigées pas à pas',
     statSequences: 'épreuves de séquence avec corrigés',
+    statSequencesByExam: 'Épreuves de séquence corrigées par examen',
+    sequencesCount: '🗂️ {n} épreuves de séquence corrigées',
     statTracks: 'examens et concours',
     statScore: 'note sur 20, comme le jour J',
     demoTitle: 'Teste-toi maintenant, sans inscription',

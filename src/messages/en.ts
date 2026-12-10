@@ -37,6 +37,8 @@ export const en: Dict = {
     countdown: '{exam} in {n} days',
     statQuestions: 'questions with step-by-step answers',
     statSequences: 'term tests with solutions',
+    statSequencesByExam: 'Term tests with solutions, by exam',
+    sequencesCount: '🗂️ {n} term tests with solutions',
     statTracks: 'exams and entrance exams',
     statScore: 'graded out of 20, like the real exam',
     demoTitle: 'Test yourself now, no sign-up',

@@ -4,6 +4,7 @@ import { getRepo } from '@/lib/data/repo'
 import { fmt, pick } from '@/lib/i18n'
 import { resolveLocale, type LocaleParams } from '@/lib/page'
 import { daysUntil } from '@/lib/format'
+import { countSequencesForTrack } from '@/lib/sequences'
 
 export const metadata = { title: 'Examens et concours' }
 
@@ -31,6 +32,9 @@ export default async function ExamsPage({ params }: { params: LocaleParams }) {
                     <span>
                       <span className="block text-lg font-bold">{pick(locale, tr.nameFr, tr.nameEn)}</span>
                       <span className="mt-1 block text-sm text-slate-600">{pick(locale, tr.descriptionFr ?? '', tr.descriptionEn)}</span>
+                      {countSequencesForTrack(tr.slug) > 0 && (
+                        <span className="mt-2 block text-sm font-semibold text-brand-700">{fmt(t.landing.sequencesCount, { n: countSequencesForTrack(tr.slug) })}</span>
+                      )}
                     </span>
                     {days !== null && days > 0 && <span className="chip shrink-0 bg-sun-300 text-slate-900">{fmt(t.common.daysLeft, { n: days })}</span>}
                   </Link>

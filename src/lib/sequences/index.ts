@@ -35,3 +35,8 @@ export function sequencesForTrack(trackSlug: string): { matiere: string; items: 
 export function sequenceFile(id: string, kind: 'sujet' | 'correction'): string {
   return `${id}-${kind}.pdf`
 }
+
+/** Nombre d'épreuves de séquence corrigées pour un examen (une épreuve commune à deux séries compte pour chacune). */
+export function countSequencesForTrack(trackSlug: string): number {
+  return SEQUENCES.filter((s) => s.tracks.includes(trackSlug)).length
+}

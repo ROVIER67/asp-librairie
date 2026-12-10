@@ -12,7 +12,7 @@ import { renderReviewedQuestion } from '@/lib/attempts'
 import { FREE_DAILY_QUESTIONS } from '@/lib/access'
 import { DemoQuiz } from '@/components/DemoQuiz'
 import type { Track } from '@/lib/types'
-import { SEQUENCES } from '@/lib/sequences'
+import { SEQUENCES, countSequencesForTrack } from '@/lib/sequences'
 
 export default async function Landing({ params }: { params: LocaleParams }) {
   const { locale, t } = await resolveLocale(params)
@@ -75,6 +75,22 @@ export default async function Landing({ params }: { params: LocaleParams }) {
             <p className="mt-1 text-xs text-slate-600 sm:text-sm">{label}</p>
           </div>
         ))}
+      </section>
+
+      <section className="mx-auto mt-4 max-w-5xl px-4">
+        <div className="card p-4">
+          <p className="text-sm font-semibold text-slate-700">🗂️ {t.landing.statSequencesByExam}</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {tracks.filter((tr) => tr.kind === 'exam' && countSequencesForTrack(tr.slug) > 0).map((tr) => (
+              <li key={tr.id}>
+                <Link href={`/${locale}/examens/${tr.slug}#sequences`} className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1.5 text-sm font-semibold text-brand-700 ring-1 ring-brand-100 hover:ring-brand-600">
+                  {pick(locale, tr.nameFr, tr.nameEn)}
+                  <span className="rounded-full bg-white px-2 py-0.5 text-xs font-bold text-slate-800">{countSequencesForTrack(tr.slug)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {/* 3. Démo */}
