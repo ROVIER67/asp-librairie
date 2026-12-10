@@ -156,9 +156,12 @@ export const TRACK_PROGRAMMES: Record<string, [Classe, Serie | null][]> = Object
 
 // ---------- Offres ----------
 const PLANS: Omit<Plan, 'id'>[] = [
-  { code: 'WEEK', nameFr: 'Pass Semaine', nameEn: 'Weekly pass', descriptionFr: 'Idéal pour tester ou réviser un chapitre', priceXaf: 500, durationDays: 7, fixedEndDate: null, trackId: null, isHighlighted: false, position: 1 },
-  { code: 'MONTH', nameFr: 'Pass Mois', nameEn: 'Monthly pass', descriptionFr: 'Le plus choisi pour progresser régulièrement', priceXaf: 2000, durationDays: 30, fixedEndDate: null, trackId: null, isHighlighted: true, position: 2 },
-  { code: 'SESSION_2027', nameFr: 'Pass Session 2027', nameEn: '2027 session pass', descriptionFr: 'Accès illimité jusqu’à la fin des examens 2027', priceXaf: 8000, durationDays: null, fixedEndDate: '2027-07-31', trackId: null, isHighlighted: false, position: 3 },
+  // Offre unique depuis le 10 déc. 2026 (décision de Rovier) : 2000 FCFA, payé une fois, tout compris jusqu'à la fin des examens.
+  { code: 'ILLIMITE_2027', nameFr: 'Pass Illimité 2027', nameEn: 'Unlimited 2027 pass', descriptionFr: 'Un seul paiement : accès à tout (QCM, épreuves blanches, épreuves de séquence et leurs corrigés, tous les examens) jusqu’à la fin des examens 2027', priceXaf: 2000, durationDays: null, fixedEndDate: '2027-08-31', trackId: null, isHighlighted: false, position: 1 },
+  // Anciennes offres, retirées de la vente : gardées pour les pass déjà achetés.
+  { code: 'WEEK', nameFr: 'Pass Semaine', nameEn: 'Weekly pass', descriptionFr: 'Idéal pour tester ou réviser un chapitre', priceXaf: 500, durationDays: 7, fixedEndDate: null, trackId: null, isHighlighted: false, position: 11, isActive: false },
+  { code: 'MONTH', nameFr: 'Pass Mois', nameEn: 'Monthly pass', descriptionFr: 'Le plus choisi pour progresser régulièrement', priceXaf: 2000, durationDays: 30, fixedEndDate: null, trackId: null, isHighlighted: false, position: 12, isActive: false },
+  { code: 'SESSION_2027', nameFr: 'Pass Session 2027', nameEn: '2027 session pass', descriptionFr: 'Accès illimité jusqu’à la fin des examens 2027', priceXaf: 8000, durationDays: null, fixedEndDate: '2027-07-31', trackId: null, isHighlighted: false, position: 13, isActive: false },
 ]
 
 // =====================================================================

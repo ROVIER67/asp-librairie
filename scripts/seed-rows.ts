@@ -17,6 +17,6 @@ export function seedRows() {
     question_tracks: s.questionTracks.map((x) => ({ question_id: x.questionId, track_id: x.trackId })),
     exam_papers: s.papers.map((p) => ({ id: p.id, track_id: p.trackId, subject_id: p.subjectId, title_fr: p.titleFr, title_en: p.titleEn, duration_minutes: p.durationMinutes, points_correct: p.pointsCorrect, points_wrong: p.pointsWrong, points_blank: p.pointsBlank, is_free: p.isFree, status: 'published', position: p.position })),
     exam_paper_questions: s.paperQuestions.map((x) => ({ paper_id: x.paperId, question_id: x.questionId, position: x.position })),
-    plans: s.plans.map((p) => ({ id: p.id, code: p.code, name_fr: p.nameFr, name_en: p.nameEn, description_fr: p.descriptionFr, price_xaf: p.priceXaf, duration_days: p.durationDays, fixed_end_date: p.fixedEndDate, track_id: p.trackId, is_highlighted: p.isHighlighted, position: p.position })),
+    plans: s.plans.map((p) => ({ id: p.id, code: p.code, name_fr: p.nameFr, name_en: p.nameEn, description_fr: p.descriptionFr, price_xaf: p.priceXaf, duration_days: p.durationDays, fixed_end_date: p.fixedEndDate, track_id: p.trackId, is_highlighted: p.isHighlighted, position: p.position, is_active: p.isActive !== false })),
   }
 }

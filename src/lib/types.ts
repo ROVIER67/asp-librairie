@@ -106,6 +106,8 @@ export interface Plan {
   trackId: string | null
   isHighlighted: boolean
   position: number
+  /** false = offre retirée de la vente (les pass déjà achetés restent valables). */
+  isActive?: boolean
 }
 
 export interface Scoring {

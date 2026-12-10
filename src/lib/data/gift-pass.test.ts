@@ -11,7 +11,7 @@ describe('pass offerts', () => {
   it('offre un pass, le cumule, le liste, et seul un pass offert peut être annulé', async () => {
     const repo = await getRepo()
     memoryStore().profiles.set(USER, { id: USER, fullName: 'Élève Pilote', phone: '+237677000222', locale: 'fr', targetTrackId: null, role: 'student', createdAt: new Date().toISOString() } as never)
-    const plans = await repo.listPlans()
+    const plans = memoryStore().seed.plans // offres retirées de la vente comprises
     const week = plans.find((p) => p.code === 'WEEK')!
     const month = plans.find((p) => p.code === 'MONTH')!
 

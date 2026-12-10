@@ -79,7 +79,7 @@ class MemoryRepo implements Repo {
   }
   async listPapers(trackId: string) { return clone(this.s.seed.papers.filter((p) => p.trackId === trackId).sort((a, b) => a.position - b.position)) }
   async getPaper(id: string) { return clone(this.s.seed.papers.find((p) => p.id === id) ?? null) }
-  async listPlans() { return clone(this.s.seed.plans.sort((a, b) => a.position - b.position)) }
+  async listPlans() { return clone(this.s.seed.plans.filter((p) => p.isActive !== false).sort((a, b) => a.position - b.position)) }
   async getPlan(id: string) { return clone(this.s.seed.plans.find((p) => p.id === id) ?? null) }
   async countPublishedQuestions() { return this.s.seed.questions.length }
 
