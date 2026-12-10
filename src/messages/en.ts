@@ -29,7 +29,7 @@ export const en: Dict = {
   },
   landing: {
     badge: 'Made for Cameroon · BEPC · Probatoire · Bac · Entrance exams',
-    title: 'Pass your exam with step-by-step corrected questions',
+    title: 'Pass your exam with step-by-step corrected questions and term tests with solutions',
     titleShort: 'Pass your exam',
     subtitle: 'Practise with curriculum-based questions, take timed mock exams and instantly see what to revise. Right on your phone, even with a slow connection.',
     ctaPrimary: 'Start for free',
