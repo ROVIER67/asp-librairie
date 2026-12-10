@@ -65,13 +65,14 @@ export function SequenceCorrection({
     // affiche le sélecteur de fichiers) ; la photo part dès qu'elle est prise.
     return (
       <span id={`copie-${id}`} className="block w-full">
+        <span className="mb-1 block text-sm font-semibold text-slate-800">👉 {s.camInstruction}</span>
         {canUseCamera() ? (
           <button type="button" onClick={() => setCamera(true)} disabled={busy}
-            className={`inline-flex items-center gap-1 text-left text-sm font-semibold text-brand-700 ${busy ? 'opacity-50' : ''}`}>
+            className={`btn-primary inline-flex items-center gap-2 px-4 py-2 text-left text-sm ${busy ? 'opacity-50' : ''}`}>
             {busy ? s.sending : `📸 ${s.sendCopy}`}
           </button>
         ) : (
-          <label className={`inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-brand-700 ${busy ? 'opacity-50' : ''}`}>
+          <label className={`btn-primary inline-flex cursor-pointer items-center gap-2 px-4 py-2 text-sm ${busy ? 'opacity-50' : ''}`}>
             {busy ? s.sending : `📸 ${s.sendCopy}`}
             <input type="file" accept="image/*" capture="environment" className="hidden" disabled={busy}
               onChange={(e) => { send(e.target.files); e.target.value = '' }} />
@@ -100,7 +101,7 @@ export function SequenceCorrection({
       ) : (
         <span className="mt-2 flex flex-wrap items-center gap-2">
           <span className="text-xs text-slate-600">{s.scorePrompt}</span>
-          <input inputMode="decimal" value={scoreInput} onChange={(e) => setScoreInput(e.target.value)} placeholder="12,5"
+          <input inputMode="decimal" value={scoreInput} onChange={(e) => setScoreInput(e.target.value)} aria-label={s.scorePrompt}
             className="w-16 rounded-lg border border-slate-300 px-2 py-1 text-sm" />
           <span className="text-xs text-slate-600">/ 20</span>
           <button type="button" onClick={saveScore} disabled={busy || !scoreInput} className="rounded-lg bg-brand-600 px-3 py-1 text-xs font-semibold text-white disabled:opacity-50">{s.saveScore}</button>
