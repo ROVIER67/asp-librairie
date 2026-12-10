@@ -1,7 +1,7 @@
 // Épreuves de séquence (sujets PDF + corrigés détaillés) proposées par examen.
-// Les PDF sont rangés dans le stockage Supabase (seau privé « epreuves-sequence »),
-// sous les noms <id>-sujet.pdf et <id>-correction.pdf. Les en-têtes des établissements
-// ont été retirés avant l'envoi.
+// Les PDF sont rangés dans content/epreuves-sequence/ (hors de public/, donc servis
+// seulement par /api/sequences), sous les noms <id>-sujet.pdf et <id>-correction.pdf.
+// Les en-têtes des établissements (nom, logo, adresse, téléphone, enseignants) ont été retirés.
 import catalog from './catalog.json'
 
 export interface SequenceEpreuve {
@@ -12,7 +12,7 @@ export interface SequenceEpreuve {
   annee: string
 }
 
-export const SEQUENCE_BUCKET = 'epreuves-sequence'
+export const SEQUENCE_DIR = 'content/epreuves-sequence'
 export const SEQUENCES: SequenceEpreuve[] = catalog as SequenceEpreuve[]
 
 const ORDER = ['Mathématiques', 'Physique', 'Chimie', 'PCT', 'SVT', 'Informatique', 'Français', 'Littérature', 'Philosophie', 'Anglais', 'Espagnol', 'Allemand']

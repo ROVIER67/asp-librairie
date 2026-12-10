@@ -3,9 +3,10 @@
 import { NextResponse } from 'next/server'
 import { getCurrentUser } from '@/lib/auth/session'
 import { getRepo } from '@/lib/data/repo'
-import { supabaseAdmin } from '@/lib/data/supabase-repo'
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
 import { passCoversNow } from '@/lib/access'
-import { getSequence, sequenceFile, SEQUENCE_BUCKET } from '@/lib/sequences'
+import { getSequence, sequenceFile, SEQUENCE_DIR } from '@/lib/sequences'
 
 export async function GET(req: Request, { params }: { params: Promise<{ id: string; kind: string }> }) {
   const { id, kind } = await params
@@ -25,10 +26,17 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   }
 
   try {
-    const { data, error } = await supabaseAdmin().storage.from(SEQUENCE_BUCKET).createSignedUrl(sequenceFile(id, kind), 600)
-    if (error || !data) throw new Error(error?.message ?? 'signed_url')
-    return NextResponse.redirect(data.signedUrl)
+    const file = sequenceFile(id, kind)
+    const data = await readFile(path.join(process.cwd(), SEQUENCE_DIR, file))
+    return new NextResponse(new Uint8Array(data), {
+      headers: {
+        'Content-Type': 'application/pdf',
+        'Content-Disposition': `inline; filename="${file}"`,
+        'Cache-Control': kind === 'sujet' ? 'public, max-age=86400' : 'private, no-store',
+        'X-Robots-Tag': 'noindex',
+      },
+    })
   } catch {
-    return NextResponse.json({ error: 'file_unavailable' }, { status: 503 })
+    return NextResponse.json({ error: 'file_unavailable' }, { status: 404 })
   }
 }
