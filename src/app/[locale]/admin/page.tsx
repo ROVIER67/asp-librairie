@@ -33,13 +33,15 @@ const STATUS: Record<string, { label: string; cls: string }> = {
   refunded: { label: 'Remboursé', cls: 'bg-slate-100 text-slate-600' },
 }
 
-function Phone({ phone }: { phone: string | null }) {
+function Phone({ phone, name }: { phone: string | null; name?: string | null }) {
   if (!phone) return <span>—</span>
   const digits = phone.replace(/\D/g, '')
+  const hello = `Bonjour${name ? ` ${name}` : ''}, c'est l'équipe de Réussis ton examen Max. `
   return (
-    <span className="whitespace-nowrap">
-      <a href={`tel:${phone}`} className="font-medium text-brand-700">{phone}</a>{' '}
-      <a href={`https://wa.me/${digits}`} target="_blank" rel="noreferrer" className="text-xs text-emerald-700" title="Écrire sur WhatsApp">WhatsApp</a>
+    <span className="flex flex-wrap items-center gap-2 whitespace-nowrap">
+      <a href={`tel:${phone}`} className="font-medium text-brand-700">{phone}</a>
+      <a href={`https://wa.me/${digits}?text=${encodeURIComponent(hello)}`} target="_blank" rel="noreferrer"
+        className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-semibold text-white" title="Ouvrir la discussion WhatsApp (rien n'est envoyé automatiquement)">💬 WhatsApp</a>
     </span>
   )
 }
@@ -155,7 +157,7 @@ export default async function AdminPage({ params, searchParams }: {
           <table className="w-full [&_td]:pr-4 [&_th]:pr-4 min-w-[880px] text-sm">
             <thead className="text-left text-slate-500">
               <tr>
-                <th className="py-2">Nom</th><th className="py-2">Téléphone</th><th className="py-2">Inscrit le</th>
+                <th className="py-2">Nom</th><th className="py-2">Téléphone / WhatsApp</th><th className="py-2">Inscrit le</th>
                 <th className="py-2">Pass achetés</th><th className="py-2 text-right">Total payé</th><th className="py-2">Pass actif jusqu’au</th><th className="py-2">Dernière visite</th><th className="py-2">Actions</th>
               </tr>
             </thead>
@@ -163,7 +165,7 @@ export default async function AdminPage({ params, searchParams }: {
               {users.map((u) => (
                 <tr key={u.id} className={u.paymentsCount ? 'bg-emerald-50/40' : ''}>
                   <td className="py-2 font-medium">{u.fullName ?? '—'}</td>
-                  <td className="py-2"><Phone phone={u.phone} /></td>
+                  <td className="py-2"><Phone phone={u.phone} name={u.fullName} /></td>
                   <td className="py-2 whitespace-nowrap">{dt(u.createdAt)}</td>
                   <td className="py-2">{u.plans ?? <span className="text-slate-400">Aucun (gratuit)</span>}</td>
                   <td className="py-2 text-right font-bold">{u.paidTotal ? xaf(u.paidTotal) : '—'}</td>
@@ -200,7 +202,7 @@ export default async function AdminPage({ params, searchParams }: {
                     <tr key={g.id}>
                       <td className="py-2 whitespace-nowrap">{dt(g.createdAt)}</td>
                       <td className="py-2">{g.fullName ?? '—'}</td>
-                      <td className="py-2"><Phone phone={g.phone} /></td>
+                      <td className="py-2"><Phone phone={g.phone} name={g.fullName} /></td>
                       <td className="py-2">{g.planName}</td>
                       <td className="py-2 whitespace-nowrap">{dt(g.endsAt)}</td>
                       <td className="py-2 text-slate-600">{g.note ?? '—'}</td>
@@ -233,7 +235,7 @@ export default async function AdminPage({ params, searchParams }: {
                   <tr key={p.id}>
                     <td className="py-2 whitespace-nowrap">{dt(p.confirmedAt ?? p.createdAt)}</td>
                     <td className="py-2">{p.fullName ?? '—'}</td>
-                    <td className="py-2"><Phone phone={p.phone ?? p.payerPhone} /></td>
+                    <td className="py-2"><Phone phone={p.phone ?? p.payerPhone} name={p.fullName} /></td>
                     <td className="py-2">{p.planName}</td>
                     <td className="py-2 text-right font-bold">{xaf(p.amountXaf)}</td>
                     <td className="py-2"><span className={`chip ${s.cls}`}>{s.label}</span></td>
