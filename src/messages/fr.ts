@@ -35,6 +35,7 @@ export const fr = {
     ctaDemo: 'Essayer 3 questions maintenant',
     countdown: '{exam} dans {n} jours',
     statQuestions: 'questions corrigées pas à pas',
+    statSequences: 'épreuves de séquence avec corrigés',
     statTracks: 'examens et concours',
     statScore: 'note sur 20, comme le jour J',
     demoTitle: 'Teste-toi maintenant, sans inscription',

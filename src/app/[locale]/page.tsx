@@ -12,6 +12,7 @@ import { renderReviewedQuestion } from '@/lib/attempts'
 import { FREE_DAILY_QUESTIONS } from '@/lib/access'
 import { DemoQuiz } from '@/components/DemoQuiz'
 import type { Track } from '@/lib/types'
+import { SEQUENCES } from '@/lib/sequences'
 
 export default async function Landing({ params }: { params: LocaleParams }) {
   const { locale, t } = await resolveLocale(params)
@@ -62,9 +63,10 @@ export default async function Landing({ params }: { params: LocaleParams }) {
       </section>
 
       {/* 2. Chiffres clés */}
-      <section className="mx-auto -mt-6 grid max-w-5xl grid-cols-3 gap-2 px-4 sm:gap-4">
+      <section className="mx-auto -mt-6 grid max-w-5xl grid-cols-2 gap-2 px-4 sm:grid-cols-4 sm:gap-4">
         {[
           [String(questionCount), t.landing.statQuestions],
+          [String(SEQUENCES.length), t.landing.statSequences],
           [String(tracks.length), t.landing.statTracks],
           ['/20', t.landing.statScore],
         ].map(([n, label]) => (
