@@ -17,6 +17,9 @@ export async function proxy(request: NextRequest) {
     const locale = /^en\b/i.test(accept) ? 'en' : 'fr' // français par défaut
     const url = request.nextUrl.clone()
     url.pathname = `/${locale}${pathname === '/' ? '' : pathname}`
+    // L'accueil « / » est servi directement (sans redirection) pour que Google
+    // y trouve la balise de validation Search Console.
+    if (pathname === '/') return NextResponse.rewrite(url)
     return NextResponse.redirect(url)
   }
 
@@ -36,5 +39,5 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Tout sauf l'API, les fichiers statiques et la PWA
-  matcher: ['/((?!api|_next/static|_next/image|sw.js|manifest.webmanifest|icon.*|favicon.ico|robots.txt).*)'],
+  matcher: ['/((?!api|_next/static|_next/image|sw.js|manifest.webmanifest|icon.*|favicon.ico|robots.txt|sitemap.xml).*)'],
 }

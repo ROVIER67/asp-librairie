@@ -23,6 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     manifest: '/manifest.webmanifest',
     icons: { icon: '/icon.svg', apple: '/icon-192.png' },
     alternates: { languages: { fr: '/fr', en: '/en' } },
+    // Validation Google Search Console (propriété préfixe d'URL)
+    verification: { google: '4uhw7WMDikXla_3rWXaoOhk_32jO3iW5CsLaHTP5TOs' },
   }
 }
 
