@@ -248,7 +248,7 @@ export const en: Dict = {
     takePhotos: 'Photograph my script',
     copyLimits: 'Up to 4 photos. They are shrunk automatically to save data.',
     sending: 'Sending…',
-    scorePrompt: 'Your mark out of 20 (after reading the solutions):',
+    scorePrompt: 'Give yourself a mark out of 20 after reading the solutions. Be honest with yourself.',
     saveScore: 'Save',
     myScore: 'My mark: {n}/20',
     errorTooBig: 'Photo too large. Try again with a smaller photo.',

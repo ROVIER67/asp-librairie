@@ -247,7 +247,7 @@ export const fr = {
     takePhotos: 'Prendre ma copie en photo',
     copyLimits: 'Jusqu’à 4 photos. Elles sont réduites automatiquement pour économiser ta connexion.',
     sending: 'Envoi en cours…',
-    scorePrompt: 'Ta note sur 20 (après lecture du corrigé) :',
+    scorePrompt: 'Donne toi-même ta note sur 20 après lecture du corrigé. Sois honnête avec toi-même.',
     saveScore: 'Enregistrer',
     myScore: 'Ma note : {n}/20',
     errorTooBig: 'Photo trop lourde. Réessaie avec une photo plus nette et moins grande.',
