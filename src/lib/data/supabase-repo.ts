@@ -10,8 +10,7 @@ import type { Candidate, QuestionHistory } from '../progression'
 import { planReviewUpsert, reviewerKey } from '../sujets/review-plan'
 import type {
   GiftedPassRow, AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan, Profile,
-  Subject, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, PasswordReset, Track, TrackSubject, UserDevice, UserPass, UserSession,
-} from '../types'
+  Subject, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, PasswordReset, Track, TrackSubject, UserDevice, UserPass, UserSession, SequenceCopy } from '../types'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = Record<string, any>
@@ -268,6 +267,23 @@ export class SupabaseRepo implements Repo {
     const row: Row = {}
     for (const [k, v] of Object.entries(patch)) if (SUJET_COLUMNS[k]) row[SUJET_COLUMNS[k]] = v
     return toSujetAttempt(must(await this.db.from('sujet_attempts').update(row).eq('id', id).select().single()))
+  }
+  async recordSequenceCopy(userId: string, sequenceId: string, files: string[], totalBytes: number) {
+    must(await this.db.from('sequence_copies').insert({ user_id: userId, sequence_id: sequenceId, files, total_bytes: totalBytes }))
+  }
+  async listSequenceCopies(userId: string) {
+    const rows = must(await this.db.from('sequence_copies').select('sequence_id, created_at, self_score20').eq('user_id', userId).order('created_at', { ascending: false })) as Row[]
+    const latest = new Map<string, SequenceCopy>()
+    for (const r of rows) {
+      if (!latest.has(r.sequence_id)) latest.set(r.sequence_id, { sequenceId: r.sequence_id, createdAt: r.created_at, selfScore20: r.self_score20 === null ? null : Number(r.self_score20) })
+    }
+    return [...latest.values()]
+  }
+  async setSequenceSelfScore(userId: string, sequenceId: string, score20: number) {
+    const last = must(await this.db.from('sequence_copies').select('id').eq('user_id', userId).eq('sequence_id', sequenceId).order('created_at', { ascending: false }).limit(1)) as Row[]
+    if (!last.length) return false
+    must(await this.db.from('sequence_copies').update({ self_score20: score20, scored_at: new Date().toISOString() }).eq('id', last[0].id))
+    return true
   }
   async listSujetAttempts(userId: string, limit: number) {
     return must(await this.db.from('sujet_attempts').select('*').eq('user_id', userId).order('started_at', { ascending: false }).limit(limit)).map(toSujetAttempt)

@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto'
 import { buildSeed, type Seed } from './seed-data'
 import { computePassWindow, type AttemptCompletion, type NewAttempt, type NewPayment, type QuestionFilter, type Repo } from './repo'
 import type { Candidate, QuestionHistory } from '../progression'
-import type { AdminOverview, AdminPaymentRow, AdminPeriodStats, AdminUserRow, Attempt, AttemptAnswer, ChapterStat, Payment, Profile, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, PasswordReset, GiftedPassRow, UserPass, UserDevice, UserSession } from '../types'
+import type { AdminOverview, AdminPaymentRow, AdminPeriodStats, AdminUserRow, Attempt, AttemptAnswer, ChapterStat, Payment, Profile, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, PasswordReset, GiftedPassRow, UserPass, UserDevice, UserSession, SequenceCopy } from '../types'
 import { planReviewUpsert } from '../sujets/review-plan'
 
 export interface DemoUser {
@@ -31,6 +31,7 @@ interface Store {
   sujetAttempts: Map<string, SujetAttempt>
   sujetReviews: SujetReview[]
   passwordResets: PasswordReset[]
+  sequenceCopies: { userId: string; sequenceId: string; files: string[]; totalBytes: number; createdAt: string; selfScore20: number | null }[]
   visits: { visitorId: string; userId: string | null; path: string; referrer: string | null; createdAt: string }[]
 }
 
@@ -53,6 +54,7 @@ export function memoryStore(): Store {
     sujetAttempts: new Map(),
     sujetReviews: [],
     passwordResets: [],
+    sequenceCopies: [],
   }
   return g.__rtemStore
 }
@@ -227,6 +229,22 @@ class MemoryRepo implements Repo {
     const next = { ...cur, ...clone(patch), id: cur.id, userId: cur.userId, sujetSlug: cur.sujetSlug, startedAt: cur.startedAt }
     this.s.sujetAttempts.set(id, next)
     return clone(next)
+  }
+  async recordSequenceCopy(userId: string, sequenceId: string, files: string[], totalBytes: number) {
+    this.s.sequenceCopies.push({ userId, sequenceId, files, totalBytes, createdAt: new Date().toISOString(), selfScore20: null })
+  }
+  async listSequenceCopies(userId: string) {
+    const latest = new Map<string, SequenceCopy>()
+    for (const c of this.s.sequenceCopies.filter((x) => x.userId === userId).sort((a, b) => b.createdAt.localeCompare(a.createdAt))) {
+      if (!latest.has(c.sequenceId)) latest.set(c.sequenceId, { sequenceId: c.sequenceId, createdAt: c.createdAt, selfScore20: c.selfScore20 })
+    }
+    return [...latest.values()]
+  }
+  async setSequenceSelfScore(userId: string, sequenceId: string, score20: number) {
+    const last = this.s.sequenceCopies.filter((c) => c.userId === userId && c.sequenceId === sequenceId).sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0]
+    if (!last) return false
+    last.selfScore20 = score20
+    return true
   }
   async listSujetAttempts(userId: string, limit: number) {
     return clone([...(this.s.sujetAttempts?.values() ?? [])].filter((a) => a.userId === userId)

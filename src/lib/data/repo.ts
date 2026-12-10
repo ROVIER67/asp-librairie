@@ -8,7 +8,7 @@ import type { Candidate, QuestionHistory } from '../progression'
 import type {
   AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan,
   Profile, Subject, SubjectScore, SujetAttempt, Track, TrackSubject, UserDevice, UserPass, UserSession, SujetReview, SujetReviewInput, SujetReviewStatus,
-  PasswordReset, GiftedPassRow,
+  PasswordReset, GiftedPassRow, SequenceCopy,
 } from '../types'
 
 export interface QuestionFilter {
@@ -83,6 +83,13 @@ export interface Repo {
   updateSujetAttempt(id: string, patch: Partial<Omit<SujetAttempt, 'id' | 'userId' | 'sujetSlug' | 'startedAt'>>): Promise<SujetAttempt>
   listSujetAttempts(userId: string, limit: number): Promise<SujetAttempt[]>
   hasSujetAttempt(userId: string, sujetSlug: string): Promise<boolean>
+
+  // Épreuves de séquence : copie envoyée (débloque le corrigé)
+  recordSequenceCopy(userId: string, sequenceId: string, files: string[], totalBytes: number): Promise<void>
+  /** Une ligne par épreuve (la dernière copie envoyée), la plus récente d'abord. */
+  listSequenceCopies(userId: string): Promise<SequenceCopy[]>
+  /** Note que l'élève se donne après avoir lu le corrigé (sur sa dernière copie). */
+  setSequenceSelfScore(userId: string, sequenceId: string, score20: number): Promise<boolean>
 
   // Relectures des épreuves complètes (import Excel des enseignants)
   listSujetReviews(): Promise<SujetReview[]>

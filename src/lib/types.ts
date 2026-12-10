@@ -327,3 +327,10 @@ export interface PasswordReset {
   expiresAt: string
   usedAt: string | null
 }
+
+/** Copie d'épreuve de séquence envoyée par un élève (la plus récente par épreuve). */
+export interface SequenceCopy {
+  sequenceId: string
+  createdAt: string
+  selfScore20: number | null
+}

@@ -11,6 +11,7 @@ import { formatDate, formatDateTime, formatScore } from '@/lib/format'
 import { StartButton } from '@/components/StartButton'
 import { DifficultyBadge } from '@/components/DifficultyBadge'
 import { getSujet } from '@/lib/sujets'
+import { getSequence } from '@/lib/sequences'
 import { MASTERY_MIN, MASTERY_RATE, MAX_LEVEL, levelsBySubject } from '@/lib/progression'
 
 export const metadata = { title: 'Ma progression', robots: { index: false } }
@@ -31,6 +32,16 @@ export default async function DashboardPage({ params }: { params: LocaleParams }
     repo.getQuestionHistory(user.id),
   ])
   const sujetAttempts = await repo.listSujetAttempts(user.id, 10)
+  // Épreuves de séquence envoyées (copie photo) et notes que l'élève s'est données
+  const seqCopies = await repo.listSequenceCopies(user.id)
+  const seqByMatiere = new Map<string, { done: number; scores: number[] }>()
+  for (const c of seqCopies) {
+    const m = getSequence(c.sequenceId)?.matiere ?? '—'
+    const cur = seqByMatiere.get(m) ?? { done: 0, scores: [] }
+    cur.done += 1
+    if (c.selfScore20 !== null) cur.scores.push(c.selfScore20)
+    seqByMatiere.set(m, cur)
+  }
   const levels = [...levelsBySubject(history)].sort((a, b) => b[1].level - a[1].level)
   const chapters = await repo.listChapters(subjects.map((s) => s.id))
   const subjectOf = (id: string | null) => subjects.find((s) => s.id === id)
@@ -79,6 +90,22 @@ export default async function DashboardPage({ params }: { params: LocaleParams }
       </div>
 
       {/* Épreuves complètes */}
+      {seqCopies.length > 0 && (
+        <section className="card mt-6">
+          <h2 className="mb-3 font-bold">🗂️ {t.sequences.dashTitle} · {seqCopies.length === 1 ? t.sequences.dashDoneOne : fmt(t.sequences.dashDone, { n: seqCopies.length })}</h2>
+          <ul className="space-y-2">
+            {[...seqByMatiere.entries()].map(([m, v]) => (
+              <li key={m} className="flex items-center justify-between rounded-xl bg-slate-50 p-3 text-sm">
+                <span className="font-medium">{m} · {v.done === 1 ? t.sequences.dashDoneOne : fmt(t.sequences.dashDone, { n: v.done })}</span>
+                <span className={v.scores.length ? 'font-semibold text-brand-700' : 'text-xs text-slate-500'}>
+                  {v.scores.length ? fmt(t.sequences.dashAvg, { n: formatScore(v.scores.reduce((a, b) => a + b, 0) / v.scores.length, locale) }) : t.sequences.dashNoScore}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {sujetAttempts.length > 0 && (
         <section className="card mt-6">
           <h2 className="mb-3 font-bold">📝 {t.sujet.historyTitle}</h2>

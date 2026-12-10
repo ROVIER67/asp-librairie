@@ -13,6 +13,11 @@ export interface SequenceEpreuve {
 }
 
 export const SEQUENCE_DIR = 'content/epreuves-sequence'
+/** Seau privé Supabase où sont rangées les photos des copies des élèves. */
+export const COPY_BUCKET = 'epreuves-sequence'
+export const MAX_COPY_FILES = 4
+/** Taille maximale d'une photo après compression dans le navigateur. */
+export const MAX_COPY_BYTES = 1_500_000
 export const SEQUENCES: SequenceEpreuve[] = catalog as SequenceEpreuve[]
 
 const ORDER = ['Mathématiques', 'Physique', 'Chimie', 'PCT', 'SVT', 'Informatique', 'Français', 'Littérature', 'Philosophie', 'Anglais', 'Espagnol', 'Allemand']

@@ -12,6 +12,7 @@ import { StartButton } from '@/components/StartButton'
 import { SujetStartButton } from '@/components/SujetStartButton'
 import { listSujetsForTrack, sujetSummary } from '@/lib/sujets'
 import { sequencesForTrack } from '@/lib/sequences'
+import { SequenceCorrection } from '@/components/SequenceCorrection'
 
 export default async function TrackPage({ params }: { params: Promise<{ locale: string; track: string }> }) {
   const { locale, t } = await resolveLocale(params)
@@ -35,6 +36,7 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
   const days = track.nextSessionDate ? daysUntil(track.nextSessionDate) : null
   const sujets = listSujetsForTrack(track.slug).map(sujetSummary)
   const sequences = sequencesForTrack(track.slug)
+  const myCopies = user && hasPass ? await repo.listSequenceCopies(user.id) : []
   const sujetAttempts = user && sujets.length ? await repo.listSujetAttempts(user.id, 200) : []
 
   return (
@@ -121,7 +123,9 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
                       <span className="flex flex-wrap items-center gap-3 text-sm">
                         <a href={`/api/sequences/${ep.id}/sujet`} target="_blank" rel="noopener" className="font-semibold text-brand-700">📄 {t.sequences.sujet}</a>
                         {hasPass ? (
-                          <a href={`/api/sequences/${ep.id}/correction`} target="_blank" rel="noopener" className="font-semibold text-brand-700">✅ {t.sequences.correction}</a>
+                          <SequenceCorrection id={ep.id} returnTo={`/${locale}/examens/${track.slug}`}
+                            sent={myCopies.some((c) => c.sequenceId === ep.id)}
+                            score={myCopies.find((c) => c.sequenceId === ep.id)?.selfScore20 ?? null} />
                         ) : (
                           <Link href={`/${locale}/abonnement?raison=correction_requires_pass`} className="font-semibold text-slate-500">🔒 {t.sequences.locked}</Link>
                         )}
