@@ -67,7 +67,7 @@ export default async function Landing({ params }: { params: LocaleParams }) {
         {[
           [String(questionCount), t.landing.statQuestions],
           [String(SEQUENCES.length), t.landing.statSequences],
-          [String(tracks.length), t.landing.statTracks],
+          [String(tracks.filter((tr) => tr.level !== 'SECONDE').length), t.landing.statTracks],
           ['/20', t.landing.statScore],
         ].map(([n, label]) => (
           <div key={label} className="card p-3 text-center sm:p-5">

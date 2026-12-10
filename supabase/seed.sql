@@ -3,16 +3,17 @@
 begin;
 insert into tracks (id, slug, kind, level, series, name_fr, name_en, description_fr, next_session_date, position) values
   ('24e566d4-27b3-5284-abb9-9fb0c7bcf846', 'bepc', 'exam', 'BEPC', null, 'BEPC', 'BEPC', 'Brevet d’études du premier cycle (classe de 3e)', '2027-05-31', 0),
-  ('50d12b7f-22a7-5eaf-aa65-e2dadba35244', 'probatoire-c', 'exam', 'PROBATOIRE', 'C', 'Probatoire C', 'Probatoire C', 'Classe de Première C (mathématiques et sciences physiques)', '2027-06-01', 1),
-  ('3b8de302-5e25-5e9e-a947-1504b712dc86', 'probatoire-d', 'exam', 'PROBATOIRE', 'D', 'Probatoire D', 'Probatoire D', 'Classe de Première D (mathématiques et sciences de la vie)', '2027-06-01', 2),
-  ('69bd37f6-1796-5135-aaa9-2cb0b71f7bc6', 'probatoire-a4', 'exam', 'PROBATOIRE', 'A4', 'Probatoire A4', 'Probatoire A4', 'Classe de Première A4 : lettres, langues et sciences humaines', '2027-06-01', 3),
-  ('c6698d28-4358-54fc-a776-fa88da232c94', 'bac-c', 'exam', 'BAC', 'C', 'Baccalauréat C', 'Baccalauréat C', 'Terminale C : mathématiques et sciences physiques', '2027-06-08', 4),
-  ('94d404fe-62e4-590e-a372-e8e8e3b23074', 'bac-d', 'exam', 'BAC', 'D', 'Baccalauréat D', 'Baccalauréat D', 'Terminale D : mathématiques et sciences de la vie et de la Terre', '2027-06-08', 5),
-  ('1359ba1f-9ff8-54a0-a12d-3b9b6ffca7bf', 'bac-a4', 'exam', 'BAC', 'A4', 'Baccalauréat A4', 'Baccalauréat A4', 'Terminale A4 : lettres, philosophie et langues', '2027-06-08', 6),
-  ('30024c90-29bc-5d95-a2b6-f544a88e3bac', 'concours-enam', 'contest', 'CONCOURS', null, 'Concours ENAM', 'ENAM entrance exam', 'École nationale d’administration et de magistrature', null, 7),
-  ('1cb07a94-68fb-5cd8-afe6-dc742d1cf59b', 'concours-polytechnique', 'contest', 'CONCOURS', null, 'Concours Polytechnique', 'Polytechnique entrance exam', 'École nationale supérieure polytechnique (cycle ingénieur)', null, 8),
-  ('f94ac547-7a8b-50f9-a85c-febc5127e4b1', 'concours-medecine', 'contest', 'CONCOURS', null, 'Concours Médecine', 'Medicine entrance exam', 'Facultés de médecine et des sciences biomédicales', null, 9),
-  ('0bd17791-b423-535f-a14a-5495cb9cdfc4', 'concours-ens', 'contest', 'CONCOURS', null, 'Concours ENS', 'ENS entrance exam', 'École normale supérieure (filières scientifiques)', null, 10)
+  ('cd5d4b0e-0960-5a7d-a4b1-daf7318377d0', 'seconde-c', 'exam', 'SECONDE', 'C', 'Seconde C (bonus)', 'Form 5 C (bonus)', 'Bonus : épreuves de séquence de la classe de Seconde C, avec corrigés', null, 1),
+  ('50d12b7f-22a7-5eaf-aa65-e2dadba35244', 'probatoire-c', 'exam', 'PROBATOIRE', 'C', 'Probatoire C', 'Probatoire C', 'Classe de Première C (mathématiques et sciences physiques)', '2027-06-01', 2),
+  ('3b8de302-5e25-5e9e-a947-1504b712dc86', 'probatoire-d', 'exam', 'PROBATOIRE', 'D', 'Probatoire D', 'Probatoire D', 'Classe de Première D (mathématiques et sciences de la vie)', '2027-06-01', 3),
+  ('69bd37f6-1796-5135-aaa9-2cb0b71f7bc6', 'probatoire-a4', 'exam', 'PROBATOIRE', 'A4', 'Probatoire A4', 'Probatoire A4', 'Classe de Première A4 : lettres, langues et sciences humaines', '2027-06-01', 4),
+  ('c6698d28-4358-54fc-a776-fa88da232c94', 'bac-c', 'exam', 'BAC', 'C', 'Baccalauréat C', 'Baccalauréat C', 'Terminale C : mathématiques et sciences physiques', '2027-06-08', 5),
+  ('94d404fe-62e4-590e-a372-e8e8e3b23074', 'bac-d', 'exam', 'BAC', 'D', 'Baccalauréat D', 'Baccalauréat D', 'Terminale D : mathématiques et sciences de la vie et de la Terre', '2027-06-08', 6),
+  ('1359ba1f-9ff8-54a0-a12d-3b9b6ffca7bf', 'bac-a4', 'exam', 'BAC', 'A4', 'Baccalauréat A4', 'Baccalauréat A4', 'Terminale A4 : lettres, philosophie et langues', '2027-06-08', 7),
+  ('30024c90-29bc-5d95-a2b6-f544a88e3bac', 'concours-enam', 'contest', 'CONCOURS', null, 'Concours ENAM', 'ENAM entrance exam', 'École nationale d’administration et de magistrature', null, 8),
+  ('1cb07a94-68fb-5cd8-afe6-dc742d1cf59b', 'concours-polytechnique', 'contest', 'CONCOURS', null, 'Concours Polytechnique', 'Polytechnique entrance exam', 'École nationale supérieure polytechnique (cycle ingénieur)', null, 9),
+  ('f94ac547-7a8b-50f9-a85c-febc5127e4b1', 'concours-medecine', 'contest', 'CONCOURS', null, 'Concours Médecine', 'Medicine entrance exam', 'Facultés de médecine et des sciences biomédicales', null, 10),
+  ('0bd17791-b423-535f-a14a-5495cb9cdfc4', 'concours-ens', 'contest', 'CONCOURS', null, 'Concours ENS', 'ENS entrance exam', 'École normale supérieure (filières scientifiques)', null, 11)
 on conflict do nothing;
 
 insert into subjects (id, slug, name_fr, name_en, icon, uses_math) values
@@ -9325,10 +9326,11 @@ insert into exam_paper_questions (paper_id, question_id, position) values
   ('825183ba-5d59-5863-a18b-67b16c8520c8', 'c4a5f550-a2d9-5b27-ace6-280ad498d1b3', 19)
 on conflict do nothing;
 
-insert into plans (id, code, name_fr, name_en, description_fr, price_xaf, duration_days, fixed_end_date, track_id, is_highlighted, position) values
-  ('670e9108-60c3-5d30-a73c-aefed06d1abb', 'WEEK', 'Pass Semaine', 'Weekly pass', 'Idéal pour tester ou réviser un chapitre', 500, 7, null, null, false, 1),
-  ('9dec35fc-9221-567e-a6b6-36b13e8c9017', 'MONTH', 'Pass Mois', 'Monthly pass', 'Le plus choisi pour progresser régulièrement', 2000, 30, null, null, true, 2),
-  ('b3f611d2-8f25-5397-a520-3bbb6ae71b2f', 'SESSION_2027', 'Pass Session 2027', '2027 session pass', 'Accès illimité jusqu’à la fin des examens 2027', 8000, null, '2027-07-31', null, false, 3)
+insert into plans (id, code, name_fr, name_en, description_fr, price_xaf, duration_days, fixed_end_date, track_id, is_highlighted, position, is_active) values
+  ('753b3944-96ac-5cb6-ae52-7a0c31b72840', 'ILLIMITE_2027', 'Pass Illimité 2027', 'Unlimited 2027 pass', 'Un seul paiement : accès à tout (QCM, épreuves blanches, épreuves de séquence et leurs corrigés, tous les examens) jusqu’à la fin des examens 2027', 2000, null, '2027-08-31', null, false, 1, true),
+  ('670e9108-60c3-5d30-a73c-aefed06d1abb', 'WEEK', 'Pass Semaine', 'Weekly pass', 'Idéal pour tester ou réviser un chapitre', 500, 7, null, null, false, 11, false),
+  ('9dec35fc-9221-567e-a6b6-36b13e8c9017', 'MONTH', 'Pass Mois', 'Monthly pass', 'Le plus choisi pour progresser régulièrement', 2000, 30, null, null, false, 12, false),
+  ('b3f611d2-8f25-5397-a520-3bbb6ae71b2f', 'SESSION_2027', 'Pass Session 2027', '2027 session pass', 'Accès illimité jusqu’à la fin des examens 2027', 8000, null, '2027-07-31', null, false, 13, false)
 on conflict do nothing;
 
 commit;

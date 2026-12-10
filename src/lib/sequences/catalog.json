@@ -2347,5 +2347,374 @@
 ],
 "classe": "PA",
 "annee": "2024-2025"
+},
+{
+"id": "s3-s3-maths-2ndc-1",
+"matiere": "Mathématiques",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": ""
+},
+{
+"id": "s3-s3-maths-2ndc-2",
+"matiere": "Mathématiques",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": ""
+},
+{
+"id": "s3-s3-maths-2ndc-3",
+"matiere": "Mathématiques",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": ""
+},
+{
+"id": "s3-s3-maths-2ndc-4",
+"matiere": "Mathématiques",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": ""
+},
+{
+"id": "s3-s3-maths-2ndc-5",
+"matiere": "Mathématiques",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": ""
+},
+{
+"id": "s3-s3-maths-2ndc-6",
+"matiere": "Mathématiques",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2020-2021"
+},
+{
+"id": "s3-s3-maths-2ndc-7",
+"matiere": "Mathématiques",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2022-2023"
+},
+{
+"id": "s3-s3-maths-2ndc-8",
+"matiere": "Mathématiques",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2024-2025"
+},
+{
+"id": "s3-s3-maths-2ndc-9",
+"matiere": "Mathématiques",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2020-2021"
+},
+{
+"id": "s3-s3-anglais-2ndec-1",
+"matiere": "Anglais",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2022-2023"
+},
+{
+"id": "s3-s3-anglais-2ndec-2",
+"matiere": "Anglais",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2021-2022"
+},
+{
+"id": "s3-s3-chimie-2ndec-1",
+"matiere": "Chimie",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "Janvier 2023"
+},
+{
+"id": "s3-s3-chimie-2ndec-2",
+"matiere": "Chimie",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2021-2022"
+},
+{
+"id": "s3-s3-chimie-2ndec-3",
+"matiere": "Chimie",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2023-2024"
+},
+{
+"id": "s3-s3-chimie-2ndec-4",
+"matiere": "Chimie",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2021-2022"
+},
+{
+"id": "s3-s3-chimie-2ndec-5",
+"matiere": "Chimie",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "Janvier 2022"
+},
+{
+"id": "s3-s3-chimie-2ndec-6",
+"matiere": "Chimie",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2022-2023"
+},
+{
+"id": "s3-s3-chimie-2ndec-7",
+"matiere": "Chimie",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "Janvier 2021"
+},
+{
+"id": "s3-s3-chimie-2ndec-8",
+"matiere": "Chimie",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "Février 2021"
+},
+{
+"id": "s3-s3-chimie-2ndec-9",
+"matiere": "Chimie",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2024-2025"
+},
+{
+"id": "s3-s3-chimie-2ndec-10",
+"matiere": "Chimie",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2024-2025"
+},
+{
+"id": "s3-s3-informatique-2nde-c-1",
+"matiere": "Informatique",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2020-2021"
+},
+{
+"id": "s3-s3-informatique-2nde-c-2",
+"matiere": "Informatique",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2020-2021"
+},
+{
+"id": "s3-s3-informatique-2nde-c-3",
+"matiere": "Informatique",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2020-2021"
+},
+{
+"id": "s3-s3-informatique-2nde-c-4",
+"matiere": "Informatique",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2020-2021"
+},
+{
+"id": "s3-s3-informatique-2nde-c-5",
+"matiere": "Informatique",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "Janvier 2025"
+},
+{
+"id": "s3-s3-physique-2ndec-1",
+"matiere": "Physique",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": ""
+},
+{
+"id": "s3-s3-physique-2ndec-2",
+"matiere": "Physique",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2022-2023"
+},
+{
+"id": "s3-s3-physique-2ndec-3",
+"matiere": "Physique",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2022-2023"
+},
+{
+"id": "s3-s3-physique-2ndec-4",
+"matiere": "Physique",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "Décembre 2022"
+},
+{
+"id": "s3-s3-physique-2ndec-5",
+"matiere": "Physique",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2022-2023"
+},
+{
+"id": "s3-s3-physique-2ndec-6",
+"matiere": "Physique",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2024"
+},
+{
+"id": "s3-s3-physique-2ndec-7",
+"matiere": "Physique",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "Janvier 2024"
+},
+{
+"id": "s3-s3-physique-2ndec-8",
+"matiere": "Physique",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2024-2025"
+},
+{
+"id": "s3-s3-physique-2ndec-9",
+"matiere": "Physique",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "janvier 2022"
+},
+{
+"id": "s3-s3-physique-2ndec-10",
+"matiere": "Physique",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "Janvier 2024"
+},
+{
+"id": "s3-s3-svt-2ndec-1",
+"matiere": "SVT",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2023-2024"
+},
+{
+"id": "s3-s3-svt-2ndec-2",
+"matiere": "SVT",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2023-2024"
+},
+{
+"id": "s3-s3-svt-2ndec-3",
+"matiere": "SVT",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2023-2024"
+},
+{
+"id": "s3-s3-svt-2ndec-4",
+"matiere": "SVT",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2023-2024"
+},
+{
+"id": "s3-s3-svt-2ndec-5",
+"matiere": "SVT",
+"tracks": [
+"seconde-c"
+],
+"classe": "Seconde C",
+"annee": "2023-2024"
 }
 ]

@@ -148,7 +148,7 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
         </section>
       )}
 
-      <h2 className="mb-3 mt-8 text-sm font-semibold uppercase tracking-wide text-slate-500">{t.track.subjects}</h2>
+      {subjects.length > 0 && <h2 className="mb-3 mt-8 text-sm font-semibold uppercase tracking-wide text-slate-500">{t.track.subjects}</h2>}
       <div className="space-y-4">
         {subjects.map((s) => {
           const subjectPapers = papers.filter((p) => p.subjectId === s.id)
