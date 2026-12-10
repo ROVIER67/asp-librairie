@@ -42,6 +42,10 @@ const TRACKS: TrackDef[] = [
   { slug: 'probatoire-d', kind: 'exam', level: 'PROBATOIRE', series: 'D', nameFr: 'Probatoire D', nameEn: 'Probatoire D', descriptionFr: 'Classe de Première D (mathématiques et sciences de la vie)', nextSessionDate: '2027-06-01',
     programme: [['1re', 'D']],
     subjects: [['mathematiques', 4], ['physique', 2], ['chimie', 2], ['svt', 4], ['francais', 2], ['anglais', 2], ['histoire-geographie', 2], ['informatique', 2]] },
+  { slug: 'probatoire-a4', kind: 'exam', level: 'PROBATOIRE', series: 'A4', nameFr: 'Probatoire A4', nameEn: 'Probatoire A4', descriptionFr: 'Classe de Première A4 : lettres, langues et sciences humaines', nextSessionDate: '2027-06-01',
+    programme: [['1re', 'A']],
+    // Matières d'entraînement limitées à celles qui ont assez de questions pour la Première A.
+    subjects: [['francais', 4], ['anglais', 3], ['histoire-geographie', 2], ['informatique', 2]] },
   { slug: 'bac-c', kind: 'exam', level: 'BAC', series: 'C', nameFr: 'Baccalauréat C', nameEn: 'Baccalauréat C', descriptionFr: 'Terminale C : mathématiques et sciences physiques', nextSessionDate: '2027-06-08',
     programme: [['Tle', 'C']],
     subjects: [['mathematiques', 7], ['physique', 4], ['chimie', 2], ['svt', 2], ['francais', 2], ['philosophie', 2], ['anglais', 2], ['histoire-geographie', 2], ['informatique', 2]] },

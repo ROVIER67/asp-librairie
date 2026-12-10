@@ -157,6 +157,7 @@ export const fr = {
     activeUntil: 'Ton pass est actif jusqu’au {date}. Un nouveau pass s’ajoutera à la suite.',
     reasons: {
       sujet_requires_pass: 'Cette épreuve complète est réservée aux abonnés.',
+      correction_requires_pass: 'Les corrigés détaillés des épreuves de séquence sont réservés aux abonnés.',
       free_sujet_used: 'Tu as déjà traité cette épreuve complète gratuite.',
       paper_requires_pass: 'Cette épreuve blanche est réservée aux abonnés.',
       free_paper_used: 'Tu as déjà utilisé ce mini-test gratuit.',
@@ -228,6 +229,16 @@ export const fr = {
       password_mismatch: 'Les deux mots de passe ne sont pas identiques.',
       server_error: 'Erreur du serveur, réessaie dans un instant.',
     },
+  },
+  sequences: {
+    section: 'Épreuves de séquence avec corrigés',
+    hint: 'Des épreuves de séquence données dans les établissements, avec leur corrigé détaillé. Le sujet est libre ; le corrigé est réservé aux abonnés.',
+    countOne: '1 épreuve',
+    count: '{n} épreuves',
+    item: 'Épreuve n°{n}',
+    sujet: 'Sujet (PDF)',
+    correction: 'Corrigé (PDF)',
+    locked: 'Corrigé réservé aux abonnés',
   },
   sujet: {
     section: 'Épreuves complètes (sujets types)',

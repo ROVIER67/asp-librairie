@@ -158,6 +158,7 @@ export const en: Dict = {
     activeUntil: 'Your pass is active until {date}. A new pass will be added after it.',
     reasons: {
       sujet_requires_pass: 'This full exam paper is for pass holders.',
+      correction_requires_pass: 'Detailed solutions of the term tests are for subscribers.',
       free_sujet_used: 'You have already taken this free exam paper.',
       paper_requires_pass: 'This mock exam is for pass holders.',
       free_paper_used: 'You have already used this free mini-test.',
@@ -229,6 +230,16 @@ export const en: Dict = {
       password_mismatch: 'The two passwords do not match.',
       server_error: 'Server error, please try again shortly.',
     },
+  },
+  sequences: {
+    section: 'Term tests with solutions',
+    hint: 'Term tests set in schools, with detailed solutions. The paper is free; the solutions are for subscribers.',
+    countOne: '1 test',
+    count: '{n} tests',
+    item: 'Test no. {n}',
+    sujet: 'Paper (PDF)',
+    correction: 'Solutions (PDF)',
+    locked: 'Solutions for subscribers',
   },
   sujet: {
     section: 'Full exam papers',

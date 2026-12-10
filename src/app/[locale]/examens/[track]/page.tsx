@@ -11,6 +11,7 @@ import { daysUntil, formatScore } from '@/lib/format'
 import { StartButton } from '@/components/StartButton'
 import { SujetStartButton } from '@/components/SujetStartButton'
 import { listSujetsForTrack, sujetSummary } from '@/lib/sujets'
+import { sequencesForTrack } from '@/lib/sequences'
 
 export default async function TrackPage({ params }: { params: Promise<{ locale: string; track: string }> }) {
   const { locale, t } = await resolveLocale(params)
@@ -33,6 +34,7 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
     : new Set<string>()
   const days = track.nextSessionDate ? daysUntil(track.nextSessionDate) : null
   const sujets = listSujetsForTrack(track.slug).map(sujetSummary)
+  const sequences = sequencesForTrack(track.slug)
   const sujetAttempts = user && sujets.length ? await repo.listSujetAttempts(user.id, 200) : []
 
   return (
@@ -96,6 +98,40 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
           </ul>
           </div>
           ))}
+        </section>
+      )}
+
+      {sequences.length > 0 && (
+        <section id="sequences" className="mt-8 scroll-mt-20">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">🗂️ {t.sequences.section}</h2>
+          <p className="mt-1 text-sm text-slate-600">{t.sequences.hint}</p>
+          <div className="mt-3 space-y-3">
+            {sequences.map((g) => (
+              <details key={g.matiere} className="card p-4">
+                <summary className="cursor-pointer font-semibold">
+                  {g.matiere} <span className="text-sm font-normal text-slate-500">· {g.items.length === 1 ? t.sequences.countOne : fmt(t.sequences.count, { n: g.items.length })}</span>
+                </summary>
+                <ul className="mt-3 space-y-2">
+                  {g.items.map((ep) => (
+                    <li key={ep.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 p-3">
+                      <span className="min-w-0">
+                        <span className="block font-medium">{fmt(t.sequences.item, { n: ep.numero })}</span>
+                        {ep.annee && <span className="text-xs text-slate-500">{ep.annee}</span>}
+                      </span>
+                      <span className="flex flex-wrap items-center gap-3 text-sm">
+                        <a href={`/api/sequences/${ep.id}/sujet`} target="_blank" rel="noopener" className="font-semibold text-brand-700">📄 {t.sequences.sujet}</a>
+                        {hasPass ? (
+                          <a href={`/api/sequences/${ep.id}/correction`} target="_blank" rel="noopener" className="font-semibold text-brand-700">✅ {t.sequences.correction}</a>
+                        ) : (
+                          <Link href={`/${locale}/abonnement?raison=correction_requires_pass`} className="font-semibold text-slate-500">🔒 {t.sequences.locked}</Link>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
         </section>
       )}
 
