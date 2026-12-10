@@ -27,6 +27,7 @@ describe('fapshi', () => {
     expect(url).toBe('https://live.fapshi.com/initiate-pay')
     expect((init.headers as Record<string, string>).apiuser).toBe('user')
     expect(JSON.parse(String(init.body))).toMatchObject({ amount: 2000, externalId: payment.id, redirectUrl: 'https://app/fr/abonnement?paiement=1' })
+    expect(JSON.parse(String(init.body)).email).toMatch(/@/)
   })
 
   it('initiate échoue proprement si Fapshi refuse', async () => {

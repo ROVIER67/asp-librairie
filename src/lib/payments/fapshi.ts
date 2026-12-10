@@ -43,6 +43,9 @@ export const fapshiProvider: PaymentProvider = {
         method: 'POST',
         body: JSON.stringify({
           amount: payment.amountXaf,
+          // Beaucoup d'élèves n'ont pas d'e-mail : une adresse fournie ici évite que la page
+          // Fapshi la demande (champ facultatif, doc initiate-pay). L'élève ne donne que son numéro.
+          email: process.env.FAPSHI_PAYER_EMAIL || 'eleves@examens.asp-editions-africa.com',
           redirectUrl: returnUrl,
           userId: payment.userId,
           externalId: payment.id,

@@ -263,6 +263,7 @@ export const fr = {
     hint: 'Des épreuves de séquence données dans les établissements, avec leur corrigé détaillé. Avec le pass, tu ouvres le sujet, tu envoies la photo de ta copie et le corrigé s’ouvre.',
     lockedBanner: '🔒 Les épreuves de séquence (sujets et corrigés) sont réservées aux abonnés. Prends le Pass Illimité 2027 : 2000 FCFA payés une seule fois, tout est ouvert jusqu’au 31 août 2027.',
     lockedCta: 'Prendre le Pass à 2000 FCFA',
+    subscribeBtn: 'S’abonner – 2000 FCFA',
     countOne: '1 épreuve',
     count: '{n} épreuves',
     item: 'Épreuve n°{n}',

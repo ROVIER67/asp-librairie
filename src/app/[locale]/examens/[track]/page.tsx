@@ -133,7 +133,10 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
                             sent={myCopies.some((c) => c.sequenceId === ep.id)}
                             score={myCopies.find((c) => c.sequenceId === ep.id)?.selfScore20 ?? null} />
                         </>) : (
-                          <Link href={`/${locale}/abonnement?raison=correction_requires_pass`} className="font-semibold text-slate-500">🔒 {t.sequences.locked}</Link>
+                          <span className="flex flex-wrap items-center gap-2">
+                            <span className="font-semibold text-slate-500">🔒 {t.sequences.locked}</span>
+                            <Link href={`/${locale}/abonnement?raison=correction_requires_pass`} className="rounded-full bg-brand-600 px-3 py-1 text-xs font-semibold text-white">{t.sequences.subscribeBtn}</Link>
+                          </span>
                         )}
                       </span>
                     </li>

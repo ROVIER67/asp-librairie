@@ -264,6 +264,7 @@ export const en: Dict = {
     hint: 'Term tests set in schools, with detailed solutions. With the pass, open the paper, send a photo of your script and the solutions open.',
     lockedBanner: '🔒 Term tests (papers and solutions) are for subscribers. Get the Unlimited Pass 2027: 2000 FCFA paid once, everything open until 31 August 2027.',
     lockedCta: 'Get the Pass for 2000 FCFA',
+    subscribeBtn: 'Subscribe – 2000 FCFA',
     countOne: '1 test',
     count: '{n} tests',
     item: 'Test no. {n}',
