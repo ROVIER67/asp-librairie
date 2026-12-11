@@ -19,11 +19,49 @@ function headers() {
   return { apiuser, apikey, Accept: 'application/json', 'Content-Type': 'application/json' }
 }
 
+class FapshiError extends Error {
+  constructor(readonly status: number, message: string) { super(message) }
+}
+
 async function call<T>(path: string, init: RequestInit): Promise<T> {
   const res = await fetch(`${base()}${path}`, { ...init, headers: headers(), cache: 'no-store', signal: AbortSignal.timeout(15_000) })
   const body = await res.json().catch(() => ({}))
-  if (!res.ok) throw new Error(`Fapshi ${res.status}: ${String((body as { message?: string }).message ?? '').slice(0, 200)}`)
+  if (!res.ok) throw new FapshiError(res.status, `Fapshi ${res.status}: ${String((body as { message?: string }).message ?? '').slice(0, 200)}`)
   return body as T
+}
+
+/** 6XXXXXXXX à partir de +2376XXXXXXXX. */
+const localPhone = (p: string) => p.replace(/\D/g, '').replace(/^237(?=6\d{8}$)/, '')
+
+/**
+ * Paiement direct (« direct-pay ») : la demande part sur le téléphone de l'élève,
+ * sans passer par la page Fapshi (en anglais, avec un champ e-mail).
+ * Fapshi le bloque par défaut en mode live tant qu'il n'a pas été activé par leur support.
+ * Renvoie null si Fapshi refuse AVANT d'envoyer la demande (4xx) : on passe alors à la page Fapshi.
+ */
+async function tryDirectPay(payment: Parameters<PaymentProvider['initiate']>[0], message: string): Promise<{ transId: string } | null> {
+  if (process.env.FAPSHI_DIRECT_PAY === '0') return null
+  try {
+    const r = await call<{ transId?: string }>('/direct-pay', {
+      method: 'POST',
+      body: JSON.stringify({
+        amount: payment.amountXaf,
+        phone: localPhone(payment.payerPhone),
+        ...(payment.operator ? { medium: payment.operator === 'orange' ? 'orange money' : 'mobile money' } : {}),
+        userId: payment.userId,
+        externalId: payment.id,
+        message,
+      }),
+    })
+    return r.transId ? { transId: r.transId } : null
+  } catch (e) {
+    // 4xx = refus net (direct-pay pas encore activé, numéro refusé…) : aucune demande envoyée.
+    if (e instanceof FapshiError && e.status >= 400 && e.status < 500) {
+      console.warn('FAPSHI_DIRECT_PAY_REFUS', e.message)
+      return null
+    }
+    throw e // délai dépassé ou 5xx : on ne relance pas, pour ne jamais faire payer deux fois
+  }
 }
 
 export const FAPSHI_STATUS: Record<string, VerifyResult['status']> = {
@@ -39,6 +77,8 @@ export const fapshiProvider: PaymentProvider = {
 
   async initiate(payment, { plan, returnUrl }) {
     try {
+      const direct = await tryDirectPay(payment, `ReussirTonExamenMax : ${plan.nameFr}`)
+      if (direct) return { providerTxId: direct.transId, status: 'pending' }
       const r = await call<{ link?: string; transId?: string }>('/initiate-pay', {
         method: 'POST',
         body: JSON.stringify({
