@@ -114,9 +114,9 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
         <section id="sequences" className="mt-8 scroll-mt-20">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">🗂️ {t.sequences.section}</h2>
           <p className="mt-1 text-sm text-slate-600">{t.sequences.hint}</p>
-          {!hasPass && (
+          {!hasPass && track.level === 'SECONDE' && (
             <div className="mt-3 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
-              <p>{track.level === 'SECONDE' ? t.sequences.bonusBanner : t.sequences.lockedBanner}</p>
+              <p>{t.sequences.bonusBanner}</p>
               <Link href={`/${locale}/abonnement?raison=correction_requires_pass&serie=${track.slug}`} className="btn-primary mt-3 inline-block px-4 py-2 text-sm">{t.sequences.lockedCta}</Link>
             </div>
           )}
