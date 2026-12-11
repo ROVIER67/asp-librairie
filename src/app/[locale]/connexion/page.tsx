@@ -13,10 +13,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const { locale, t } = await resolveLocale(params)
   const sp = await searchParams
   const next = safeNext(sp.next, `/${locale}/tableau-de-bord`)
-  // Déjà connecté : on suit le lien, SAUF pour changer de compte (?changer=1) ou pour aller
-  // à l'admin avec un compte qui n'est pas administrateur (sinon la page admin répond 404).
   const current = await getCurrentUser()
-  const switching = !!current && (sp.changer === '1' || (/\/admin(\/|$|\?)/.test(next) && !(await getAdminUser())))
+  // Déjà connecté : on montre quand même le formulaire pour pouvoir changer de compte,
+  // sauf si le lien mène à l'admin et que le compte actuel est déjà administrateur.
+  const switching = !!current && !(/\/admin(\/|$|\?)/.test(next) && (await getAdminUser()))
   if (current && !switching) redirect(next)
   const endReason = await lastSessionEndReason()
   return (

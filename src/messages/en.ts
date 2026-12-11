@@ -215,7 +215,7 @@ export const en: Dict = {
     deviceReplaceLater: 'This account’s device was changed recently. Next change possible on {date}. If your phone was lost or stolen, contact support.',
     sessionReplaced: 'You were logged out: your account was opened elsewhere. An account can only be used in one place at a time. If this wasn’t you, change your password.',
     deviceRemoved: 'This device was removed from your account because the account is now used on another device.',
-    switchAccount: 'You are signed in with another account. Sign in here with the right account: the other one will be signed out.',
+    switchAccount: 'You are already signed in. To switch, sign in here with the other number: the current account will be signed out.',
     forgotLink: 'Forgot your password?',
     resetTitle: 'Forgot password',
     resetIntro: 'Don’t worry: your account, progress and pass are kept. Two steps are enough.',

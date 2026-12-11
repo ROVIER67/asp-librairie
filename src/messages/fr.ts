@@ -214,7 +214,7 @@ export const fr = {
     deviceReplaceLater: 'L’appareil de ce compte a déjà été changé récemment. Prochain changement possible le {date}. En cas de perte ou de vol du téléphone, contacte le support.',
     sessionReplaced: 'Tu as été déconnecté : ton compte a été ouvert sur une autre connexion. Un compte ne peut être utilisé qu’à un seul endroit à la fois. Si ce n’était pas toi, change ton mot de passe.',
     deviceRemoved: 'Cet appareil a été retiré de ton compte, car le compte est maintenant utilisé sur un autre appareil.',
-    switchAccount: 'Tu es connecté avec un autre compte. Connecte-toi ici avec le bon compte : l’autre sera déconnecté.',
+    switchAccount: 'Tu es déjà connecté avec un compte. Pour en changer, connecte-toi ici avec l’autre numéro : le compte actuel sera déconnecté.',
     forgotLink: 'Mot de passe oublié ?',
     resetTitle: 'Mot de passe oublié',
     resetIntro: 'Pas de panique : ton compte, ta progression et ton pass sont conservés. Deux étapes suffisent.',
