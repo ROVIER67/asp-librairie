@@ -59,6 +59,13 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
         </p>
       )}
 
+      {!hasPass && track.level !== 'SECONDE' && (
+        <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-slate-800">
+          <p>{t.track.onePassBanner}</p>
+          <Link href={`/${locale}/abonnement?serie=${track.slug}`} className="btn-sun mt-3 inline-block px-4 py-2 text-sm">{t.sequences.lockedCta}</Link>
+        </div>
+      )}
+
       {sujets.length > 0 && (
         <section id="epreuves" className="mt-8 scroll-mt-20">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">📝 {t.sujet.section}</h2>
@@ -133,10 +140,7 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
                             sent={myCopies.some((c) => c.sequenceId === ep.id)}
                             score={myCopies.find((c) => c.sequenceId === ep.id)?.selfScore20 ?? null} />
                         </>) : (
-                          <span className="flex flex-wrap items-center gap-2">
-                            <span className="font-semibold text-slate-500">🔒 {t.sequences.locked}</span>
-                            <Link href={`/${locale}/abonnement?raison=correction_requires_pass&serie=${track.slug}`} className="rounded-full bg-brand-600 px-3 py-1 text-xs font-semibold text-white">{t.sequences.subscribeBtn}</Link>
-                          </span>
+                          <Link href={`/${locale}/abonnement?raison=correction_requires_pass&serie=${track.slug}`} className="text-xs font-semibold text-slate-500">🔒 {t.sequences.locked}</Link>
                         )}
                       </span>
                     </li>
