@@ -51,7 +51,7 @@ export default async function Landing({ params }: { params: LocaleParams }) {
           <h1 className="mt-4 max-w-2xl text-3xl font-extrabold leading-tight sm:text-5xl">{t.landing.title}</h1>
           <p className="mt-4 max-w-xl text-base text-white/85 sm:text-lg">{t.landing.subtitle}</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Link href={`/${locale}/inscription`} className="btn-sun text-lg">{t.landing.ctaPrimary}</Link>
+            <Link href={`/${locale}/examens`} className="btn-sun text-lg">{t.landing.ctaPrimary}</Link>
             <a href="#demo" className="btn bg-white/10 text-white ring-1 ring-white/30 hover:bg-white/20">{t.landing.ctaDemo} ↓</a>
           </div>
           {upcoming && (
@@ -177,7 +177,7 @@ export default async function Landing({ params }: { params: LocaleParams }) {
         <div className="rounded-3xl bg-slate-900 px-6 py-10 text-center text-white">
           <h2 className="text-2xl font-bold sm:text-3xl">{t.landing.finalTitle}</h2>
           <p className="mt-2 text-white/70">{fmt(t.results.upsellText, { price: formatXaf(cheapest, locale) })}</p>
-          <Link href={`/${locale}/inscription`} className="btn-sun mt-6 text-lg">{t.landing.ctaPrimary}</Link>
+          <Link href={`/${locale}/examens`} className="btn-sun mt-6 text-lg">{t.landing.ctaPrimary}</Link>
         </div>
       </section>
     </>

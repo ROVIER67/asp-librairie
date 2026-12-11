@@ -6,6 +6,7 @@
 // =====================================================================
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { fmt, useI18n } from './I18nProvider'
 import { LegalConsent } from './LegalConsent'
 import type { Plan } from '@/lib/types'
@@ -48,6 +49,10 @@ export function PaymentFlow({
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const idempotencyKey = useRef<string>('')
+  const accountReady = useRef(false)
+  const router = useRouter()
+  // Compte créé au moment du paiement : on met à jour l'en-tête une fois le pass activé
+  useEffect(() => { if (phase.kind === 'success' && !isLoggedIn) router.refresh() }, [phase.kind, isLoggedIn, router])
 
   const label = planLabels[planId]
 
@@ -65,6 +70,23 @@ export function PaymentFlow({
     if (!n) return setError(t.pricing.invalidPhone)
     setError(null)
     setBusy(true)
+    // Pas encore de compte : le numéro tapé pour payer crée (ou rouvre) le compte de l'élève
+    if (!isLoggedIn && !accountReady.current) {
+      try {
+        const r = await fetch('/api/auth/entrer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone: n }) })
+        const d = await r.json().catch(() => ({}))
+        if (d.error === 'need_code' || d.error === 'need_password') {
+          window.location.assign(`/${locale}/connexion?next=${encodeURIComponent(window.location.pathname + window.location.search)}`)
+          return
+        }
+        if (!r.ok) throw new Error(d.error)
+        accountReady.current = true
+      } catch {
+        setError(t.common.error)
+        setBusy(false)
+        return
+      }
+    }
     // Même clé si l'élève reclique : le serveur ne crée pas un 2e paiement
     idempotencyKey.current ||= crypto.randomUUID()
     try {
@@ -219,14 +241,8 @@ export function PaymentFlow({
           </div>
         </label>
         {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
-        {isLoggedIn ? (
-          <>
-            <button className="btn-primary w-full text-lg" disabled={busy}>{busy ? '…' : fmt(t.pricing.pay, { price: label?.price ?? '' })}</button>
-            <LegalConsent kind="pay" />
-          </>
-        ) : (
-          <Link href={`/${locale}/inscription?next=/${locale}/abonnement`} className="btn-primary w-full">{t.pricing.loginToPay}</Link>
-        )}
+        <button className="btn-primary w-full text-lg" disabled={busy}>{busy ? '…' : fmt(t.pricing.pay, { price: label?.price ?? '' })}</button>
+        <LegalConsent kind="pay" />
         <p className="text-center text-xs text-slate-500">🔒 {t.pricing.secure}</p>
       </div>
     </form>

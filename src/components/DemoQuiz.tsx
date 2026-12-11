@@ -23,7 +23,7 @@ export function DemoQuiz({ questions, subjectNames, freeDaily }: { questions: Re
       <div className="card text-center">
         <p className="text-4xl">{score === questions.length ? '🏆' : '💪'}</p>
         <p className="mt-3 text-lg font-semibold">{fmt(t.landing.demoDone, { n: score, total: questions.length, free: freeDaily })}</p>
-        <Link href={`/${locale}/inscription`} className="btn-primary mt-5 w-full sm:w-auto">{t.landing.ctaPrimary}</Link>
+        <Link href={`/${locale}/examens`} className="btn-primary mt-5 w-full sm:w-auto">{t.landing.ctaPrimary}</Link>
       </div>
     )
   }

@@ -31,7 +31,7 @@ export const fr = {
     title: 'Réussis ton examen avec des QCM corrigés pas à pas et des épreuves de séquence corrigées',
     titleShort: 'Réussis ton examen',
     subtitle: 'Entraîne-toi sur des QCM conformes au programme, passe des épreuves blanches chronométrées et vois tout de suite ce que tu dois revoir. Directement sur ton téléphone, même avec une petite connexion.',
-    ctaPrimary: 'Commencer gratuitement',
+    ctaPrimary: 'Commencer maintenant',
     ctaDemo: 'Essayer 3 questions maintenant',
     countdown: '{exam} dans {n} jours',
     statQuestions: 'questions corrigées pas à pas',
@@ -197,7 +197,7 @@ export const fr = {
   },
   auth: {
     loginTitle: 'Connexion',
-    signupTitle: 'Commencer gratuitement',
+    signupTitle: 'Commencer maintenant',
     signupSubtitle: 'Tape ton numéro de téléphone et commence tout de suite. Pas de nom, pas de mot de passe.',
     loginSubtitle: 'Tape le numéro de ton compte et tu entres.',
     submitStart: 'Commencer',
