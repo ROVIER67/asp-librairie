@@ -63,7 +63,7 @@ function checkPassword(pw: string, stored: string): boolean {
   return timingSafeEqual(candidate, Buffer.from(hash, 'hex'))
 }
 
-async function setDemoCookie(userId: string) {
+export async function setDemoCookie(userId: string) {
   const store = await cookies()
   store.set(DEMO_COOKIE, `${userId}.${sign(userId)}`, {
     httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', maxAge: 60 * 60 * 24 * 30,
@@ -79,7 +79,7 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 const cookieOptions = (maxAge: number) => ({ httpOnly: true, sameSite: 'lax' as const, secure: process.env.NODE_ENV === 'production', path: '/', maxAge })
 
 /** Vérifie l'appareil puis ouvre LA session du compte (les autres sont fermées). */
-async function openSession(userId: string, replaceDevice: boolean): Promise<DeviceRefusal | null> {
+export async function openSession(userId: string, replaceDevice: boolean): Promise<DeviceRefusal | null> {
   const store = await cookies()
   let deviceId = store.get(DEVICE_COOKIE)?.value
   if (!deviceId || !UUID_RE.test(deviceId)) {

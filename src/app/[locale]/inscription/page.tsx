@@ -1,7 +1,8 @@
 import { redirect } from 'next/navigation'
 import { getCurrentUser } from '@/lib/auth/session'
 import { resolveLocale } from '@/lib/page'
-import { AuthForm } from '@/components/AuthForm'
+import { PhoneEntryForm } from '@/components/PhoneEntryForm'
+import { supportWhatsapp } from '@/lib/support'
 
 export const metadata = { title: 'Inscription' }
 
@@ -16,7 +17,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     <div className="mx-auto max-w-md px-4 py-10">
       <h1 className="text-2xl font-bold">{t.auth.signupTitle}</h1>
       <p className="mb-5 mt-1 text-slate-600">{t.auth.signupSubtitle}</p>
-      <AuthForm kind="signup" next={next} />
+      <PhoneEntryForm next={next} whatsapp={supportWhatsapp()} />
     </div>
   )
 }

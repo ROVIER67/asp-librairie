@@ -29,6 +29,23 @@ export async function issueResetCode(userId: string): Promise<{ code: string; ex
 
 export type ResetResult = { ok: true } | { ok: false; error: 'invalid_code' | 'too_many_attempts' | 'server_error' }
 
+/** Vérifie (et consomme) le code donné par le support. Sert aussi à ouvrir un compte payant sur un nouveau téléphone. */
+export async function consumeCode(phone: string, code: string): Promise<{ ok: true; userId: string } | { ok: false; error: 'invalid_code' | 'too_many_attempts' }> {
+  const repo = await getRepo()
+  const userId = await repo.findUserIdByPhone(phone)
+  const reset = userId ? await repo.getActivePasswordReset(userId) : null
+  if (!userId || !reset) return { ok: false, error: 'invalid_code' }
+  if (reset.attempts >= RESET_MAX_ATTEMPTS) return { ok: false, error: 'too_many_attempts' }
+  const expected = Buffer.from(reset.codeHash, 'hex')
+  const given = Buffer.from(hashResetCode(userId, code.replace(/\s/g, '')), 'hex')
+  if (expected.length !== given.length || !timingSafeEqual(expected, given)) {
+    await repo.recordPasswordResetAttempt(reset.id)
+    return { ok: false, error: reset.attempts + 1 >= RESET_MAX_ATTEMPTS ? 'too_many_attempts' : 'invalid_code' }
+  }
+  await repo.consumePasswordReset(reset.id)
+  return { ok: true, userId }
+}
+
 export async function resetPasswordWithCode(phone: string, code: string, password: string): Promise<ResetResult> {
   const repo = await getRepo()
   const userId = await repo.findUserIdByPhone(phone)
