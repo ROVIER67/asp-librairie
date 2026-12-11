@@ -87,7 +87,9 @@ export async function openSession(userId: string, replaceDevice: boolean): Promi
     store.set(DEVICE_COOKIE, deviceId, cookieOptions(60 * 60 * 24 * 730))
   }
   const repo = await getRepo()
-  const decision = decideDevice(await repo.listDevices(userId), deviceId, { replace: replaceDevice })
+  let decision = decideDevice(await repo.listDevices(userId), deviceId, { replace: replaceDevice })
+  // L'administrateur (protégé par mot de passe) peut ouvrir son compte sur plusieurs appareils.
+  if (decision.kind === 'blocked' && (await repo.getProfile(userId))?.role === 'admin') decision = { kind: 'add' }
   if (decision.kind === 'blocked') return { ok: false, error: 'device_limit', canReplace: decision.canReplace, nextReplaceAt: decision.nextReplaceAt }
   if (decision.kind === 'replace') await repo.revokeDevices(userId, decision.revoke)
   if (decision.kind === 'known') await repo.touchDevice(userId, deviceId)
