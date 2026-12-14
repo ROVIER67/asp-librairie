@@ -49,6 +49,22 @@ export function sequencesForTrack(trackSlug: string): { matiere: string; count: 
   })
 }
 
+/** Séquences disponibles pour un examen (1 à 6), avec le nombre d'épreuves et de matières de chacune. */
+export function sequenceListForTrack(trackSlug: string): { sequence: number; count: number; matieres: number }[] {
+  const mine = SEQUENCES.filter((s) => s.tracks.includes(trackSlug))
+  return [...new Set(mine.map((s) => s.sequence))].sort((a, b) => a - b).map((sequence) => {
+    const of = mine.filter((s) => s.sequence === sequence)
+    return { sequence, count: of.length, matieres: new Set(of.map((s) => s.matiere)).size }
+  })
+}
+
+/** Toutes les matières d'une séquence pour un examen, avec leurs épreuves numérotées. */
+export function matieresForSequence(trackSlug: string, sequence: number): { matiere: string; items: SequenceItem[] }[] {
+  return sequencesForTrack(trackSlug)
+    .map((g) => ({ matiere: g.matiere, items: g.groups.find((sg) => sg.sequence === sequence)?.items ?? [] }))
+    .filter((g) => g.items.length > 0)
+}
+
 export function sequenceFile(id: string, kind: 'sujet' | 'correction'): string {
   return `${id}-${kind}.pdf`
 }

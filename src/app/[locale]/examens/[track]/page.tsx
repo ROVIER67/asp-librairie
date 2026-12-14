@@ -11,8 +11,7 @@ import { daysUntil, formatScore } from '@/lib/format'
 import { StartButton } from '@/components/StartButton'
 import { SujetStartButton } from '@/components/SujetStartButton'
 import { listSujetsForTrack, sujetSummary } from '@/lib/sujets'
-import { sequencesForTrack } from '@/lib/sequences'
-import { SequenceCorrection } from '@/components/SequenceCorrection'
+import { sequenceListForTrack } from '@/lib/sequences'
 
 export default async function TrackPage({ params }: { params: Promise<{ locale: string; track: string }> }) {
   const { locale, t } = await resolveLocale(params)
@@ -35,8 +34,7 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
     : new Set<string>()
   const days = track.nextSessionDate ? daysUntil(track.nextSessionDate) : null
   const sujets = listSujetsForTrack(track.slug).map(sujetSummary)
-  const sequences = sequencesForTrack(track.slug)
-  const myCopies = user && hasPass ? await repo.listSequenceCopies(user.id) : []
+  const sequences = sequenceListForTrack(track.slug)
   const sujetAttempts = user && sujets.length ? await repo.listSujetAttempts(user.id, 200) : []
 
   return (
@@ -64,6 +62,28 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
           <p>{t.track.onePassBanner}</p>
           <Link href={`/${locale}/abonnement?serie=${track.slug}`} className="btn-sun mt-3 inline-block px-4 py-2 text-sm">{t.sequences.lockedCta}</Link>
         </div>
+      )}
+
+      {sequences.length > 0 && (
+        <section id="sequences" className="mt-6 scroll-mt-20">
+          <h2 className="text-lg font-bold">🗂️ {t.sequences.chooseSequence}</h2>
+          <p className="mt-1 text-sm text-slate-600">{t.sequences.chooseHint}</p>
+          {!hasPass && track.level === 'SECONDE' && (
+            <div className="mt-3 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
+              <p>{t.sequences.bonusBanner}</p>
+              <Link href={`/${locale}/abonnement?raison=correction_requires_pass&serie=${track.slug}`} className="btn-primary mt-3 inline-block px-4 py-2 text-sm">{t.sequences.lockedCta}</Link>
+            </div>
+          )}
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {sequences.map((sq) => (
+              <Link key={sq.sequence} href={`/${locale}/examens/${track.slug}/sequence/${sq.sequence}`}
+                className="card flex flex-col items-start gap-1 p-4 ring-1 ring-brand-100 transition hover:ring-2 hover:ring-brand-600">
+                <span className="text-lg font-bold text-brand-700">{fmt(t.sequences.sequenceLabel, { n: sq.sequence })}</span>
+                <span className="text-xs text-slate-500">{fmt(t.sequences.sequenceCard, { n: sq.count, m: sq.matieres })}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
       )}
 
       {sujets.length > 0 && (
@@ -107,53 +127,6 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
           </ul>
           </div>
           ))}
-        </section>
-      )}
-
-      {sequences.length > 0 && (
-        <section id="sequences" className="mt-8 scroll-mt-20">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">🗂️ {t.sequences.section}</h2>
-          <p className="mt-1 text-sm text-slate-600">{t.sequences.hint}</p>
-          {!hasPass && track.level === 'SECONDE' && (
-            <div className="mt-3 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
-              <p>{t.sequences.bonusBanner}</p>
-              <Link href={`/${locale}/abonnement?raison=correction_requires_pass&serie=${track.slug}`} className="btn-primary mt-3 inline-block px-4 py-2 text-sm">{t.sequences.lockedCta}</Link>
-            </div>
-          )}
-          <div className="mt-3 space-y-3">
-            {sequences.map((g) => (
-              <details key={g.matiere} className="card p-4">
-                <summary className="cursor-pointer font-semibold">
-                  {g.matiere} <span className="text-sm font-normal text-slate-500">· {g.count === 1 ? t.sequences.countOne : fmt(t.sequences.count, { n: g.count })}</span>
-                </summary>
-                {g.groups.map((sg) => (
-                  <div key={sg.sequence} className="mt-3">
-                    <h3 className="text-sm font-bold text-brand-700">{fmt(t.sequences.sequenceLabel, { n: sg.sequence })}</h3>
-                    <ul className="mt-2 space-y-2">
-                      {sg.items.map((ep) => (
-                        <li key={ep.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 p-3">
-                          <span className="min-w-0">
-                            <span className="block font-medium">{fmt(t.sequences.item, { n: ep.numero })}</span>
-                            {ep.annee && <span className="text-xs text-slate-500">{ep.annee}</span>}
-                          </span>
-                          <span className="flex flex-wrap items-center gap-3 text-sm">
-                            {hasPass ? (<>
-                              <a href={`/api/sequences/${ep.id}/sujet`} target="_blank" rel="noopener" className="font-semibold text-brand-700">📄 {t.sequences.sujet}</a>
-                              <SequenceCorrection id={ep.id} returnTo={`/${locale}/examens/${track.slug}`}
-                                sent={myCopies.some((c) => c.sequenceId === ep.id)}
-                                score={myCopies.find((c) => c.sequenceId === ep.id)?.selfScore20 ?? null} />
-                            </>) : (
-                              <Link href={`/${locale}/abonnement?raison=correction_requires_pass&serie=${track.slug}`} className="text-xs font-semibold text-slate-500">🔒 {t.sequences.locked}</Link>
-                            )}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </details>
-            ))}
-          </div>
         </section>
       )}
 
