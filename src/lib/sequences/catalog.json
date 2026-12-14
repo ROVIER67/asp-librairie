@@ -6246,5 +6246,215 @@
 "classe": "Terminale D",
 "annee": "2018-2019",
 "sequence": 5
+},
+{
+"id": "s1p-maths-td-9",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-10",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-11",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-12",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-13",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-14",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-15",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-16",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-17",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-18",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-19",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2023-2024",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-20",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2023-2024",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-21",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2023-2024",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-22",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2022-2023",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-23",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2022-2023",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-24",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2022-2023",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-25",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2020-2021",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-26",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2020-2021",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-27",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2020-2021",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-28",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2020-2021",
+"sequence": 1
+},
+{
+"id": "s1p-maths-td-29",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2016-2017",
+"sequence": 1
 }
 ]
