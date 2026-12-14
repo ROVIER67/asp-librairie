@@ -36,7 +36,7 @@ export const en: Dict = {
     ctaDemo: 'Try 3 questions now',
     countdown: '{exam} in {n} days',
     statQuestions: 'questions with step-by-step answers',
-    statSequences: 'term tests with solutions',
+    statSequences: 'term tests, Sequence 1 to Sequence 6, with solutions',
     statSequencesByExam: 'Term tests with solutions, by exam',
     sequencesCount: '🗂️ {n} term tests with solutions',
     statTracks: 'exams and entrance exams',
