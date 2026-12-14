@@ -5520,5 +5520,305 @@
 "classe": "Terminale D",
 "annee": "",
 "sequence": 6
+},
+{
+"id": "s1-allemand-1ere-a",
+"matiere": "Allemand",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A",
+"annee": "",
+"sequence": 1
+},
+{
+"id": "s1-allemand-3e",
+"matiere": "Allemand",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "",
+"sequence": 1
+},
+{
+"id": "s1-allemand-tle-a",
+"matiere": "Allemand",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A",
+"annee": "",
+"sequence": 1
+},
+{
+"id": "s1-espagnol-1ere-a",
+"matiere": "Espagnol",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A",
+"annee": "",
+"sequence": 1
+},
+{
+"id": "s1-espagnol-3e",
+"matiere": "Espagnol",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "",
+"sequence": 1
+},
+{
+"id": "s1-espagnol-tle-a",
+"matiere": "Espagnol",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A",
+"annee": "",
+"sequence": 1
+},
+{
+"id": "s2-allemand-1ere-a",
+"matiere": "Allemand",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A",
+"annee": "",
+"sequence": 2
+},
+{
+"id": "s2-allemand-3e",
+"matiere": "Allemand",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "",
+"sequence": 2
+},
+{
+"id": "s2-allemand-tle-a",
+"matiere": "Allemand",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A",
+"annee": "",
+"sequence": 2
+},
+{
+"id": "s2-espagnol-1ere-a",
+"matiere": "Espagnol",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A",
+"annee": "",
+"sequence": 2
+},
+{
+"id": "s2-espagnol-3e",
+"matiere": "Espagnol",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "",
+"sequence": 2
+},
+{
+"id": "s2-espagnol-tle-a",
+"matiere": "Espagnol",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A",
+"annee": "",
+"sequence": 2
+},
+{
+"id": "s4-allemand-1ere-a",
+"matiere": "Allemand",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A",
+"annee": "",
+"sequence": 4
+},
+{
+"id": "s4-allemand-3e",
+"matiere": "Allemand",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "",
+"sequence": 4
+},
+{
+"id": "s4-allemand-tle-a",
+"matiere": "Allemand",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A",
+"annee": "",
+"sequence": 4
+},
+{
+"id": "s4-espagnol-1ere-a",
+"matiere": "Espagnol",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A",
+"annee": "",
+"sequence": 4
+},
+{
+"id": "s4-espagnol-3e",
+"matiere": "Espagnol",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "",
+"sequence": 4
+},
+{
+"id": "s4-espagnol-tle-a",
+"matiere": "Espagnol",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A",
+"annee": "",
+"sequence": 4
+},
+{
+"id": "s5-allemand-1ere-a",
+"matiere": "Allemand",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A",
+"annee": "",
+"sequence": 5
+},
+{
+"id": "s5-allemand-3e",
+"matiere": "Allemand",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "",
+"sequence": 5
+},
+{
+"id": "s5-allemand-tle-a",
+"matiere": "Allemand",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A",
+"annee": "",
+"sequence": 5
+},
+{
+"id": "s5-espagnol-1ere-a",
+"matiere": "Espagnol",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A",
+"annee": "",
+"sequence": 5
+},
+{
+"id": "s5-espagnol-3e",
+"matiere": "Espagnol",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "",
+"sequence": 5
+},
+{
+"id": "s5-espagnol-tle-a",
+"matiere": "Espagnol",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A",
+"annee": "",
+"sequence": 5
+},
+{
+"id": "s6-allemand-1ere-a",
+"matiere": "Allemand",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A",
+"annee": "",
+"sequence": 6
+},
+{
+"id": "s6-allemand-3e",
+"matiere": "Allemand",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "",
+"sequence": 6
+},
+{
+"id": "s6-allemand-tle-a",
+"matiere": "Allemand",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A",
+"annee": "",
+"sequence": 6
+},
+{
+"id": "s6-espagnol-1ere-a",
+"matiere": "Espagnol",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A",
+"annee": "",
+"sequence": 6
+},
+{
+"id": "s6-espagnol-3e",
+"matiere": "Espagnol",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "",
+"sequence": 6
+},
+{
+"id": "s6-espagnol-tle-a",
+"matiere": "Espagnol",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A",
+"annee": "",
+"sequence": 6
 }
 ]
