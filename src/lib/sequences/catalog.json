@@ -5820,5 +5820,201 @@
 "classe": "Terminale A",
 "annee": "",
 "sequence": 6
+},
+{
+"id": "s3n-fr-3e",
+"matiere": "Français",
+"tracks": [
+"bepc"
+],
+"classe": "3e",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3n-fr-pa",
+"matiere": "Français",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "1ère A",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3n-fr-pc",
+"matiere": "Français",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "1ère C et D",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3n-fr-ta",
+"matiere": "Français",
+"tracks": [
+"bac-a4"
+],
+"classe": "Tle A",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3n-fr-tc",
+"matiere": "Français",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Tle C et D",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3n-lit-pa",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "1ère A",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3n-lit-pc",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "1ère C et D",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3n-lit-ta",
+"matiere": "Littérature",
+"tracks": [
+"bac-a4"
+],
+"classe": "Tle A",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3n-lit-tc",
+"matiere": "Littérature",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Tle C et D",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3n-hist-3e",
+"matiere": "Histoire",
+"tracks": [
+"bepc"
+],
+"classe": "3e",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3n-geo-3e",
+"matiere": "Géographie",
+"tracks": [
+"bepc"
+],
+"classe": "3e",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3n-ecm-3e",
+"matiere": "ECM",
+"tracks": [
+"bepc"
+],
+"classe": "3e",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3n-hist-1",
+"matiere": "Histoire",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "1ère A, C, D",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3n-geo-1",
+"matiere": "Géographie",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "1ère A, C, D",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3n-ecm-1",
+"matiere": "ECM",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "1ère A, C, D",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3n-hist-t",
+"matiere": "Histoire",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Tle A, C, D",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3n-geo-t",
+"matiere": "Géographie",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Tle A, C, D",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3n-ecm-t",
+"matiere": "ECM",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Tle A, C, D",
+"annee": "2025-2026",
+"sequence": 3
 }
 ]
