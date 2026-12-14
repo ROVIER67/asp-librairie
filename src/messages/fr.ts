@@ -282,6 +282,7 @@ export const fr = {
     subscribeBtn: 'S’abonner – 2000 FCFA',
     countOne: '1 épreuve',
     count: '{n} épreuves',
+    sequenceLabel: 'Séquence {n}',
     item: 'Épreuve n°{n}',
     sujet: 'Sujet (PDF)',
     correction: 'Corrigé (PDF)',

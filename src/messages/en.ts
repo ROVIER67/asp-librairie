@@ -283,6 +283,7 @@ export const en: Dict = {
     subscribeBtn: 'Subscribe – 2000 FCFA',
     countOne: '1 test',
     count: '{n} tests',
+    sequenceLabel: 'Sequence {n}',
     item: 'Test no. {n}',
     sujet: 'Paper (PDF)',
     correction: 'Solutions (PDF)',

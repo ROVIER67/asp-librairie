@@ -124,28 +124,33 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
             {sequences.map((g) => (
               <details key={g.matiere} className="card p-4">
                 <summary className="cursor-pointer font-semibold">
-                  {g.matiere} <span className="text-sm font-normal text-slate-500">· {g.items.length === 1 ? t.sequences.countOne : fmt(t.sequences.count, { n: g.items.length })}</span>
+                  {g.matiere} <span className="text-sm font-normal text-slate-500">· {g.count === 1 ? t.sequences.countOne : fmt(t.sequences.count, { n: g.count })}</span>
                 </summary>
-                <ul className="mt-3 space-y-2">
-                  {g.items.map((ep) => (
-                    <li key={ep.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 p-3">
-                      <span className="min-w-0">
-                        <span className="block font-medium">{fmt(t.sequences.item, { n: ep.numero })}</span>
-                        {ep.annee && <span className="text-xs text-slate-500">{ep.annee}</span>}
-                      </span>
-                      <span className="flex flex-wrap items-center gap-3 text-sm">
-                        {hasPass ? (<>
-                          <a href={`/api/sequences/${ep.id}/sujet`} target="_blank" rel="noopener" className="font-semibold text-brand-700">📄 {t.sequences.sujet}</a>
-                          <SequenceCorrection id={ep.id} returnTo={`/${locale}/examens/${track.slug}`}
-                            sent={myCopies.some((c) => c.sequenceId === ep.id)}
-                            score={myCopies.find((c) => c.sequenceId === ep.id)?.selfScore20 ?? null} />
-                        </>) : (
-                          <Link href={`/${locale}/abonnement?raison=correction_requires_pass&serie=${track.slug}`} className="text-xs font-semibold text-slate-500">🔒 {t.sequences.locked}</Link>
-                        )}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                {g.groups.map((sg) => (
+                  <div key={sg.sequence} className="mt-3">
+                    <h3 className="text-sm font-bold text-brand-700">{fmt(t.sequences.sequenceLabel, { n: sg.sequence })}</h3>
+                    <ul className="mt-2 space-y-2">
+                      {sg.items.map((ep) => (
+                        <li key={ep.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 p-3">
+                          <span className="min-w-0">
+                            <span className="block font-medium">{fmt(t.sequences.item, { n: ep.numero })}</span>
+                            {ep.annee && <span className="text-xs text-slate-500">{ep.annee}</span>}
+                          </span>
+                          <span className="flex flex-wrap items-center gap-3 text-sm">
+                            {hasPass ? (<>
+                              <a href={`/api/sequences/${ep.id}/sujet`} target="_blank" rel="noopener" className="font-semibold text-brand-700">📄 {t.sequences.sujet}</a>
+                              <SequenceCorrection id={ep.id} returnTo={`/${locale}/examens/${track.slug}`}
+                                sent={myCopies.some((c) => c.sequenceId === ep.id)}
+                                score={myCopies.find((c) => c.sequenceId === ep.id)?.selfScore20 ?? null} />
+                            </>) : (
+                              <Link href={`/${locale}/abonnement?raison=correction_requires_pass&serie=${track.slug}`} className="text-xs font-semibold text-slate-500">🔒 {t.sequences.locked}</Link>
+                            )}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </details>
             ))}
           </div>

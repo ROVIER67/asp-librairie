@@ -10,6 +10,8 @@ export interface SequenceEpreuve {
   tracks: string[]
   classe: string
   annee: string
+  /** Numéro de la séquence (1 à 6). Les premières épreuves mises en ligne sont toutes de la séquence 3. */
+  sequence: number
 }
 
 export const SEQUENCE_DIR = 'content/epreuves-sequence'
@@ -20,21 +22,31 @@ export const MAX_COPY_FILES = 4
 export const MAX_COPY_BYTES = 1_500_000
 export const SEQUENCES: SequenceEpreuve[] = catalog as SequenceEpreuve[]
 
-const ORDER = ['Mathématiques', 'Physique', 'Chimie', 'PCT', 'SVT', 'Informatique', 'Français', 'Littérature', 'Philosophie', 'Anglais', 'Espagnol', 'Allemand']
+const ORDER = ['Mathématiques', 'Physique', 'Chimie', 'PCT', 'SVT', 'Informatique', 'Français', 'Littérature', 'Philosophie', 'Histoire', 'Géographie', 'ECM', 'Anglais', 'Espagnol', 'Allemand']
 
 export function getSequence(id: string): SequenceEpreuve | undefined {
   return SEQUENCES.find((s) => s.id === id)
 }
 
-/** Épreuves d'un examen, regroupées par matière et numérotées dans chaque matière. */
-export function sequencesForTrack(trackSlug: string): { matiere: string; items: (SequenceEpreuve & { numero: number })[] }[] {
+export type SequenceItem = SequenceEpreuve & { numero: number }
+
+/** Épreuves d'un examen, regroupées par matière puis par séquence (1 à 6), numérotées dans chaque séquence. */
+export function sequencesForTrack(trackSlug: string): { matiere: string; count: number; groups: { sequence: number; items: SequenceItem[] }[] }[] {
   const mine = SEQUENCES.filter((s) => s.tracks.includes(trackSlug))
   const matieres = [...new Set(mine.map((s) => s.matiere))]
     .sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99) || a.localeCompare(b))
-  return matieres.map((matiere) => ({
-    matiere,
-    items: mine.filter((s) => s.matiere === matiere).map((s, i) => ({ ...s, numero: i + 1 })),
-  }))
+  return matieres.map((matiere) => {
+    const ofMatiere = mine.filter((s) => s.matiere === matiere)
+    const seqs = [...new Set(ofMatiere.map((s) => s.sequence))].sort((a, b) => a - b)
+    return {
+      matiere,
+      count: ofMatiere.length,
+      groups: seqs.map((sequence) => ({
+        sequence,
+        items: ofMatiere.filter((s) => s.sequence === sequence).map((s, i) => ({ ...s, numero: i + 1 })),
+      })),
+    }
+  })
 }
 
 export function sequenceFile(id: string, kind: 'sujet' | 'correction'): string {
