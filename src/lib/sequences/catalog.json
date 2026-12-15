@@ -9813,5 +9813,25 @@
 "classe": "Terminale D",
 "annee": "2022-2023",
 "sequence": 2
+},
+{
+"id": "s2p-svt-20",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2024-2025",
+"sequence": 2
+},
+{
+"id": "s2p-svt-21",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2023-2024",
+"sequence": 2
 }
 ]
