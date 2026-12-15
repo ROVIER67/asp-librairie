@@ -8490,5 +8490,95 @@
 "classe": "Terminale C",
 "annee": "2018-2019",
 "sequence": 4
+},
+{
+"id": "s5p-phys-2",
+"matiere": "Physique",
+"tracks": [
+"bac-c"
+],
+"classe": "Terminale C",
+"annee": "2024-2025",
+"sequence": 5
+},
+{
+"id": "s5p-phys-3",
+"matiere": "Physique",
+"tracks": [
+"bac-c"
+],
+"classe": "Terminale C",
+"annee": "2023-2024",
+"sequence": 5
+},
+{
+"id": "s5p-phys-4",
+"matiere": "Physique",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2022-2023",
+"sequence": 5
+},
+{
+"id": "s5p-phys-5",
+"matiere": "Physique",
+"tracks": [
+"bac-c"
+],
+"classe": "Terminale C",
+"annee": "2022-2023",
+"sequence": 5
+},
+{
+"id": "s5p-phys-6",
+"matiere": "Physique",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2022-2023",
+"sequence": 5
+},
+{
+"id": "s5p-phys-7",
+"matiere": "Physique",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2021-2022",
+"sequence": 5
+},
+{
+"id": "s5p-phys-8",
+"matiere": "Physique",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2017-2018",
+"sequence": 5
+},
+{
+"id": "s6p-phys-2",
+"matiere": "Physique",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2022-2023",
+"sequence": 6
+},
+{
+"id": "s6p-phys-3",
+"matiere": "Physique",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2021-2022",
+"sequence": 6
 }
 ]
