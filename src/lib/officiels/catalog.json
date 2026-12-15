@@ -498,5 +498,65 @@
   "examen": "Baccalauréat A",
   "session": 2018,
   "corrige": "redige"
+ },
+ {
+  "id": "off-bac-d-svt-2025",
+  "matiere": "SVT",
+  "tracks": [
+   "bac-d"
+  ],
+  "examen": "Baccalauréat D",
+  "session": 2025,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bac-d-svt-2024",
+  "matiere": "SVT",
+  "tracks": [
+   "bac-d"
+  ],
+  "examen": "Baccalauréat D",
+  "session": 2024,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bac-d-svt-2023",
+  "matiere": "SVT",
+  "tracks": [
+   "bac-d"
+  ],
+  "examen": "Baccalauréat D",
+  "session": 2023,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bac-d-svt-2022",
+  "matiere": "SVT",
+  "tracks": [
+   "bac-d"
+  ],
+  "examen": "Baccalauréat D",
+  "session": 2022,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bac-d-svt-2019",
+  "matiere": "SVT",
+  "tracks": [
+   "bac-d"
+  ],
+  "examen": "Baccalauréat D",
+  "session": 2019,
+  "corrige": "officiel"
+ },
+ {
+  "id": "off-bac-d-svt-2018",
+  "matiere": "SVT",
+  "tracks": [
+   "bac-d"
+  ],
+  "examen": "Baccalauréat D",
+  "session": 2018,
+  "corrige": "officiel"
  }
 ]
