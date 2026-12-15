@@ -78,5 +78,75 @@
   "examen": "Baccalauréat C",
   "session": 2017,
   "corrige": "redige"
+ },
+ {
+  "id": "off-bac-d-maths-2026",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "bac-d"
+  ],
+  "examen": "Baccalauréat D",
+  "session": 2026,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bac-d-maths-2025",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "bac-d"
+  ],
+  "examen": "Baccalauréat D",
+  "session": 2025,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bac-d-maths-2024",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "bac-d"
+  ],
+  "examen": "Baccalauréat D",
+  "session": 2024,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bac-d-maths-2023",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "bac-d"
+  ],
+  "examen": "Baccalauréat D",
+  "session": 2023,
+  "corrige": "officiel"
+ },
+ {
+  "id": "off-bac-d-maths-2022",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "bac-d"
+  ],
+  "examen": "Baccalauréat D",
+  "session": 2022,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bac-d-maths-2019",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "bac-d"
+  ],
+  "examen": "Baccalauréat D",
+  "session": 2019,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bac-d-maths-2018",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "bac-d"
+  ],
+  "examen": "Baccalauréat D",
+  "session": 2018,
+  "corrige": "redige"
  }
 ]
