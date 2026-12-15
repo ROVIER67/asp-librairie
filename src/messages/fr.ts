@@ -295,6 +295,17 @@ export const fr = {
     correction: 'Corrigé (PDF)',
     locked: 'Inclus dans le Pass',
   },
+  officiels: {
+    section: 'Sujets officiels d’examen avec corrigés',
+    card: '{n} sujets officiels du {exam}, de {from} à {to}',
+    open: 'Voir les sujets officiels',
+    pageTitle: 'Sujets officiels',
+    pageHint: 'Les vrais sujets donnés à l’examen, session par session. Traite le sujet, envoie la photo de ta copie, puis ouvre le corrigé.',
+    session: 'Session {n}',
+    corrigeOfficiel: 'Corrigé harmonisé officiel',
+    corrigeRedige: 'Corrigé détaillé',
+    back: 'Retour à l’examen',
+  },
   sujet: {
     section: 'Épreuves complètes (sujets types)',
     sectionHint: 'Traite une épreuve entière dans les conditions de l’examen, rends ta copie et obtiens ta note sur 20 avec le corrigé détaillé.',

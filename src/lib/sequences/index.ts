@@ -3,6 +3,7 @@
 // seulement par /api/sequences), sous les noms <id>-sujet.pdf et <id>-correction.pdf.
 // Les en-têtes des établissements (nom, logo, adresse, téléphone, enseignants) ont été retirés.
 import catalog from './catalog.json'
+import { getOfficiel } from '../officiels'
 
 export interface SequenceEpreuve {
   id: string
@@ -24,8 +25,12 @@ export const SEQUENCES: SequenceEpreuve[] = catalog as SequenceEpreuve[]
 
 const ORDER = ['Mathématiques', 'Physique', 'Chimie', 'PCT', 'SVT', 'Informatique', 'Français', 'Littérature', 'Philosophie', 'Histoire', 'Géographie', 'ECM', 'Anglais', 'Espagnol', 'Allemand']
 
+/** Une épreuve de séquence, ou un sujet officiel d'examen (mêmes fichiers, même API, même copie). */
 export function getSequence(id: string): SequenceEpreuve | undefined {
-  return SEQUENCES.find((s) => s.id === id)
+  const found = SEQUENCES.find((s) => s.id === id)
+  if (found) return found
+  const off = getOfficiel(id)
+  return off && { id: off.id, matiere: off.matiere, tracks: off.tracks, classe: off.examen, annee: String(off.session), sequence: 0 }
 }
 
 export type SequenceItem = SequenceEpreuve & { numero: number }

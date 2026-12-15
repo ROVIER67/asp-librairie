@@ -12,6 +12,7 @@ import { StartButton } from '@/components/StartButton'
 import { SujetStartButton } from '@/components/SujetStartButton'
 import { listSujetsForTrack, sujetSummary } from '@/lib/sujets'
 import { sequenceListForTrack } from '@/lib/sequences'
+import { officielsForTrack } from '@/lib/officiels'
 
 export default async function TrackPage({ params }: { params: Promise<{ locale: string; track: string }> }) {
   const { locale, t } = await resolveLocale(params)
@@ -35,6 +36,7 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
   const days = track.nextSessionDate ? daysUntil(track.nextSessionDate) : null
   const sujets = listSujetsForTrack(track.slug).map(sujetSummary)
   const sequences = sequenceListForTrack(track.slug)
+  const officiels = officielsForTrack(track.slug).flatMap((g) => g.items)
   const sujetAttempts = user && sujets.length ? await repo.listSujetAttempts(user.id, 200) : []
 
   return (
@@ -62,6 +64,22 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
           <p>{t.track.onePassBanner}</p>
           <Link href={`/${locale}/abonnement?serie=${track.slug}`} className="btn-sun mt-3 inline-block px-4 py-2 text-sm">{t.sequences.lockedCta}</Link>
         </div>
+      )}
+
+      {officiels.length > 0 && (
+        <section id="officiels" className="mt-6 scroll-mt-20">
+          <h2 className="text-lg font-bold">🏛️ {t.officiels.section}</h2>
+          <Link href={`/${locale}/examens/${track.slug}/officiels`}
+            className="card mt-3 flex flex-wrap items-center justify-between gap-3 p-4 ring-1 ring-brand-100 transition hover:ring-2 hover:ring-brand-600">
+            <span className="text-sm text-slate-700">{fmt(t.officiels.card, {
+              n: officiels.length,
+              exam: pick(locale, track.nameFr, track.nameEn),
+              from: Math.min(...officiels.map((o) => o.session)),
+              to: Math.max(...officiels.map((o) => o.session)),
+            })}</span>
+            <span className="btn-primary px-4 py-2 text-sm">{t.officiels.open}</span>
+          </Link>
+        </section>
       )}
 
       {sequences.length > 0 && (

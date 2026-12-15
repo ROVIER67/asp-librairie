@@ -296,6 +296,17 @@ export const en: Dict = {
     correction: 'Solutions (PDF)',
     locked: 'Included in the pass',
   },
+  officiels: {
+    section: 'Official exam papers with answers',
+    card: '{n} official {exam} papers, from {from} to {to}',
+    open: 'See the official papers',
+    pageTitle: 'Official papers',
+    pageHint: 'The real papers set at the exam, session by session. Do the paper, send a photo of your work, then open the answers.',
+    session: '{n} session',
+    corrigeOfficiel: 'Official marking guide',
+    corrigeRedige: 'Detailed answers',
+    back: 'Back to the exam',
+  },
   sujet: {
     section: 'Full exam papers',
     sectionHint: 'Sit a whole paper under exam conditions, hand in your script and get your mark out of 20 with the detailed solutions.',
