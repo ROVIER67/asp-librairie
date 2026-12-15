@@ -9773,5 +9773,45 @@
 "classe": "Terminale D",
 "annee": "2023-2024",
 "sequence": 2
+},
+{
+"id": "s2p-svt-16",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2025-2026",
+"sequence": 2
+},
+{
+"id": "s2p-svt-17",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2022-2023",
+"sequence": 2
+},
+{
+"id": "s2p-svt-18",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2021-2022",
+"sequence": 2
+},
+{
+"id": "s2p-svt-19",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2022-2023",
+"sequence": 2
 }
 ]
