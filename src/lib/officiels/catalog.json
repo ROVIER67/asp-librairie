@@ -148,5 +148,55 @@
   "examen": "Baccalauréat D",
   "session": 2018,
   "corrige": "redige"
+ },
+ {
+  "id": "off-prob-c-maths-2025",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "probatoire-c"
+  ],
+  "examen": "Probatoire C et E",
+  "session": 2025,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-prob-c-maths-2024",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "probatoire-c"
+  ],
+  "examen": "Probatoire C et E",
+  "session": 2024,
+  "corrige": "officiel"
+ },
+ {
+  "id": "off-prob-c-maths-2022",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "probatoire-c"
+  ],
+  "examen": "Probatoire C et E",
+  "session": 2022,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-prob-c-maths-2021",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "probatoire-c"
+  ],
+  "examen": "Probatoire C et E",
+  "session": 2021,
+  "corrige": "officiel"
+ },
+ {
+  "id": "off-prob-c-maths-2020",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "probatoire-c"
+  ],
+  "examen": "Probatoire C et E",
+  "session": 2020,
+  "corrige": "redige"
  }
 ]
