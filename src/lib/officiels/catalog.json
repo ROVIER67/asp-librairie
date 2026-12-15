@@ -258,5 +258,85 @@
   "examen": "Probatoire D",
   "session": 2019,
   "corrige": "redige"
+ },
+ {
+  "id": "off-prob-a-maths-2025",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "probatoire-a4"
+  ],
+  "examen": "Probatoire A",
+  "session": 2025,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-prob-a-maths-2024",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "probatoire-a4"
+  ],
+  "examen": "Probatoire A",
+  "session": 2024,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-prob-a-maths-2023",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "probatoire-a4"
+  ],
+  "examen": "Probatoire A",
+  "session": 2023,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-prob-a-maths-2022",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "probatoire-a4"
+  ],
+  "examen": "Probatoire A",
+  "session": 2022,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-prob-a-maths-2021",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "probatoire-a4"
+  ],
+  "examen": "Probatoire A",
+  "session": 2021,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-prob-a-maths-2020",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "probatoire-a4"
+  ],
+  "examen": "Probatoire A",
+  "session": 2020,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-prob-a-maths-2019",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "probatoire-a4"
+  ],
+  "examen": "Probatoire A",
+  "session": 2019,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-prob-a-maths-2018",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "probatoire-a4"
+  ],
+  "examen": "Probatoire A",
+  "session": 2018,
+  "corrige": "redige"
  }
 ]
