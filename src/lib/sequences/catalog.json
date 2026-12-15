@@ -9433,5 +9433,75 @@
 "classe": "Terminale D",
 "annee": "2025-2026",
 "sequence": 1
+},
+{
+"id": "s1p-svt-8",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
+"id": "s1p-svt-9",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
+"id": "s1p-svt-10",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
+"id": "s1p-svt-11",
+"matiere": "SVT",
+"tracks": [
+"bac-c"
+],
+"classe": "Terminale C",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
+"id": "s1p-svt-12",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1p-svt-13",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1p-svt-14",
+"matiere": "SVT",
+"tracks": [
+"bac-c"
+],
+"classe": "Terminale C",
+"annee": "2024-2025",
+"sequence": 1
 }
 ]
