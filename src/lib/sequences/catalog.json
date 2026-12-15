@@ -8580,5 +8580,233 @@
 "classe": "Terminale D",
 "annee": "2021-2022",
 "sequence": 6
+},
+{
+"id": "s1p-chim-2",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
+"id": "s1p-chim-3",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
+"id": "s1p-chim-4",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1p-chim-5",
+"matiere": "Chimie",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1p-chim-6",
+"matiere": "Chimie",
+"tracks": [
+"bac-c"
+],
+"classe": "Terminale C",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1p-chim-7",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1p-chim-8",
+"matiere": "Chimie",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1p-chim-9",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1p-chim-10",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1p-chim-11",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1p-chim-12",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
+"id": "s1p-chim-13",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
+"id": "s1p-chim-14",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
+"id": "s1p-chim-15",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
+"id": "s1p-chim-16",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2023-2024",
+"sequence": 1
+},
+{
+"id": "s1p-chim-17",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2023-2024",
+"sequence": 1
+},
+{
+"id": "s1p-chim-18",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2022-2023",
+"sequence": 1
+},
+{
+"id": "s1p-chim-19",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2022-2023",
+"sequence": 1
+},
+{
+"id": "s1p-chim-20",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2022-2023",
+"sequence": 1
+},
+{
+"id": "s1p-chim-21",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2022-2023",
+"sequence": 1
+},
+{
+"id": "s2p-chim-2",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 2
 }
 ]
