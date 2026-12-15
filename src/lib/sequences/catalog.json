@@ -9297,5 +9297,71 @@
 "classe": "Terminale C / Terminale D",
 "annee": "2020-2021",
 "sequence": 4
+},
+{
+"id": "s5p-chim-2",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2025-2026",
+"sequence": 5
+},
+{
+"id": "s5p-chim-3",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2023-2024",
+"sequence": 5
+},
+{
+"id": "s5p-chim-4",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2023-2024",
+"sequence": 5
+},
+{
+"id": "s5p-chim-5",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2022-2023",
+"sequence": 5
+},
+{
+"id": "s5p-chim-6",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2022-2023",
+"sequence": 5
+},
+{
+"id": "s5p-chim-7",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2021-2022",
+"sequence": 5
 }
 ]
