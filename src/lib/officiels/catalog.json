@@ -530,6 +530,16 @@
   "corrige": "redige"
  },
  {
+  "id": "off-bepc-maths-2018",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2018,
+  "corrige": "aucun"
+ },
+ {
   "id": "off-bac-a-maths-2025",
   "matiere": "Mathématiques",
   "tracks": [
