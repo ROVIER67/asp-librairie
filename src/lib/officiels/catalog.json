@@ -50,6 +50,16 @@
   "corrige": "redige"
  },
  {
+  "id": "off-bac-c-maths-2021",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2021,
+  "corrige": "aucun"
+ },
+ {
   "id": "off-bac-c-maths-2020",
   "matiere": "Mathématiques",
   "tracks": [
