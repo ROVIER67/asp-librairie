@@ -700,6 +700,16 @@
   "corrige": "redige"
  },
  {
+  "id": "off-bac-a-maths-2011",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "bac-a4"
+  ],
+  "examen": "Baccalauréat A",
+  "session": 2011,
+  "corrige": "aucun"
+ },
+ {
   "id": "off-bac-d-svt-2025",
   "matiere": "SVT",
   "tracks": [
