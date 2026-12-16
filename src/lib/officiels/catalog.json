@@ -100,6 +100,16 @@
   "corrige": "redige"
  },
  {
+  "id": "off-bac-c-maths-2014",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2014,
+  "corrige": "aucun"
+ },
+ {
   "id": "off-bac-d-maths-2026",
   "matiere": "Mathématiques",
   "tracks": [
