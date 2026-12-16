@@ -558,5 +558,85 @@
   "examen": "Baccalauréat D",
   "session": 2018,
   "corrige": "officiel"
+ },
+ {
+  "id": "off-bac-c-svt-2025",
+  "matiere": "SVT",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2025,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-svt-2024",
+  "matiere": "SVT",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2024,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-svt-2023",
+  "matiere": "SVT",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2023,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-svt-2022",
+  "matiere": "SVT",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2022,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-svt-2021",
+  "matiere": "SVT",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2021,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-svt-2019",
+  "matiere": "SVT",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2019,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-svt-2018",
+  "matiere": "SVT",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2018,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-svt-2017",
+  "matiere": "SVT",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2017,
+  "corrige": "aucun"
  }
 ]

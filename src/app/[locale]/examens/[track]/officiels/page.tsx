@@ -52,14 +52,14 @@ export default async function OfficielsPage({ params }: { params: Promise<{ loca
                 <li key={ep.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 p-3">
                   <span className="min-w-0">
                     <span className="block font-medium">{fmt(t.officiels.session, { n: ep.session })}</span>
-                    <span className="text-xs text-slate-500">{ep.examen} · {ep.corrige === 'officiel' ? t.officiels.corrigeOfficiel : t.officiels.corrigeRedige}</span>
+                    <span className="text-xs text-slate-500">{ep.examen} · {ep.corrige === 'officiel' ? t.officiels.corrigeOfficiel : ep.corrige === 'aucun' ? t.officiels.corrigeAucun : t.officiels.corrigeRedige}</span>
                   </span>
                   <span className="flex flex-wrap items-center gap-3 text-sm">
                     {hasPass ? (<>
                       <a href={`/api/sequences/${ep.id}/sujet`} target="_blank" rel="noopener" className="font-semibold text-brand-700">📄 {t.sequences.sujet}</a>
-                      <SequenceCorrection id={ep.id} returnTo={here}
+                      {ep.corrige !== 'aucun' && <SequenceCorrection id={ep.id} returnTo={here}
                         sent={myCopies.some((c) => c.sequenceId === ep.id)}
-                        score={myCopies.find((c) => c.sequenceId === ep.id)?.selfScore20 ?? null} />
+                        score={myCopies.find((c) => c.sequenceId === ep.id)?.selfScore20 ?? null} />}
                     </>) : (
                       <Link href={`/${locale}/abonnement?raison=correction_requires_pass&serie=${track.slug}`} className="text-xs font-semibold text-slate-500">🔒 {t.sequences.locked}</Link>
                     )}

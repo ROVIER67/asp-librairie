@@ -304,6 +304,7 @@ export const fr = {
     session: 'Session {n}',
     corrigeOfficiel: 'Corrigé harmonisé officiel',
     corrigeRedige: 'Corrigé détaillé',
+    corrigeAucun: 'Sujet seul, corrigé à venir',
     back: 'Retour à l’examen',
   },
   sujet: {

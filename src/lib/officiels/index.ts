@@ -15,7 +15,8 @@ export interface SujetOfficiel {
   examen: string
   /** Année de la session officielle. */
   session: number
-  corrige: 'officiel' | 'redige'
+  /** « aucun » : sujet publié seul, sans corrigé pour l'instant (demande de Rovier, 16 déc. 2026). */
+  corrige: 'officiel' | 'redige' | 'aucun'
 }
 
 export const OFFICIELS: SujetOfficiel[] = catalog as SujetOfficiel[]

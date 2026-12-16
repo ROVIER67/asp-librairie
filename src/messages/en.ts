@@ -305,6 +305,7 @@ export const en: Dict = {
     session: '{n} session',
     corrigeOfficiel: 'Official marking guide',
     corrigeRedige: 'Detailed answers',
+    corrigeAucun: 'Paper only, answers coming soon',
     back: 'Back to the exam',
   },
   sujet: {
