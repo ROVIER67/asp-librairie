@@ -450,6 +450,16 @@
   "corrige": "redige"
  },
  {
+  "id": "off-prob-a-maths-2014",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "probatoire-a4"
+  ],
+  "examen": "Probatoire A",
+  "session": 2014,
+  "corrige": "aucun"
+ },
+ {
   "id": "off-bepc-maths-2026",
   "matiere": "Mathématiques",
   "tracks": [
