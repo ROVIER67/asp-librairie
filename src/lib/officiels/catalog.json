@@ -390,6 +390,16 @@
   "corrige": "redige"
  },
  {
+  "id": "off-prob-d-maths-2021",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "probatoire-d"
+  ],
+  "examen": "Probatoire D",
+  "session": 2021,
+  "corrige": "aucun"
+ },
+ {
   "id": "off-prob-d-maths-2020",
   "matiere": "Mathématiques",
   "tracks": [
