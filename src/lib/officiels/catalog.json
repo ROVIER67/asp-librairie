@@ -200,6 +200,16 @@
   "corrige": "redige"
  },
  {
+  "id": "off-bac-d-maths-2016",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "bac-d"
+  ],
+  "examen": "Baccalauréat D",
+  "session": 2016,
+  "corrige": "aucun"
+ },
+ {
   "id": "off-bac-d-maths-2015",
   "matiere": "Mathématiques",
   "tracks": [
