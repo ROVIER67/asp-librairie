@@ -310,6 +310,16 @@
   "corrige": "redige"
  },
  {
+  "id": "off-prob-c-maths-2019",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "probatoire-c"
+  ],
+  "examen": "Probatoire C et E",
+  "session": 2019,
+  "corrige": "aucun"
+ },
+ {
   "id": "off-prob-c-maths-2018",
   "matiere": "Mathématiques",
   "tracks": [
