@@ -710,6 +710,16 @@
   "corrige": "aucun"
  },
  {
+  "id": "off-bac-a-maths-2014",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "bac-a4"
+  ],
+  "examen": "Baccalauréat A",
+  "session": 2014,
+  "corrige": "aucun"
+ },
+ {
   "id": "off-bac-d-svt-2025",
   "matiere": "SVT",
   "tracks": [
