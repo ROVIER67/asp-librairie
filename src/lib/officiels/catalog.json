@@ -180,6 +180,16 @@
   "corrige": "redige"
  },
  {
+  "id": "off-bac-d-maths-2021",
+  "matiere": "Mathématiques",
+  "tracks": [
+   "bac-d"
+  ],
+  "examen": "Baccalauréat D",
+  "session": 2021,
+  "corrige": "aucun"
+ },
+ {
   "id": "off-bac-d-maths-2020",
   "matiere": "Mathématiques",
   "tracks": [
