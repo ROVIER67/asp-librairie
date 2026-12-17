@@ -1787,7 +1787,7 @@
   ],
   "examen": "Probatoire D",
   "session": 2022,
-  "corrige": "aucun"
+  "corrige": "redige"
  },
  {
   "id": "off-prob-d-svt-2023",
@@ -1797,7 +1797,7 @@
   ],
   "examen": "Probatoire D",
   "session": 2023,
-  "corrige": "aucun"
+  "corrige": "redige"
  },
  {
   "id": "off-prob-d-svt-2024",
@@ -1807,7 +1807,7 @@
   ],
   "examen": "Probatoire D",
   "session": 2024,
-  "corrige": "aucun"
+  "corrige": "redige"
  },
  {
   "id": "off-prob-d-svt-2025",
@@ -1817,6 +1817,6 @@
   ],
   "examen": "Probatoire D",
   "session": 2025,
-  "corrige": "aucun"
+  "corrige": "redige"
  }
 ]
