@@ -1467,7 +1467,7 @@
   ],
   "examen": "Baccalauréat D",
   "session": 2023,
-  "corrige": "aucun"
+  "corrige": "redige"
  },
  {
   "id": "off-bac-d-physique-2024",
@@ -1477,7 +1477,7 @@
   ],
   "examen": "Baccalauréat D",
   "session": 2024,
-  "corrige": "aucun"
+  "corrige": "redige"
  },
  {
   "id": "off-bac-d-physique-2025",
@@ -1487,6 +1487,6 @@
   ],
   "examen": "Baccalauréat D",
   "session": 2025,
-  "corrige": "aucun"
+  "corrige": "redige"
  }
 ]
