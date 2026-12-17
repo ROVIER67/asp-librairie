@@ -5103,6 +5103,41 @@
 "sequence": 6
 },
 {
+"id": "s6p-anglais-tacd-2",
+"matiere": "Anglais",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2023-2024",
+"sequence": 6
+},
+{
+"id": "s6p-anglais-tacd-3",
+"matiere": "Anglais",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2022-2023",
+"sequence": 6
+},
+{
+"id": "s6p-anglais-tcd-4",
+"matiere": "Anglais",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2023-2024",
+"sequence": 6
+},
+{
 "id": "s6-chimie-1ere-cd",
 "matiere": "Chimie",
 "tracks": [
@@ -5166,6 +5201,42 @@
 ],
 "classe": "Terminale A / Terminale C / Terminale D",
 "annee": "",
+"sequence": 6
+},
+{
+"id": "s6p-ecm-tacd-2",
+"matiere": "ECM",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2023-2024",
+"sequence": 6
+},
+{
+"id": "s6p-ecm-tacd-3",
+"matiere": "ECM",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2020-2021",
+"sequence": 6
+},
+{
+"id": "s6p-ecm-tacd-4",
+"matiere": "ECM",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2020-2021",
 "sequence": 6
 },
 {
@@ -5328,6 +5399,39 @@
 ],
 "classe": "Terminale C / Terminale D",
 "annee": "",
+"sequence": 6
+},
+{
+"id": "s6p-informatique-tcd-2",
+"matiere": "Informatique",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2023-2024",
+"sequence": 6
+},
+{
+"id": "s6p-informatique-tcd-3",
+"matiere": "Informatique",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2021-2022",
+"sequence": 6
+},
+{
+"id": "s6p-informatique-tcd-4",
+"matiere": "Informatique",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2022-2023",
 "sequence": 6
 },
 {
