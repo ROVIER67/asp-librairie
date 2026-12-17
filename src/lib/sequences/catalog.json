@@ -10306,6 +10306,16 @@
 "sequence": 6
 },
 {
+"id": "s6p-physique-tc-2",
+"matiere": "Physique",
+"tracks": [
+"bac-c"
+],
+"classe": "Terminale C",
+"annee": "2021-2022",
+"sequence": 6
+},
+{
 "id": "s1p-chim-2",
 "matiere": "Chimie",
 "tracks": [
@@ -11666,6 +11676,26 @@
 ],
 "classe": "Terminale D",
 "annee": "2018-2019",
+"sequence": 6
+},
+{
+"id": "s6p-mathematiques-tc-2",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-c"
+],
+"classe": "Terminale C",
+"annee": "2025-2026",
+"sequence": 6
+},
+{
+"id": "s6p-mathematiques-tc-3",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-c"
+],
+"classe": "Terminale C",
+"annee": "2021-2022",
 "sequence": 6
 }
 ]
