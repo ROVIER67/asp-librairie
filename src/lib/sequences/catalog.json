@@ -7163,6 +7163,56 @@
 "sequence": 1
 },
 {
+"id": "s1p-allemand-ta-2",
+"matiere": "Allemand",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2023-2024",
+"sequence": 1
+},
+{
+"id": "s1p-allemand-ta-3",
+"matiere": "Allemand",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2019-2020",
+"sequence": 1
+},
+{
+"id": "s1p-allemand-ta-4",
+"matiere": "Allemand",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
+"id": "s1p-allemand-ta-5",
+"matiere": "Allemand",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
+"id": "s1p-allemand-ta-6",
+"matiere": "Allemand",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
 "id": "s1-espagnol-1ere-a",
 "matiere": "Espagnol",
 "tracks": [
@@ -7190,6 +7240,46 @@
 ],
 "classe": "Terminale A",
 "annee": "",
+"sequence": 1
+},
+{
+"id": "s1p-espagnol-ta-2",
+"matiere": "Espagnol",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2022-2023",
+"sequence": 1
+},
+{
+"id": "s1p-espagnol-ta-3",
+"matiere": "Espagnol",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2023-2024",
+"sequence": 1
+},
+{
+"id": "s1p-espagnol-ta-4",
+"matiere": "Espagnol",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
+"id": "s1p-espagnol-ta-5",
+"matiere": "Espagnol",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
 "sequence": 1
 },
 {
