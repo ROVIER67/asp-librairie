@@ -3495,6 +3495,46 @@
 "sequence": 1
 },
 {
+"id": "s1p-informatique-ta-2",
+"matiere": "Informatique",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1p-informatique-ta-3",
+"matiere": "Informatique",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1p-informatique-ta-4",
+"matiere": "Informatique",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
+"id": "s1p-informatique-ta-5",
+"matiere": "Informatique",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
 "id": "s1-litterature-1ere-a",
 "matiere": "Littérature",
 "tracks": [
@@ -11416,6 +11456,46 @@
 ],
 "classe": "Terminale D",
 "annee": "2021-2022",
+"sequence": 1
+},
+{
+"id": "s1p-svt-ta-2",
+"matiere": "SVT",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1p-svt-ta-3",
+"matiere": "SVT",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
+"id": "s1p-svt-ta-4",
+"matiere": "SVT",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1p-svt-ta-5",
+"matiere": "SVT",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
 "sequence": 1
 },
 {
