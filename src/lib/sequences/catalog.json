@@ -6808,6 +6808,17 @@
 "sequence": 6
 },
 {
+"id": "s6p-litterature-tcd-5",
+"matiere": "Littérature",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2021-2022",
+"sequence": 6
+},
+{
 "id": "s6-mathematiques-1ere-a",
 "matiere": "Mathématiques",
 "tracks": [
