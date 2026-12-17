@@ -4623,6 +4623,42 @@
 "sequence": 4
 },
 {
+"id": "s4p-anglais-tacd-2",
+"matiere": "Anglais",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4p-anglais-tacd-3",
+"matiere": "Anglais",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4p-anglais-tacd-4",
+"matiere": "Anglais",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
 "id": "s4-chimie-1ere-cd",
 "matiere": "Chimie",
 "tracks": [
@@ -4679,6 +4715,42 @@
 "sequence": 4
 },
 {
+"id": "s4p-ecm-tacd-2",
+"matiere": "ECM",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4p-ecm-tacd-3",
+"matiere": "ECM",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4p-ecm-tacd-4",
+"matiere": "ECM",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
 "id": "s4-francais-1ere-acd",
 "matiere": "Français",
 "tracks": [
@@ -4722,6 +4794,39 @@
 "sequence": 4
 },
 {
+"id": "s4p-francais-tcd-2",
+"matiere": "Français",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4p-francais-tcd-3",
+"matiere": "Français",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4p-francais-tcd-4",
+"matiere": "Français",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
 "id": "s4-geographie-1ere-acd",
 "matiere": "Géographie",
 "tracks": [
@@ -4756,6 +4861,42 @@
 "sequence": 4
 },
 {
+"id": "s4p-geographie-tacd-2",
+"matiere": "Géographie",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4p-geographie-tacd-3",
+"matiere": "Géographie",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4p-geographie-tacd-4",
+"matiere": "Géographie",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
 "id": "s4-histoire-1ere-acd",
 "matiere": "Histoire",
 "tracks": [
@@ -4787,6 +4928,41 @@
 ],
 "classe": "Terminale A / Terminale C / Terminale D",
 "annee": "",
+"sequence": 4
+},
+{
+"id": "s4p-histoire-tacd-2",
+"matiere": "Histoire",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4p-histoire-tcd-3",
+"matiere": "Histoire",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2023-2024",
+"sequence": 4
+},
+{
+"id": "s4p-histoire-tacd-4",
+"matiere": "Histoire",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2021-2022",
 "sequence": 4
 },
 {
@@ -4842,6 +5018,39 @@
 "sequence": 4
 },
 {
+"id": "s4p-informatique-tcd-2",
+"matiere": "Informatique",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4p-informatique-tcd-3",
+"matiere": "Informatique",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4p-informatique-tcd-4",
+"matiere": "Informatique",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
 "id": "s4-litterature-1ere-a",
 "matiere": "Littérature",
 "tracks": [
@@ -4881,6 +5090,39 @@
 ],
 "classe": "Terminale C / Terminale D",
 "annee": "",
+"sequence": 4
+},
+{
+"id": "s4p-litterature-tcd-2",
+"matiere": "Littérature",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4p-litterature-tcd-3",
+"matiere": "Littérature",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4p-litterature-tcd-4",
+"matiere": "Littérature",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2024-2025",
 "sequence": 4
 },
 {
@@ -4992,6 +5234,39 @@
 ],
 "classe": "Terminale C / Terminale D",
 "annee": "",
+"sequence": 4
+},
+{
+"id": "s4p-philosophie-tcd-2",
+"matiere": "Philosophie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4p-philosophie-tcd-3",
+"matiere": "Philosophie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4p-philosophie-tcd-4",
+"matiere": "Philosophie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2024-2025",
 "sequence": 4
 },
 {
@@ -10956,6 +11231,36 @@
 ],
 "classe": "Terminale C",
 "annee": "2021-2022",
+"sequence": 4
+},
+{
+"id": "s4p-svt-td-2",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4p-svt-td-3",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4p-svt-td-4",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2023-2024",
 "sequence": 4
 },
 {
