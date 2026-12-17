@@ -5125,6 +5125,38 @@
 "sequence": 6
 },
 {
+"id": "s6p-chimie-tcd-2",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2020-2021",
+"sequence": 6
+},
+{
+"id": "s6p-chimie-tcd-3",
+"matiere": "Chimie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2010-2011",
+"sequence": 6
+},
+{
+"id": "s6p-chimie-td-4",
+"matiere": "Chimie",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2020-2021",
+"sequence": 6
+},
+{
 "id": "s6-ecm-tle-acd",
 "matiere": "ECM",
 "tracks": [
@@ -5519,6 +5551,36 @@
 ],
 "classe": "Terminale D",
 "annee": "",
+"sequence": 6
+},
+{
+"id": "s6p-svt-td-2",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2022-2023",
+"sequence": 6
+},
+{
+"id": "s6p-svt-td-3",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2025-2026",
+"sequence": 6
+},
+{
+"id": "s6p-svt-td-4",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2018-2019",
 "sequence": 6
 },
 {
@@ -8579,6 +8641,16 @@
 ],
 "classe": "Terminale D",
 "annee": "2021-2022",
+"sequence": 6
+},
+{
+"id": "s6p-physique-td-4",
+"matiere": "Physique",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2020-2021",
 "sequence": 6
 },
 {
