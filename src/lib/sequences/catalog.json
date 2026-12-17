@@ -5633,6 +5633,72 @@
 "sequence": 5
 },
 {
+"id": "s5p-informatique-tcd-2",
+"matiere": "Informatique",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 5
+},
+{
+"id": "s5p-informatique-tcd-3",
+"matiere": "Informatique",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2023-2024",
+"sequence": 5
+},
+{
+"id": "s5p-informatique-tcd-4",
+"matiere": "Informatique",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2020-2021",
+"sequence": 5
+},
+{
+"id": "s5p-informatique-tcd-5",
+"matiere": "Informatique",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2021-2022",
+"sequence": 5
+},
+{
+"id": "s5p-informatique-tcd-6",
+"matiere": "Informatique",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2021-2022",
+"sequence": 5
+},
+{
+"id": "s5p-informatique-tcd-7",
+"matiere": "Informatique",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2021-2022",
+"sequence": 5
+},
+{
 "id": "s5-litterature-1ere-a",
 "matiere": "Littérature",
 "tracks": [
@@ -5884,6 +5950,66 @@
 ],
 "classe": "Terminale D",
 "annee": "",
+"sequence": 5
+},
+{
+"id": "s5p-svt-td-2",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2024-2025",
+"sequence": 5
+},
+{
+"id": "s5p-svt-td-3",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2024-2025",
+"sequence": 5
+},
+{
+"id": "s5p-svt-td-4",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2023-2024",
+"sequence": 5
+},
+{
+"id": "s5p-svt-td-5",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2023-2024",
+"sequence": 5
+},
+{
+"id": "s5p-svt-td-6",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2022-2023",
+"sequence": 5
+},
+{
+"id": "s5p-svt-td-7",
+"matiere": "SVT",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2022-2023",
 "sequence": 5
 },
 {
