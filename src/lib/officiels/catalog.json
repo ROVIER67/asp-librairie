@@ -858,5 +858,325 @@
   "examen": "Baccalauréat C",
   "session": 2017,
   "corrige": "redige"
+ },
+ {
+  "id": "off-bac-c-physique-2009",
+  "matiere": "Physique",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2009,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-physique-2010",
+  "matiere": "Physique",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2010,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-physique-2011",
+  "matiere": "Physique",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2011,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-physique-2012",
+  "matiere": "Physique",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2012,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-physique-2013",
+  "matiere": "Physique",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2013,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-physique-2014",
+  "matiere": "Physique",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2014,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-physique-2015",
+  "matiere": "Physique",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2015,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-physique-2016",
+  "matiere": "Physique",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2016,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-physique-2017",
+  "matiere": "Physique",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2017,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-physique-2018",
+  "matiere": "Physique",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2018,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-physique-2019",
+  "matiere": "Physique",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2019,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-physique-2020",
+  "matiere": "Physique",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2020,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-physique-2021",
+  "matiere": "Physique",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2021,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-physique-2022",
+  "matiere": "Physique",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2022,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-physique-2023",
+  "matiere": "Physique",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2023,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-physique-2024",
+  "matiere": "Physique",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2024,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-physique-2025",
+  "matiere": "Physique",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2025,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-chimie-2009",
+  "matiere": "Chimie",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2009,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-chimie-2011",
+  "matiere": "Chimie",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2011,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-chimie-2012",
+  "matiere": "Chimie",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2012,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-chimie-2013",
+  "matiere": "Chimie",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2013,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-chimie-2015",
+  "matiere": "Chimie",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2015,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-chimie-2016",
+  "matiere": "Chimie",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2016,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-chimie-2017",
+  "matiere": "Chimie",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2017,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-chimie-2018",
+  "matiere": "Chimie",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2018,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-chimie-2019",
+  "matiere": "Chimie",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2019,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-chimie-2020",
+  "matiere": "Chimie",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2020,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-chimie-2021",
+  "matiere": "Chimie",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2021,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-chimie-2022",
+  "matiere": "Chimie",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2022,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-chimie-2023",
+  "matiere": "Chimie",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2023,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-chimie-2024",
+  "matiere": "Chimie",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2024,
+  "corrige": "aucun"
+ },
+ {
+  "id": "off-bac-c-chimie-2025",
+  "matiere": "Chimie",
+  "tracks": [
+   "bac-c"
+  ],
+  "examen": "Baccalauréat C",
+  "session": 2025,
+  "corrige": "aucun"
  }
 ]
