@@ -9873,5 +9873,45 @@
 "classe": "Terminale C",
 "annee": "2021-2022",
 "sequence": 4
+},
+{
+"id": "s6p-maths-td-2",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2023-2024",
+"sequence": 6
+},
+{
+"id": "s6p-maths-td-3",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2021-2022",
+"sequence": 6
+},
+{
+"id": "s6p-maths-td-4",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2025-2026",
+"sequence": 6
+},
+{
+"id": "s6p-maths-td-5",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-d"
+],
+"classe": "Terminale D",
+"annee": "2018-2019",
+"sequence": 6
 }
 ]
