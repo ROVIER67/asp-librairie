@@ -3451,6 +3451,39 @@
 "sequence": 1
 },
 {
+"id": "s1p-informatique-tcd-2",
+"matiere": "Informatique",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
+"id": "s1p-informatique-tcd-3",
+"matiere": "Informatique",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
+"id": "s1p-informatique-tcd-4",
+"matiere": "Informatique",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
 "id": "s1-litterature-1ere-a",
 "matiere": "Littérature",
 "tracks": [
