@@ -6241,6 +6241,36 @@
 "sequence": 5
 },
 {
+"id": "s5p-svt-tc-2",
+"matiere": "SVT",
+"tracks": [
+"bac-c"
+],
+"classe": "Terminale C",
+"annee": "2023-2024",
+"sequence": 5
+},
+{
+"id": "s5p-svt-tc-3",
+"matiere": "SVT",
+"tracks": [
+"bac-c"
+],
+"classe": "Terminale C",
+"annee": "2023-2024",
+"sequence": 5
+},
+{
+"id": "s5p-svt-tc-4",
+"matiere": "SVT",
+"tracks": [
+"bac-c"
+],
+"classe": "Terminale C",
+"annee": "2021-2022",
+"sequence": 5
+},
+{
 "id": "s6-anglais-1ere-a",
 "matiere": "Anglais",
 "tracks": [
@@ -7958,6 +7988,36 @@
 "bac-d"
 ],
 "classe": "Terminale D",
+"annee": "2018-2019",
+"sequence": 5
+},
+{
+"id": "s5p-mathematiques-tc-2",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-c"
+],
+"classe": "Terminale C",
+"annee": "2023-2024",
+"sequence": 5
+},
+{
+"id": "s5p-mathematiques-tc-3",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-c"
+],
+"classe": "Terminale C",
+"annee": "2021-2022",
+"sequence": 5
+},
+{
+"id": "s5p-mathematiques-tc-4",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-c"
+],
+"classe": "Terminale C",
 "annee": "2018-2019",
 "sequence": 5
 },
