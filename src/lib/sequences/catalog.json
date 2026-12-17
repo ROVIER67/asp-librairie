@@ -1815,6 +1815,17 @@
 "sequence": 3
 },
 {
+"id": "s3p-philosophie-tcd-2",
+"matiere": "Philosophie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
 "id": "s3-anglais-s3-terminale-1",
 "matiere": "Anglais",
 "tracks": [
@@ -6764,6 +6775,39 @@
 "sequence": 3
 },
 {
+"id": "s3p-francais-tcd-2",
+"matiere": "Français",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3p-francais-tcd-3",
+"matiere": "Français",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3p-francais-tcd-4",
+"matiere": "Français",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
 "id": "s3n-lit-pa",
 "matiere": "Littérature",
 "tracks": [
@@ -6803,6 +6847,39 @@
 ],
 "classe": "Tle C et D",
 "annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3p-litterature-tcd-2",
+"matiere": "Littérature",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3p-litterature-tcd-3",
+"matiere": "Littérature",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3p-litterature-tcd-4",
+"matiere": "Littérature",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2021-2022",
 "sequence": 3
 },
 {
@@ -6884,6 +6961,42 @@
 "sequence": 3
 },
 {
+"id": "s3p-histoire-tacd-2",
+"matiere": "Histoire",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3p-histoire-tacd-3",
+"matiere": "Histoire",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2023-2024",
+"sequence": 3
+},
+{
+"id": "s3p-histoire-tacd-4",
+"matiere": "Histoire",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2021-2022",
+"sequence": 3
+},
+{
 "id": "s3n-geo-t",
 "matiere": "Géographie",
 "tracks": [
@@ -6896,6 +7009,41 @@
 "sequence": 3
 },
 {
+"id": "s3p-geographie-tcd-2",
+"matiere": "Géographie",
+"tracks": [
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale C / Terminale D",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3p-geographie-tacd-3",
+"matiere": "Géographie",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3p-geographie-tacd-4",
+"matiere": "Géographie",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
 "id": "s3n-ecm-t",
 "matiere": "ECM",
 "tracks": [
@@ -6905,6 +7053,42 @@
 ],
 "classe": "Tle A, C, D",
 "annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3p-ecm-tacd-2",
+"matiere": "ECM",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3p-ecm-tacd-3",
+"matiere": "ECM",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3p-ecm-tacd-4",
+"matiere": "ECM",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2024-2025",
 "sequence": 3
 },
 {
