@@ -5362,6 +5362,42 @@
 "sequence": 6
 },
 {
+"id": "s6p-geographie-tacd-2",
+"matiere": "Géographie",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6p-geographie-tacd-3",
+"matiere": "Géographie",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "",
+"sequence": 6
+},
+{
+"id": "s6p-geographie-tacd-4",
+"matiere": "Géographie",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A4",
+"annee": "2021-2022",
+"sequence": 6
+},
+{
 "id": "s6-histoire-1ere-acd",
 "matiere": "Histoire",
 "tracks": [
@@ -5393,6 +5429,42 @@
 ],
 "classe": "Terminale A / Terminale C / Terminale D",
 "annee": "",
+"sequence": 6
+},
+{
+"id": "s6p-histoire-tacd-2",
+"matiere": "Histoire",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6p-histoire-tacd-3",
+"matiere": "Histoire",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "",
+"sequence": 6
+},
+{
+"id": "s6p-histoire-tacd-4",
+"matiere": "Histoire",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A4",
+"annee": "2023-2024",
 "sequence": 6
 },
 {
