@@ -7253,6 +7253,26 @@
 "sequence": 6
 },
 {
+"id": "s6p-anglais-ta-2",
+"matiere": "Anglais",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2025-2026",
+"sequence": 6
+},
+{
+"id": "s6p-anglais-ta-3",
+"matiere": "Anglais",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2021-2022",
+"sequence": 6
+},
+{
 "id": "s6-chimie-1ere-cd",
 "matiere": "Chimie",
 "tracks": [
@@ -7355,6 +7375,18 @@
 "sequence": 6
 },
 {
+"id": "s6p-ecm-tacd-5",
+"matiere": "ECM",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
 "id": "s6-francais-1ere-a",
 "matiere": "Français",
 "tracks": [
@@ -7443,6 +7475,26 @@
 "sequence": 6
 },
 {
+"id": "s6p-francais-ta-2",
+"matiere": "Français",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6p-francais-ta-3",
+"matiere": "Français",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
 "id": "s6-geographie-1ere-acd",
 "matiere": "Géographie",
 "tracks": [
@@ -7510,6 +7562,18 @@
 ],
 "classe": "Terminale A4",
 "annee": "2021-2022",
+"sequence": 6
+},
+{
+"id": "s6p-geographie-tacd-5",
+"matiere": "Géographie",
+"tracks": [
+"bac-a4",
+"bac-c",
+"bac-d"
+],
+"classe": "Terminale A / Terminale C / Terminale D",
+"annee": "2024-2025",
 "sequence": 6
 },
 {
@@ -7658,6 +7722,26 @@
 "sequence": 6
 },
 {
+"id": "s6p-informatique-ta-2",
+"matiere": "Informatique",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2021-2022",
+"sequence": 6
+},
+{
+"id": "s6p-informatique-ta-3",
+"matiere": "Informatique",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
 "id": "s6-litterature-1ere-a",
 "matiere": "Littérature",
 "tracks": [
@@ -7741,6 +7825,26 @@
 ],
 "classe": "Terminale C / Terminale D",
 "annee": "2021-2022",
+"sequence": 6
+},
+{
+"id": "s6p-litterature-ta-2",
+"matiere": "Littérature",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6p-litterature-ta-3",
+"matiere": "Littérature",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
 "sequence": 6
 },
 {
@@ -7878,6 +7982,26 @@
 "sequence": 6
 },
 {
+"id": "s6p-philosophie-ta-2",
+"matiere": "Philosophie",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2023-2024",
+"sequence": 6
+},
+{
+"id": "s6p-philosophie-ta-3",
+"matiere": "Philosophie",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
 "id": "s6-physique-1ere-d",
 "matiere": "Physique",
 "tracks": [
@@ -7985,6 +8109,36 @@
 ],
 "classe": "Terminale D",
 "annee": "2018-2019",
+"sequence": 6
+},
+{
+"id": "s6p-svt-ta-2",
+"matiere": "SVT",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2022-2023",
+"sequence": 6
+},
+{
+"id": "s6p-svt-ta-3",
+"matiere": "SVT",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2021-2022",
+"sequence": 6
+},
+{
+"id": "s6p-svt-ta-4",
+"matiere": "SVT",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
 "sequence": 6
 },
 {
@@ -8598,6 +8752,36 @@
 "sequence": 6
 },
 {
+"id": "s6p-allemand-ta-2",
+"matiere": "Allemand",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6p-allemand-ta-3",
+"matiere": "Allemand",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2021-2022",
+"sequence": 6
+},
+{
+"id": "s6p-allemand-ta-4",
+"matiere": "Allemand",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2025-2026",
+"sequence": 6
+},
+{
 "id": "s6-espagnol-1ere-a",
 "matiere": "Espagnol",
 "tracks": [
@@ -8625,6 +8809,36 @@
 ],
 "classe": "Terminale A",
 "annee": "",
+"sequence": 6
+},
+{
+"id": "s6p-espagnol-ta-2",
+"matiere": "Espagnol",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6p-espagnol-ta-3",
+"matiere": "Espagnol",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2022-2023",
+"sequence": 6
+},
+{
+"id": "s6p-espagnol-ta-4",
+"matiere": "Espagnol",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
 "sequence": 6
 },
 {
@@ -13310,6 +13524,16 @@
 "bac-c"
 ],
 "classe": "Terminale C",
+"annee": "2021-2022",
+"sequence": 6
+},
+{
+"id": "s6p-maths-ta-2",
+"matiere": "Mathématiques",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
 "annee": "2021-2022",
 "sequence": 6
 }
