@@ -8025,6 +8025,26 @@
 "sequence": 5
 },
 {
+"id": "s5pc-info-pc-1",
+"matiere": "Informatique",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2021-2022",
+"sequence": 5
+},
+{
+"id": "s5pc-info-pc-2",
+"matiere": "Informatique",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2017-2018",
+"sequence": 5
+},
+{
 "id": "s5-litterature-1ere-a",
 "matiere": "Littérature",
 "tracks": [
@@ -8661,6 +8681,16 @@
 "probatoire-d"
 ],
 "classe": "Première D",
+"annee": "2021-2022",
+"sequence": 5
+},
+{
+"id": "s5pc-svt-pc-1",
+"matiere": "SVT",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
 "annee": "2021-2022",
 "sequence": 5
 },
@@ -11899,6 +11929,46 @@
 ],
 "classe": "Première D",
 "annee": "2021-2022",
+"sequence": 5
+},
+{
+"id": "s5pc-maths-pc-1",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2018-2019",
+"sequence": 5
+},
+{
+"id": "s5pc-maths-pc-2",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2017-2018",
+"sequence": 5
+},
+{
+"id": "s5pc-maths-pc-3",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2021-2022",
+"sequence": 5
+},
+{
+"id": "s5pc-maths-pc-4",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2023-2024",
 "sequence": 5
 },
 {
