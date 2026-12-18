@@ -1826,6 +1826,26 @@
 "sequence": 3
 },
 {
+"id": "s3p-philosophie-ta-2",
+"matiere": "Philosophie",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3p-philosophie-ta-3",
+"matiere": "Philosophie",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
 "id": "s3-anglais-s3-terminale-1",
 "matiere": "Anglais",
 "tracks": [
@@ -2875,6 +2895,26 @@
 "sequence": 3
 },
 {
+"id": "s3p-informatique-ta-2",
+"matiere": "Informatique",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2023-2024",
+"sequence": 3
+},
+{
+"id": "s3p-informatique-ta-3",
+"matiere": "Informatique",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2023-2024",
+"sequence": 3
+},
+{
 "id": "s3-s3-physique-2ndec-1",
 "matiere": "Physique",
 "tracks": [
@@ -3022,6 +3062,56 @@
 ],
 "classe": "Seconde C",
 "annee": "2023-2024",
+"sequence": 3
+},
+{
+"id": "s3p-svt-ta-2",
+"matiere": "SVT",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3p-svt-ta-3",
+"matiere": "SVT",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3p-svt-ta-4",
+"matiere": "SVT",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2023-2024",
+"sequence": 3
+},
+{
+"id": "s3p-svt-ta-5",
+"matiere": "SVT",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2021-2022",
+"sequence": 3
+},
+{
+"id": "s3p-svt-ta-6",
+"matiere": "SVT",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2021-2022",
 "sequence": 3
 },
 {
@@ -8221,6 +8311,16 @@
 "sequence": 3
 },
 {
+"id": "s3p-histoire-ta-2",
+"matiere": "Histoire",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2020-2021",
+"sequence": 3
+},
+{
 "id": "s3n-geo-t",
 "matiere": "Géographie",
 "tracks": [
@@ -8265,6 +8365,26 @@
 ],
 "classe": "Terminale A / Terminale C / Terminale D",
 "annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3p-geographie-ta-2",
+"matiere": "Géographie",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3p-geographie-ta-3",
+"matiere": "Géographie",
+"tracks": [
+"bac-a4"
+],
+"classe": "Terminale A4",
+"annee": "2023-2024",
 "sequence": 3
 },
 {
