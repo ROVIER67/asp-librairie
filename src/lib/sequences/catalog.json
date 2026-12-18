@@ -8766,6 +8766,42 @@
 "sequence": 6
 },
 {
+"id": "s6pd-anglais-pacd-4",
+"matiere": "Anglais",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2025-2026",
+"sequence": 6
+},
+{
+"id": "s6pd-anglais-pacd-5",
+"matiere": "Anglais",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2017-2018",
+"sequence": 6
+},
+{
+"id": "s6pd-anglais-pacd-6",
+"matiere": "Anglais",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
 "id": "s6-chimie-1ere-cd",
 "matiere": "Chimie",
 "tracks": [
@@ -8817,6 +8853,61 @@
 ],
 "classe": "Terminale D",
 "annee": "2020-2021",
+"sequence": 6
+},
+{
+"id": "s6pd-chimie-pcd-2",
+"matiere": "Chimie",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2023-2024",
+"sequence": 6
+},
+{
+"id": "s6pd-chimie-pcd-3",
+"matiere": "Chimie",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2019-2020",
+"sequence": 6
+},
+{
+"id": "s6pd-chimie-pcd-4",
+"matiere": "Chimie",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2020-2021",
+"sequence": 6
+},
+{
+"id": "s6pd-chimie-pcd-5",
+"matiere": "Chimie",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2020-2021",
+"sequence": 6
+},
+{
+"id": "s6pd-chimie-pcd-6",
+"matiere": "Chimie",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2019-2020",
 "sequence": 6
 },
 {
@@ -8881,6 +8972,65 @@
 },
 {
 "id": "s6pd-ecm-pacd-2",
+"matiere": "ECM",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2017-2018",
+"sequence": 6
+},
+{
+"id": "s6pd-ecm-pacd-3",
+"matiere": "ECM",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2022-2023",
+"sequence": 6
+},
+{
+"id": "s6pd-ecm-pacd-4",
+"matiere": "ECM",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2020-2021",
+"sequence": 6
+},
+{
+"id": "s6pd-ecm-pacd-5",
+"matiere": "ECM",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2019-2020",
+"sequence": 6
+},
+{
+"id": "s6pd-ecm-pacd-6",
+"matiere": "ECM",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2019-2020",
+"sequence": 6
+},
+{
+"id": "s6pd-ecm-pacd-7",
 "matiere": "ECM",
 "tracks": [
 "probatoire-a4",
@@ -9034,6 +9184,29 @@
 "sequence": 6
 },
 {
+"id": "s6pd-francais-pcd-4",
+"matiere": "Français",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2025-2026",
+"sequence": 6
+},
+{
+"id": "s6pd-francais-pacd-5",
+"matiere": "Français",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2017-2018",
+"sequence": 6
+},
+{
 "id": "s6-geographie-1ere-acd",
 "matiere": "Géographie",
 "tracks": [
@@ -9128,6 +9301,53 @@
 "sequence": 6
 },
 {
+"id": "s6pd-geographie-pacd-3",
+"matiere": "Géographie",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2025-2026",
+"sequence": 6
+},
+{
+"id": "s6pd-geographie-pacd-4",
+"matiere": "Géographie",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6pd-geographie-pacd-5",
+"matiere": "Géographie",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2020-2021",
+"sequence": 6
+},
+{
+"id": "s6pd-geographie-pacd-6",
+"matiere": "Géographie",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2019-2020",
+"sequence": 6
+},
+{
 "id": "s6-histoire-1ere-acd",
 "matiere": "Histoire",
 "tracks": [
@@ -9195,6 +9415,66 @@
 ],
 "classe": "Terminale A4",
 "annee": "2023-2024",
+"sequence": 6
+},
+{
+"id": "s6pd-histoire-pacd-2",
+"matiere": "Histoire",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6pd-histoire-pacd-3",
+"matiere": "Histoire",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2019-2020",
+"sequence": 6
+},
+{
+"id": "s6pd-histoire-pacd-4",
+"matiere": "Histoire",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2022-2023",
+"sequence": 6
+},
+{
+"id": "s6pd-histoire-pacd-5",
+"matiere": "Histoire",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2019-2020",
+"sequence": 6
+},
+{
+"id": "s6pd-histoire-pacd-6",
+"matiere": "Histoire",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2019-2020",
 "sequence": 6
 },
 {
@@ -9323,6 +9603,28 @@
 ],
 "classe": "Première C / Première D",
 "annee": "2023-2024",
+"sequence": 6
+},
+{
+"id": "s6pd-info-pcd-5",
+"matiere": "Informatique",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2025-2026",
+"sequence": 6
+},
+{
+"id": "s6pd-info-pcd-6",
+"matiere": "Informatique",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2024-2025",
 "sequence": 6
 },
 {
@@ -9473,6 +9775,17 @@
 ],
 "classe": "Première C / Première D",
 "annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6pd-litterature-pcd-6",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2025-2026",
 "sequence": 6
 },
 {
@@ -9777,6 +10090,46 @@
 ],
 "classe": "Première D",
 "annee": "2022-2023",
+"sequence": 6
+},
+{
+"id": "s6pd-svt-pd-3",
+"matiere": "SVT",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2023-2024",
+"sequence": 6
+},
+{
+"id": "s6pd-svt-pd-4",
+"matiere": "SVT",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2025-2026",
+"sequence": 6
+},
+{
+"id": "s6pd-svt-pd-5",
+"matiere": "SVT",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6pd-svt-pd-6",
+"matiere": "SVT",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2019-2020",
 "sequence": 6
 },
 {
@@ -14348,6 +14701,46 @@
 "sequence": 6
 },
 {
+"id": "s6pd-physique-pd-3",
+"matiere": "Physique",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6pd-physique-pd-4",
+"matiere": "Physique",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2020-2021",
+"sequence": 6
+},
+{
+"id": "s6pd-physique-pd-5",
+"matiere": "Physique",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2020-2021",
+"sequence": 6
+},
+{
+"id": "s6pd-physique-pd-6",
+"matiere": "Physique",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2020-2021",
+"sequence": 6
+},
+{
 "id": "s1p-chim-2",
 "matiere": "Chimie",
 "tracks": [
@@ -16216,6 +16609,26 @@
 ],
 "classe": "Première D",
 "annee": "2021-2022",
+"sequence": 6
+},
+{
+"id": "s6pd-maths-pd-5",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6pd-maths-pd-6",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2022-2023",
 "sequence": 6
 }
 ]
