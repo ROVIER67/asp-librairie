@@ -5792,6 +5792,66 @@
 "sequence": 4
 },
 {
+"id": "s4pd-anglais-pacd-1",
+"matiere": "Anglais",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-anglais-pacd-2",
+"matiere": "Anglais",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "",
+"sequence": 4
+},
+{
+"id": "s4pd-anglais-pacd-3",
+"matiere": "Anglais",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2023-2024",
+"sequence": 4
+},
+{
+"id": "s4pd-anglais-pacd-4",
+"matiere": "Anglais",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2022-2023",
+"sequence": 4
+},
+{
+"id": "s4pd-anglais-pacd-5",
+"matiere": "Anglais",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2022-2023",
+"sequence": 4
+},
+{
 "id": "s4-chimie-1ere-cd",
 "matiere": "Chimie",
 "tracks": [
@@ -5891,6 +5951,66 @@
 ],
 "classe": "Terminale A4",
 "annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-ecm-pacd-1",
+"matiere": "ECM",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-ecm-pacd-2",
+"matiere": "ECM",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-ecm-pacd-3",
+"matiere": "ECM",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-ecm-pacd-4",
+"matiere": "ECM",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "",
+"sequence": 4
+},
+{
+"id": "s4pd-ecm-pacd-5",
+"matiere": "ECM",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2017-2018",
 "sequence": 4
 },
 {
@@ -6010,6 +6130,66 @@
 "sequence": 4
 },
 {
+"id": "s4pd-francais-pacd-1",
+"matiere": "Français",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-francais-pacd-2",
+"matiere": "Français",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-francais-pacd-3",
+"matiere": "Français",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-francais-pacd-4",
+"matiere": "Français",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-francais-pacd-5",
+"matiere": "Français",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2023-2024",
+"sequence": 4
+},
+{
 "id": "s4-geographie-1ere-acd",
 "matiere": "Géographie",
 "tracks": [
@@ -6087,6 +6267,66 @@
 ],
 "classe": "Terminale A4",
 "annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4pd-geographie-pacd-1",
+"matiere": "Géographie",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2023-2024",
+"sequence": 4
+},
+{
+"id": "s4pd-geographie-pacd-2",
+"matiere": "Géographie",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "",
+"sequence": 4
+},
+{
+"id": "s4pd-geographie-pacd-3",
+"matiere": "Géographie",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2022-2023",
+"sequence": 4
+},
+{
+"id": "s4pd-geographie-pacd-4",
+"matiere": "Géographie",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2021-2022",
+"sequence": 4
+},
+{
+"id": "s4pd-geographie-pacd-5",
+"matiere": "Géographie",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2018-2019",
 "sequence": 4
 },
 {
@@ -6176,6 +6416,66 @@
 ],
 "classe": "Terminale A4",
 "annee": "2023-2024",
+"sequence": 4
+},
+{
+"id": "s4pd-histoire-pacd-1",
+"matiere": "Histoire",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-histoire-pacd-2",
+"matiere": "Histoire",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2023-2024",
+"sequence": 4
+},
+{
+"id": "s4pd-histoire-pacd-3",
+"matiere": "Histoire",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-histoire-pacd-4",
+"matiere": "Histoire",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2021-2022",
+"sequence": 4
+},
+{
+"id": "s4pd-histoire-pacd-5",
+"matiere": "Histoire",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2018-2019",
 "sequence": 4
 },
 {
@@ -6304,6 +6604,61 @@
 "sequence": 4
 },
 {
+"id": "s4pd-info-pcd-1",
+"matiere": "Informatique",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4pd-info-pcd-2",
+"matiere": "Informatique",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4pd-info-pcd-3",
+"matiere": "Informatique",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "",
+"sequence": 4
+},
+{
+"id": "s4pd-info-pcd-4",
+"matiere": "Informatique",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "",
+"sequence": 4
+},
+{
+"id": "s4pd-info-pcd-5",
+"matiere": "Informatique",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "",
+"sequence": 4
+},
+{
 "id": "s4-litterature-1ere-a",
 "matiere": "Littérature",
 "tracks": [
@@ -6416,6 +6771,61 @@
 ],
 "classe": "Terminale A4",
 "annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-litterature-pcd-1",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-litterature-pcd-2",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-litterature-pcd-3",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-litterature-pcd-4",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-litterature-pcd-5",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2022-2023",
 "sequence": 4
 },
 {
@@ -12173,6 +12583,56 @@
 "sequence": 4
 },
 {
+"id": "s4pd-maths-pd-1",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "",
+"sequence": 4
+},
+{
+"id": "s4pd-maths-pd-2",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4pd-maths-pd-3",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "",
+"sequence": 4
+},
+{
+"id": "s4pd-maths-pd-4",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-maths-pd-5",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
 "id": "s1p-phys-2",
 "matiere": "Physique",
 "tracks": [
@@ -13026,6 +13486,61 @@
 ],
 "classe": "Terminale C",
 "annee": "2018-2019",
+"sequence": 4
+},
+{
+"id": "s4pd-physique-pcd-1",
+"matiere": "Physique",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4pd-physique-pcd-2",
+"matiere": "Physique",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-physique-pcd-3",
+"matiere": "Physique",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "",
+"sequence": 4
+},
+{
+"id": "s4pd-physique-pcd-4",
+"matiere": "Physique",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-physique-pcd-5",
+"matiere": "Physique",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2022-2023",
 "sequence": 4
 },
 {
@@ -13943,6 +14458,61 @@
 "sequence": 4
 },
 {
+"id": "s4pd-chimie-pcd-1",
+"matiere": "Chimie",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-chimie-pcd-2",
+"matiere": "Chimie",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-chimie-pcd-3",
+"matiere": "Chimie",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-chimie-pcd-4",
+"matiere": "Chimie",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2023-2024",
+"sequence": 4
+},
+{
+"id": "s4pd-chimie-pcd-5",
+"matiere": "Chimie",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2016-2017",
+"sequence": 4
+},
+{
 "id": "s5p-chim-2",
 "matiere": "Chimie",
 "tracks": [
@@ -14746,6 +15316,56 @@
 ],
 "classe": "Terminale A4",
 "annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-svt-pd-1",
+"matiere": "SVT",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "",
+"sequence": 4
+},
+{
+"id": "s4pd-svt-pd-2",
+"matiere": "SVT",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-svt-pd-3",
+"matiere": "SVT",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4pd-svt-pd-4",
+"matiere": "SVT",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2023-2024",
+"sequence": 4
+},
+{
+"id": "s4pd-svt-pd-5",
+"matiere": "SVT",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2023-2024",
 "sequence": 4
 },
 {
