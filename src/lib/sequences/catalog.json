@@ -12965,6 +12965,56 @@
 "sequence": 1
 },
 {
+"id": "s1pc-maths-pc-2",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2022-2023",
+"sequence": 1
+},
+{
+"id": "s1pc-maths-pc-3",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
+"id": "s1pc-maths-pc-4",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
+"id": "s1pc-maths-pc-5",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1pc-maths-pc-6",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2022-2023",
+"sequence": 1
+},
+{
 "id": "s2p-maths-tc-5",
 "matiere": "Mathématiques",
 "tracks": [
@@ -16058,6 +16108,56 @@
 ],
 "classe": "Première D",
 "annee": "",
+"sequence": 1
+},
+{
+"id": "s1pc-svt-pc-2",
+"matiere": "SVT",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1pc-svt-pc-3",
+"matiere": "SVT",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
+"id": "s1pc-svt-pc-4",
+"matiere": "SVT",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2022-2023",
+"sequence": 1
+},
+{
+"id": "s1pc-svt-pc-5",
+"matiere": "SVT",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
+"id": "s1pc-svt-pc-6",
+"matiere": "SVT",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2022-2023",
 "sequence": 1
 },
 {
