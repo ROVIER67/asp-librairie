@@ -8742,6 +8742,30 @@
 "sequence": 6
 },
 {
+"id": "s6pd-anglais-pacd-2",
+"matiere": "Anglais",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6pd-anglais-pacd-3",
+"matiere": "Anglais",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2017-2018",
+"sequence": 6
+},
+{
 "id": "s6-chimie-1ere-cd",
 "matiere": "Chimie",
 "tracks": [
@@ -8856,6 +8880,18 @@
 "sequence": 6
 },
 {
+"id": "s6pd-ecm-pacd-2",
+"matiere": "ECM",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2017-2018",
+"sequence": 6
+},
+{
 "id": "s6-francais-1ere-a",
 "matiere": "Français",
 "tracks": [
@@ -8964,6 +9000,40 @@
 "sequence": 6
 },
 {
+"id": "s6pd-francais-pcd-2",
+"matiere": "Français",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2023-2024",
+"sequence": 6
+},
+{
+"id": "s6pd-francais-pcd-3",
+"matiere": "Français",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6pd-francais-pacd-4",
+"matiere": "Français",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2020-2021",
+"sequence": 6
+},
+{
 "id": "s6-geographie-1ere-acd",
 "matiere": "Géographie",
 "tracks": [
@@ -9043,6 +9113,18 @@
 ],
 "classe": "Terminale A / Terminale C / Terminale D",
 "annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6pd-geographie-pacd-2",
+"matiere": "Géographie",
+"tracks": [
+"probatoire-a4",
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première A / Première C / Première D",
+"annee": "2023-2024",
 "sequence": 6
 },
 {
@@ -9211,6 +9293,39 @@
 "sequence": 6
 },
 {
+"id": "s6pd-info-pcd-2",
+"matiere": "Informatique",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2021-2022",
+"sequence": 6
+},
+{
+"id": "s6pd-info-pcd-3",
+"matiere": "Informatique",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2022-2023",
+"sequence": 6
+},
+{
+"id": "s6pd-info-pcd-4",
+"matiere": "Informatique",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2023-2024",
+"sequence": 6
+},
+{
 "id": "s6-litterature-1ere-a",
 "matiere": "Littérature",
 "tracks": [
@@ -9313,6 +9428,50 @@
 "bac-a4"
 ],
 "classe": "Terminale A4",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6pd-litterature-pcd-2",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2021-2022",
+"sequence": 6
+},
+{
+"id": "s6pd-litterature-pcd-3",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2022-2023",
+"sequence": 6
+},
+{
+"id": "s6pd-litterature-pcd-4",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2023-2024",
+"sequence": 6
+},
+{
+"id": "s6pd-litterature-pcd-5",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
 "annee": "2024-2025",
 "sequence": 6
 },
@@ -9608,6 +9767,16 @@
 ],
 "classe": "Terminale A4",
 "annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6pd-svt-pd-2",
+"matiere": "SVT",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2022-2023",
 "sequence": 6
 },
 {
@@ -14169,6 +14338,16 @@
 "sequence": 6
 },
 {
+"id": "s6pd-physique-pd-2",
+"matiere": "Physique",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2023-2024",
+"sequence": 6
+},
+{
 "id": "s1p-chim-2",
 "matiere": "Chimie",
 "tracks": [
@@ -16005,6 +16184,37 @@
 "bac-a4"
 ],
 "classe": "Terminale A4",
+"annee": "2021-2022",
+"sequence": 6
+},
+{
+"id": "s6pd-maths-pcd-2",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-c",
+"probatoire-d"
+],
+"classe": "Première C / Première D",
+"annee": "2017-2018",
+"sequence": 6
+},
+{
+"id": "s6pd-maths-pd-3",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
+"annee": "2021-2022",
+"sequence": 6
+},
+{
+"id": "s6pd-maths-pd-4",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-d"
+],
+"classe": "Première D",
 "annee": "2021-2022",
 "sequence": 6
 }
