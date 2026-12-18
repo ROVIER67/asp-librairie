@@ -3115,6 +3115,36 @@
 "sequence": 3
 },
 {
+"id": "s3pc-svt-pc-1",
+"matiere": "SVT",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3pc-svt-pc-2",
+"matiere": "SVT",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3pc-svt-pc-3",
+"matiere": "SVT",
+"tracks": [
+"probatoire-c"
+],
+"classe": "Première C",
+"annee": "2022-2023",
+"sequence": 3
+},
+{
 "id": "s1-anglais-1ere-a",
 "matiere": "Anglais",
 "tracks": [
