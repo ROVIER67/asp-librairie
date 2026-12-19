@@ -1452,6 +1452,66 @@
 "sequence": 3
 },
 {
+"id": "s3pa-allemand-pa-1",
+"matiere": "Allemand",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3pa-allemand-pa-2",
+"matiere": "Allemand",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3pa-allemand-pa-3",
+"matiere": "Allemand",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3pa-allemand-pa-4",
+"matiere": "Allemand",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2023-2024",
+"sequence": 3
+},
+{
+"id": "s3pa-allemand-pa-5",
+"matiere": "Allemand",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2021-2022",
+"sequence": 3
+},
+{
+"id": "s3pa-allemand-pa-6",
+"matiere": "Allemand",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2021-2022",
+"sequence": 3
+},
+{
 "id": "s3-esp-s3-ta-1",
 "matiere": "Espagnol",
 "tracks": [
@@ -1843,6 +1903,66 @@
 ],
 "classe": "Terminale A4",
 "annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3pa-philosophie-pa-1",
+"matiere": "Philosophie",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3pa-philosophie-pa-2",
+"matiere": "Philosophie",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3pa-philosophie-pa-3",
+"matiere": "Philosophie",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3pa-philosophie-pa-4",
+"matiere": "Philosophie",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3pa-philosophie-pa-5",
+"matiere": "Philosophie",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2023-2024",
+"sequence": 3
+},
+{
+"id": "s3pa-philosophie-pa-6",
+"matiere": "Philosophie",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2021-2022",
 "sequence": 3
 },
 {
@@ -11639,6 +11759,26 @@
 "sequence": 3
 },
 {
+"id": "s3pa-francais-pa-5",
+"matiere": "Français",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3pa-francais-pa-6",
+"matiere": "Français",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2023-2024",
+"sequence": 3
+},
+{
 "id": "s3n-lit-pa",
 "matiere": "Littérature",
 "tracks": [
@@ -11767,6 +11907,36 @@
 ],
 "classe": "Première C / Première D",
 "annee": "2019-2020",
+"sequence": 3
+},
+{
+"id": "s3pa-litterature-pa-4",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2025-2026",
+"sequence": 3
+},
+{
+"id": "s3pa-litterature-pa-5",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2024-2025",
+"sequence": 3
+},
+{
+"id": "s3pa-litterature-pa-6",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2024-2025",
 "sequence": 3
 },
 {
