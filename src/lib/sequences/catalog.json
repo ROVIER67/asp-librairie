@@ -3281,6 +3281,16 @@
 "sequence": 1
 },
 {
+"id": "s1pa-anglais-pa-6",
+"matiere": "Anglais",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
 "id": "s1-chimie-1ere-cd",
 "matiere": "Chimie",
 "tracks": [
@@ -3418,6 +3428,16 @@
 ],
 "classe": "Première A / Première C / Première D",
 "annee": "",
+"sequence": 1
+},
+{
+"id": "s1pa-ecm-pa-6",
+"matiere": "ECM",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2026-2027",
 "sequence": 1
 },
 {
@@ -3761,6 +3781,16 @@
 "sequence": 1
 },
 {
+"id": "s1pa-geographie-pa-6",
+"matiere": "Géographie",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
 "id": "s1-histoire-1ere-acd",
 "matiere": "Histoire",
 "tracks": [
@@ -3897,6 +3927,16 @@
 ],
 "classe": "Première A / Première C / Première D",
 "annee": "",
+"sequence": 1
+},
+{
+"id": "s1pa-histoire-pa-6",
+"matiere": "Histoire",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2026-2027",
 "sequence": 1
 },
 {
@@ -5071,6 +5111,56 @@
 "sequence": 2
 },
 {
+"id": "s2pa-francais-pa-2",
+"matiere": "Français",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2026-2027",
+"sequence": 2
+},
+{
+"id": "s2pa-francais-pa-3",
+"matiere": "Français",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2026-2027",
+"sequence": 2
+},
+{
+"id": "s2pa-francais-pa-4",
+"matiere": "Français",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2025-2026",
+"sequence": 2
+},
+{
+"id": "s2pa-francais-pa-5",
+"matiere": "Français",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2025-2026",
+"sequence": 2
+},
+{
+"id": "s2pa-francais-pa-6",
+"matiere": "Français",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2024-2025",
+"sequence": 2
+},
+{
 "id": "s2-geographie-1ere-acd",
 "matiere": "Géographie",
 "tracks": [
@@ -5496,6 +5586,46 @@
 "sequence": 2
 },
 {
+"id": "s2pa-info-pa-2",
+"matiere": "Informatique",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2026-2027",
+"sequence": 2
+},
+{
+"id": "s2pa-info-pa-3",
+"matiere": "Informatique",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2026-2027",
+"sequence": 2
+},
+{
+"id": "s2pa-info-pa-4",
+"matiere": "Informatique",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2025-2026",
+"sequence": 2
+},
+{
+"id": "s2pa-info-pa-5",
+"matiere": "Informatique",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2022-2023",
+"sequence": 2
+},
+{
 "id": "s2-litterature-1ere-a",
 "matiere": "Littérature",
 "tracks": [
@@ -5644,6 +5774,46 @@
 ],
 "classe": "Première C / Première D",
 "annee": "",
+"sequence": 2
+},
+{
+"id": "s2pa-litterature-pa-3",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2025-2026",
+"sequence": 2
+},
+{
+"id": "s2pa-litterature-pa-4",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2024-2025",
+"sequence": 2
+},
+{
+"id": "s2pa-litterature-pa-5",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2024-2025",
+"sequence": 2
+},
+{
+"id": "s2pa-litterature-pa-6",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2024-2025",
 "sequence": 2
 },
 {
@@ -5828,6 +5998,56 @@
 ],
 "classe": "Terminale A4",
 "annee": "2023-2024",
+"sequence": 2
+},
+{
+"id": "s2pa-philosophie-pa-2",
+"matiere": "Philosophie",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2026-2027",
+"sequence": 2
+},
+{
+"id": "s2pa-philosophie-pa-3",
+"matiere": "Philosophie",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2026-2027",
+"sequence": 2
+},
+{
+"id": "s2pa-philosophie-pa-4",
+"matiere": "Philosophie",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2025-2026",
+"sequence": 2
+},
+{
+"id": "s2pa-philosophie-pa-5",
+"matiere": "Philosophie",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2025-2026",
+"sequence": 2
+},
+{
+"id": "s2pa-philosophie-pa-6",
+"matiere": "Philosophie",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2024-2025",
 "sequence": 2
 },
 {
@@ -10710,6 +10930,56 @@
 "sequence": 2
 },
 {
+"id": "s2pa-allemand-pa-2",
+"matiere": "Allemand",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2026-2027",
+"sequence": 2
+},
+{
+"id": "s2pa-allemand-pa-3",
+"matiere": "Allemand",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2025-2026",
+"sequence": 2
+},
+{
+"id": "s2pa-allemand-pa-4",
+"matiere": "Allemand",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2023-2024",
+"sequence": 2
+},
+{
+"id": "s2pa-allemand-pa-5",
+"matiere": "Allemand",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2024-2025",
+"sequence": 2
+},
+{
+"id": "s2pa-allemand-pa-6",
+"matiere": "Allemand",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2023-2024",
+"sequence": 2
+},
+{
 "id": "s2-espagnol-1ere-a",
 "matiere": "Espagnol",
 "tracks": [
@@ -10777,6 +11047,56 @@
 ],
 "classe": "Terminale A4",
 "annee": "2026-2027",
+"sequence": 2
+},
+{
+"id": "s2pa-espagnol-pa-2",
+"matiere": "Espagnol",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2026-2027",
+"sequence": 2
+},
+{
+"id": "s2pa-espagnol-pa-3",
+"matiere": "Espagnol",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2026-2027",
+"sequence": 2
+},
+{
+"id": "s2pa-espagnol-pa-4",
+"matiere": "Espagnol",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2025-2026",
+"sequence": 2
+},
+{
+"id": "s2pa-espagnol-pa-5",
+"matiere": "Espagnol",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2025-2026",
+"sequence": 2
+},
+{
+"id": "s2pa-espagnol-pa-6",
+"matiere": "Espagnol",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2023-2024",
 "sequence": 2
 },
 {
@@ -13929,6 +14249,56 @@
 ],
 "classe": "Première C",
 "annee": "2024-2025",
+"sequence": 2
+},
+{
+"id": "s2pa-maths-pa-2",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2026-2027",
+"sequence": 2
+},
+{
+"id": "s2pa-maths-pa-3",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2026-2027",
+"sequence": 2
+},
+{
+"id": "s2pa-maths-pa-4",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2025-2026",
+"sequence": 2
+},
+{
+"id": "s2pa-maths-pa-5",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2025-2026",
+"sequence": 2
+},
+{
+"id": "s2pa-maths-pa-6",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2025-2026",
 "sequence": 2
 },
 {
@@ -17100,6 +17470,56 @@
 ],
 "classe": "Première C",
 "annee": "2022-2023",
+"sequence": 2
+},
+{
+"id": "s2pa-svt-pa-2",
+"matiere": "SVT",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2026-2027",
+"sequence": 2
+},
+{
+"id": "s2pa-svt-pa-3",
+"matiere": "SVT",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2026-2027",
+"sequence": 2
+},
+{
+"id": "s2pa-svt-pa-4",
+"matiere": "SVT",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2026-2027",
+"sequence": 2
+},
+{
+"id": "s2pa-svt-pa-5",
+"matiere": "SVT",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2025-2026",
+"sequence": 2
+},
+{
+"id": "s2pa-svt-pa-6",
+"matiere": "SVT",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2025-2026",
 "sequence": 2
 },
 {
