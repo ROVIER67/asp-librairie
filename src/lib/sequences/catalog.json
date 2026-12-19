@@ -10158,6 +10158,26 @@
 "sequence": 6
 },
 {
+"id": "s6pa-francais-pa-2",
+"matiere": "Français",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6pa-francais-pa-3",
+"matiere": "Français",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2022-2023",
+"sequence": 6
+},
+{
 "id": "s6-geographie-1ere-acd",
 "matiere": "Géographie",
 "tracks": [
@@ -10579,6 +10599,26 @@
 "sequence": 6
 },
 {
+"id": "s6pa-info-pa-2",
+"matiere": "Informatique",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6pa-info-pa-3",
+"matiere": "Informatique",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2022-2023",
+"sequence": 6
+},
+{
 "id": "s6-litterature-1ere-a",
 "matiere": "Littérature",
 "tracks": [
@@ -10740,6 +10780,26 @@
 "sequence": 6
 },
 {
+"id": "s6pa-litterature-pa-2",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2023-2024",
+"sequence": 6
+},
+{
+"id": "s6pa-litterature-pa-3",
+"matiere": "Littérature",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2022-2023",
+"sequence": 6
+},
+{
 "id": "s6-mathematiques-1ere-a",
 "matiere": "Mathématiques",
 "tracks": [
@@ -10891,6 +10951,16 @@
 ],
 "classe": "Terminale A4",
 "annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6pa-philosophie-pa-2",
+"matiere": "Philosophie",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2019-2020",
 "sequence": 6
 },
 {
@@ -12118,6 +12188,16 @@
 ],
 "classe": "Terminale A4",
 "annee": "2025-2026",
+"sequence": 6
+},
+{
+"id": "s6pa-allemand-pa-2",
+"matiere": "Allemand",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2022-2023",
 "sequence": 6
 },
 {
@@ -18732,6 +18812,56 @@
 ],
 "classe": "Première C",
 "annee": "2021-2022",
+"sequence": 6
+},
+{
+"id": "s6pa-maths-pa-2",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2024-2025",
+"sequence": 6
+},
+{
+"id": "s6pa-maths-pa-3",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2023-2024",
+"sequence": 6
+},
+{
+"id": "s6pa-maths-pa-4",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2022-2023",
+"sequence": 6
+},
+{
+"id": "s6pa-maths-pa-5",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2021-2022",
+"sequence": 6
+},
+{
+"id": "s6pa-maths-pa-6",
+"matiere": "Mathématiques",
+"tracks": [
+"probatoire-a4"
+],
+"classe": "Première A4",
+"annee": "2019-2020",
 "sequence": 6
 }
 ]
