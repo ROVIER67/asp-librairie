@@ -41,3 +41,10 @@ export function officielsForTrack(trackSlug: string): { matiere: string; items: 
 export function countOfficielsForTrack(trackSlug: string): number {
   return OFFICIELS.filter((s) => s.tracks.includes(trackSlug)).length
 }
+
+/** Sujets officiels qui ont un corrigé (officiel ou rédigé). */
+export const OFFICIELS_CORRIGES: SujetOfficiel[] = OFFICIELS.filter((s) => s.corrige !== 'aucun')
+
+export function countOfficielsCorrigesForTrack(trackSlug: string): number {
+  return OFFICIELS_CORRIGES.filter((s) => s.tracks.includes(trackSlug)).length
+}

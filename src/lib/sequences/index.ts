@@ -78,3 +78,8 @@ export function sequenceFile(id: string, kind: 'sujet' | 'correction'): string {
 export function countSequencesForTrack(trackSlug: string): number {
   return SEQUENCES.filter((s) => s.tracks.includes(trackSlug)).length
 }
+
+/** Nombre d'épreuves de séquence d'un examen pour une séquence donnée (1 à 6). */
+export function countSequencesForTrackAndSequence(trackSlug: string, sequence: number): number {
+  return SEQUENCES.filter((s) => s.tracks.includes(trackSlug) && s.sequence === sequence).length
+}

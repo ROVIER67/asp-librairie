@@ -12,7 +12,8 @@ import { renderReviewedQuestion } from '@/lib/attempts'
 import { FREE_DAILY_QUESTIONS } from '@/lib/access'
 import { DemoQuiz } from '@/components/DemoQuiz'
 import type { Track } from '@/lib/types'
-import { SEQUENCES, countSequencesForTrack } from '@/lib/sequences'
+import { SEQUENCES, countSequencesForTrack, countSequencesForTrackAndSequence } from '@/lib/sequences'
+import { OFFICIELS_CORRIGES, countOfficielsCorrigesForTrack } from '@/lib/officiels'
 
 export default async function Landing({ params }: { params: LocaleParams }) {
   const { locale, t } = await resolveLocale(params)
@@ -31,6 +32,11 @@ export default async function Landing({ params }: { params: LocaleParams }) {
     return s ? `${s.icon ?? ''} ${pick(locale, s.nameFr, s.nameEn)}` : ''
   }
   const cheapest = Math.min(...plans.map((p) => p.priceXaf))
+  const examTracks = tracks.filter((tr) => tr.level !== 'SECONDE')
+  // Lignes du tableau de l'accueil : BEPC, Probatoire A4, C, D, Bac A4, C, D, puis Seconde C (bonus).
+  const statTracks = tracks
+    .filter((tr) => tr.kind === 'exam' && (countSequencesForTrack(tr.slug) > 0 || countOfficielsCorrigesForTrack(tr.slug) > 0))
+    .sort((a, b) => Number(a.level === 'SECONDE') - Number(b.level === 'SECONDE'))
 
   const TrackChips = ({ list }: { list: Track[] }) => (
     <div className="flex flex-wrap gap-2">
@@ -59,37 +65,62 @@ export default async function Landing({ params }: { params: LocaleParams }) {
               ⏳ {fmt(t.landing.countdown, { exam: pick(locale, upcoming.nameFr.replace(/ [A-Z0-9]+$/, ''), upcoming.nameEn?.replace(/ [A-Z0-9]+$/, '')), n: daysUntil(upcoming.nextSessionDate!) })}
             </p>
           )}
-        </div>
-      </section>
 
-      {/* 2. Chiffres clés */}
-      <section className="mx-auto -mt-6 grid max-w-5xl grid-cols-2 gap-2 px-4 sm:grid-cols-4 sm:gap-4">
-        {[
-          [String(questionCount), t.landing.statQuestions],
-          [String(SEQUENCES.length), t.landing.statSequences],
-          [String(tracks.filter((tr) => tr.level !== 'SECONDE').length), t.landing.statTracks],
-          ['/20', t.landing.statScore],
-        ].map(([n, label]) => (
-          <div key={label} className="card p-3 text-center sm:p-5">
-            <p className="text-2xl font-extrabold text-brand-700 sm:text-3xl">{n}</p>
-            <p className="mt-1 text-xs text-slate-600 sm:text-sm">{label}</p>
+          {/* 2. Chiffres clés (demande de Rovier, 20 déc. 2026) : 4 petites cases en colonne à gauche,
+              tableau des sujets officiels et des épreuves de séquence par série à droite. */}
+          <div className="mt-6 flex items-start gap-2 text-slate-900 sm:gap-4">
+            <ul className="flex w-20 shrink-0 flex-col gap-1.5 sm:w-36 sm:gap-2">
+              {[
+                [String(questionCount), t.landing.statQuestions],
+                [String(SEQUENCES.length), t.landing.statSequencesShort],
+                [String(examTracks.length), t.landing.statTracks],
+                ['/20', t.landing.statScore],
+              ].map(([n, label]) => (
+                <li key={label} className="rounded-xl bg-white px-2 py-1.5 text-center shadow-sm">
+                  <p className="text-base font-extrabold leading-tight text-brand-700 sm:text-xl">{n}</p>
+                  <p className="text-[10px] leading-tight text-slate-600 sm:text-xs">{label}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="min-w-0 flex-1 rounded-xl bg-white p-2 shadow-sm sm:p-3">
+              <p className="text-[11px] font-semibold leading-tight text-slate-700 sm:text-sm">
+                📜 {fmt(t.landing.statOfficiels, { n: OFFICIELS_CORRIGES.length })}
+                <span className="mx-1 text-slate-300">·</span>
+                🗂️ {fmt(t.landing.statSequencesTotal, { n: SEQUENCES.length })}
+              </p>
+              <div className="mt-1.5 overflow-x-auto">
+                <table className="w-full border-collapse text-center text-[11px] sm:text-sm">
+                  <thead>
+                    <tr className="text-slate-500">
+                      <th className="px-0.5 py-1 sm:px-1 text-left font-semibold">{t.landing.statColSerie}</th>
+                      <th className="bg-amber-50 px-0.5 py-1 sm:px-1 font-semibold text-amber-800">{t.landing.statColOfficiels}</th>
+                      {[1, 2, 3, 4, 5, 6].map((n) => (
+                        <th key={n} className="px-0.5 py-1 sm:px-1 font-semibold">S{n}</th>
+                      ))}
+                      <th className="px-0.5 py-1 sm:px-1 font-semibold">{t.landing.statColTotal}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {statTracks.map((tr) => (
+                      <tr key={tr.id} className="border-t border-slate-100">
+                        <td className="whitespace-nowrap px-0.5 py-1 sm:px-1 text-left font-semibold">
+                          <Link href={`/${locale}/examens/${tr.slug}`} className="text-brand-700 hover:underline">
+                            {pick(locale, tr.nameFr, tr.nameEn).replace(' (bonus)', '').replace('Baccalauréat', 'Bac').replace('Probatoire', 'Prob.')}
+                          </Link>
+                        </td>
+                        <td className="bg-amber-50 px-0.5 py-1 sm:px-1 font-bold text-amber-800">{countOfficielsCorrigesForTrack(tr.slug) || '–'}</td>
+                        {[1, 2, 3, 4, 5, 6].map((n) => (
+                          <td key={n} className="px-0.5 py-1 sm:px-1">{countSequencesForTrackAndSequence(tr.slug, n) || '–'}</td>
+                        ))}
+                        <td className="px-0.5 py-1 sm:px-1 font-bold">{countSequencesForTrack(tr.slug)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-1 text-[10px] leading-tight text-slate-500 sm:text-xs">{t.landing.statTableNote}</p>
+            </div>
           </div>
-        ))}
-      </section>
-
-      <section className="mx-auto mt-4 max-w-5xl px-4">
-        <div className="card p-4">
-          <p className="text-sm font-semibold text-slate-700">🗂️ {t.landing.statSequencesByExam}</p>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {tracks.filter((tr) => tr.kind === 'exam' && countSequencesForTrack(tr.slug) > 0).map((tr) => (
-              <li key={tr.id}>
-                <Link href={`/${locale}/examens/${tr.slug}#sequences`} className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1.5 text-sm font-semibold text-brand-700 ring-1 ring-brand-100 hover:ring-brand-600">
-                  {pick(locale, tr.nameFr, tr.nameEn)}
-                  <span className="rounded-full bg-white px-2 py-0.5 text-xs font-bold text-slate-800">{countSequencesForTrack(tr.slug)}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
