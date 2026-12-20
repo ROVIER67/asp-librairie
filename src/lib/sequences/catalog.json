@@ -21163,5 +21163,55 @@
 "classe": "Troisième (3e)",
 "annee": "2023-2024",
 "sequence": 2
+},
+{
+"id": "s2b-histoire-3e-2",
+"matiere": "Histoire",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2025-2026",
+"sequence": 2
+},
+{
+"id": "s2b-histoire-3e-3",
+"matiere": "Histoire",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2025-2026",
+"sequence": 2
+},
+{
+"id": "s2b-histoire-3e-4",
+"matiere": "Histoire",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 2
+},
+{
+"id": "s2b-histoire-3e-5",
+"matiere": "Histoire",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2021-2022",
+"sequence": 2
+},
+{
+"id": "s2b-histoire-3e-6",
+"matiere": "Histoire",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2023-2024",
+"sequence": 2
 }
 ]
