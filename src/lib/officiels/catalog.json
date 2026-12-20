@@ -2028,5 +2028,165 @@
   "examen": "BEPC",
   "session": 2025,
   "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-etude-texte-2019",
+  "matiere": "Français : étude de texte",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2019,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-etude-texte-2021",
+  "matiere": "Français : étude de texte",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2021,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-etude-texte-2023",
+  "matiere": "Français : étude de texte",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2023,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-etude-texte-2024",
+  "matiere": "Français : étude de texte",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2024,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-etude-texte-2025",
+  "matiere": "Français : étude de texte",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2025,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-expression-ecrite-2018",
+  "matiere": "Français : expression écrite",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2018,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-expression-ecrite-2021",
+  "matiere": "Français : expression écrite",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2021,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-expression-ecrite-2022",
+  "matiere": "Français : expression écrite",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2022,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-expression-ecrite-2023",
+  "matiere": "Français : expression écrite",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2023,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-expression-ecrite-2024",
+  "matiere": "Français : expression écrite",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2024,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-expression-ecrite-2025",
+  "matiere": "Français : expression écrite",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2025,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-dictee-2020",
+  "matiere": "Français : dictée",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2020,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-dictee-2024",
+  "matiere": "Français : dictée",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2024,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-correction-orthographique-2018",
+  "matiere": "Français : correction orthographique",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2018,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-correction-orthographique-2019",
+  "matiere": "Français : correction orthographique",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2019,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-correction-orthographique-2023",
+  "matiere": "Français : correction orthographique",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2023,
+  "corrige": "redige"
  }
 ]

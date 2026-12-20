@@ -21,7 +21,7 @@ export interface SujetOfficiel {
 
 export const OFFICIELS: SujetOfficiel[] = catalog as SujetOfficiel[]
 
-const ORDER = ['Mathématiques', 'Physique', 'Chimie', 'PCT', 'SVT', 'Informatique', 'Français', 'Littérature', 'Philosophie', 'Histoire', 'Géographie', 'ECM', 'Anglais', 'Espagnol', 'Allemand']
+const ORDER = ['Mathématiques', 'Physique', 'Chimie', 'PCT', 'SVT', 'Informatique', 'Français', 'Français : étude de texte', 'Français : expression écrite', 'Français : dictée', 'Français : correction orthographique', 'Littérature', 'Philosophie', 'Histoire', 'Géographie', 'ECM', 'Anglais', 'Espagnol', 'Allemand']
 
 export function getOfficiel(id: string): SujetOfficiel | undefined {
   return OFFICIELS.find((s) => s.id === id)
