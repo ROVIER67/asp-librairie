@@ -20093,5 +20093,55 @@
 "classe": "Troisième (3e)",
 "annee": "2022-2023",
 "sequence": 4
+},
+{
+"id": "s4b-svt-3e-2",
+"matiere": "SVT",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4b-svt-3e-3",
+"matiere": "SVT",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4b-svt-3e-4",
+"matiere": "SVT",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4b-svt-3e-5",
+"matiere": "SVT",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4b-svt-3e-6",
+"matiere": "SVT",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 4
 }
 ]
