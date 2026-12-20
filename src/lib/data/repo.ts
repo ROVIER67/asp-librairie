@@ -143,6 +143,9 @@ export interface Repo {
 
   // Statistiques (espace administrateur)
   recordVisit(v: { visitorId: string; userId: string | null; path: string; referrer: string | null }): Promise<void>
+  /** Retient un appareil de l'administrateur et efface ses visites déjà comptées. */
+  markAdminDevice(visitorId: string): Promise<void>
+  isAdminDevice(visitorId: string): Promise<boolean>
   getAdminOverview(): Promise<AdminOverview>
   listAdminUsers(opts: { search?: string; paidOnly?: boolean; limit?: number }): Promise<AdminUserRow[]>
   listAdminPayments(limit: number): Promise<AdminPaymentRow[]>

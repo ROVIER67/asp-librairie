@@ -459,6 +459,14 @@ export class SupabaseRepo implements Repo {
   async recordVisit(v: { visitorId: string; userId: string | null; path: string; referrer: string | null }) {
     must(await this.db.from('site_visits').insert({ visitor_id: v.visitorId, user_id: v.userId, path: v.path, referrer: v.referrer }))
   }
+  async markAdminDevice(visitorId: string) {
+    must(await this.db.from('admin_devices').upsert({ visitor_id: visitorId }, { onConflict: 'visitor_id', ignoreDuplicates: true }))
+    must(await this.db.from('site_visits').delete().eq('visitor_id', visitorId))
+  }
+  async isAdminDevice(visitorId: string) {
+    const r = must(await this.db.from('admin_devices').select('visitor_id').eq('visitor_id', visitorId).maybeSingle<Row>())
+    return !!r
+  }
   async getAdminOverview(): Promise<AdminOverview> {
     return must<AdminOverview>(await this.db.rpc('admin_overview'))
   }

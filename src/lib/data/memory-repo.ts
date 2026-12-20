@@ -430,6 +430,14 @@ class MemoryRepo implements Repo {
   async recordVisit(v: { visitorId: string; userId: string | null; path: string; referrer: string | null }) {
     this.s.visits.push({ ...v, createdAt: new Date().toISOString() })
   }
+  private adminDevices = new Set<string>()
+  async markAdminDevice(visitorId: string) {
+    this.adminDevices.add(visitorId)
+    this.s.visits = this.s.visits.filter((v) => v.visitorId !== visitorId)
+  }
+  async isAdminDevice(visitorId: string) {
+    return this.adminDevices.has(visitorId)
+  }
   async getAdminOverview(): Promise<AdminOverview> {
     const DAY = 86_400_000, OFFSET = 3_600_000 // Cameroun : UTC+1
     const today = Math.floor((Date.now() + OFFSET) / DAY) * DAY - OFFSET
