@@ -53,23 +53,23 @@ export default async function Landing({ params }: { params: LocaleParams }) {
       {/* 1. Héro */}
       <section className="bg-gradient-to-b from-brand-700 to-brand-600 text-white">
         <div className="mx-auto max-w-5xl px-4 pb-14 pt-10 sm:pt-16">
-          <p className="chip bg-white/15 text-white">{t.landing.badge}</p>
-          <h1 className="mt-4 max-w-2xl text-3xl font-extrabold leading-tight sm:text-5xl">{t.landing.title}</h1>
-          <p className="mt-4 max-w-xl text-base text-white/85 sm:text-lg">{t.landing.subtitle}</p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Link href={`/${locale}/examens`} className="btn-sun text-lg">{t.landing.ctaPrimary}</Link>
-            <a href="#demo" className="btn bg-white/10 text-white ring-1 ring-white/30 hover:bg-white/20">{t.landing.ctaDemo} ↓</a>
-          </div>
-          {upcoming && (
-            <p className="mt-6 inline-flex items-center gap-2 rounded-xl bg-black/15 px-3 py-2 text-sm">
-              ⏳ {fmt(t.landing.countdown, { exam: pick(locale, upcoming.nameFr.replace(/ [A-Z0-9]+$/, ''), upcoming.nameEn?.replace(/ [A-Z0-9]+$/, '')), n: daysUntil(upcoming.nextSessionDate!) })}
-            </p>
-          )}
-
-          {/* 2. Chiffres clés (demande de Rovier, 20 déc. 2026) : 4 petites cases en colonne à gauche,
-              tableau des sujets officiels et des épreuves de séquence par série à droite. */}
-          <div className="mt-6 flex items-start gap-2 text-slate-900 sm:gap-4">
-            <ul className="flex w-20 shrink-0 flex-col gap-1.5 sm:w-36 sm:gap-2">
+          {/* Les 4 chiffres clés, en colonne à droite de la page (demande de Rovier, 20 déc. 2026). */}
+          <div className="flex items-start gap-3 sm:gap-8">
+            <div className="min-w-0 flex-1">
+            <p className="chip bg-white/15 text-white">{t.landing.badge}</p>
+            <h1 className="mt-4 max-w-2xl text-2xl font-extrabold leading-tight sm:text-5xl">{t.landing.title}</h1>
+            <p className="mt-4 max-w-xl text-base text-white/85 sm:text-lg">{t.landing.subtitle}</p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <Link href={`/${locale}/examens`} className="btn-sun text-lg">{t.landing.ctaPrimary}</Link>
+              <a href="#demo" className="btn bg-white/10 text-white ring-1 ring-white/30 hover:bg-white/20">{t.landing.ctaDemo} ↓</a>
+            </div>
+            {upcoming && (
+              <p className="mt-6 inline-flex items-center gap-2 rounded-xl bg-black/15 px-3 py-2 text-sm">
+                ⏳ {fmt(t.landing.countdown, { exam: pick(locale, upcoming.nameFr.replace(/ [A-Z0-9]+$/, ''), upcoming.nameEn?.replace(/ [A-Z0-9]+$/, '')), n: daysUntil(upcoming.nextSessionDate!) })}
+              </p>
+            )}
+            </div>
+            <ul className="flex w-20 shrink-0 flex-col gap-1.5 text-slate-900 sm:mt-2 sm:w-40 sm:gap-2">
               {[
                 [String(questionCount), t.landing.statQuestions],
                 [String(SEQUENCES.length), t.landing.statSequencesShort],
@@ -82,6 +82,9 @@ export default async function Landing({ params }: { params: LocaleParams }) {
                 </li>
               ))}
             </ul>
+          </div>
+          {/* 2. Tableau des sujets officiels et des épreuves de séquence par série. */}
+          <div className="mt-6 flex items-start gap-2 text-slate-900 sm:gap-4">
             <div className="min-w-0 flex-1 rounded-xl bg-white p-2 shadow-sm sm:p-3">
               <p className="text-[11px] font-semibold leading-tight text-slate-700 sm:text-sm">
                 📜 {fmt(t.landing.statOfficiels, { n: OFFICIELS_CORRIGES.length })}
