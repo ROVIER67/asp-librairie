@@ -2288,5 +2288,75 @@
   "examen": "BEPC",
   "session": 2024,
   "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-espagnol-2018",
+  "matiere": "Espagnol",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2018,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-espagnol-2019",
+  "matiere": "Espagnol",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2019,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-espagnol-2020",
+  "matiere": "Espagnol",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2020,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-espagnol-2021",
+  "matiere": "Espagnol",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2021,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-espagnol-2023",
+  "matiere": "Espagnol",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2023,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-espagnol-2024",
+  "matiere": "Espagnol",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2024,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-espagnol-2025",
+  "matiere": "Espagnol",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2025,
+  "corrige": "redige"
  }
 ]
