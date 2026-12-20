@@ -20243,5 +20243,55 @@
 "classe": "Troisième (3e)",
 "annee": "2024-2025",
 "sequence": 4
+},
+{
+"id": "s4b-anglais-3e-2",
+"matiere": "Anglais",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4b-anglais-3e-3",
+"matiere": "Anglais",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4b-anglais-3e-4",
+"matiere": "Anglais",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2018-2019",
+"sequence": 4
+},
+{
+"id": "s4b-anglais-3e-5",
+"matiere": "Anglais",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4b-anglais-3e-6",
+"matiere": "Anglais",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2021-2022",
+"sequence": 4
 }
 ]
