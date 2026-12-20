@@ -28,7 +28,7 @@ export const fr = {
   },
   landing: {
     badge: 'Spécial Cameroun · BEPC · Probatoire · Bac · Concours',
-    title: 'Réussis ton examen avec des épreuves de séquence 1 à 6 corrigées, des sujets d’examen officiels avec corrigés et des QCM corrigés pas à pas',
+    title: 'Réussis ton examen avec des épreuves de séquence 1 à 6 corrigées et des sujets d’examen officiels avec corrigé et des QCM corrigés pas à pas',
     titleShort: 'Réussis ton examen',
     subtitle: 'Entraîne-toi sur des QCM conformes au programme, passe des épreuves blanches chronométrées et vois tout de suite ce que tu dois revoir. Directement sur ton téléphone, même avec une petite connexion.',
     ctaPrimary: 'Commencer maintenant',
