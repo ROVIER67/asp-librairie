@@ -21363,5 +21363,55 @@
 "classe": "Troisième (3e)",
 "annee": "2025-2026",
 "sequence": 1
+},
+{
+"id": "s1b-pct-3e-2",
+"matiere": "PCT",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
+"id": "s1b-pct-3e-3",
+"matiere": "PCT",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
+"id": "s1b-pct-3e-4",
+"matiere": "PCT",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1b-pct-3e-5",
+"matiere": "PCT",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 1
+},
+{
+"id": "s1b-pct-3e-6",
+"matiere": "PCT",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 1
 }
 ]
