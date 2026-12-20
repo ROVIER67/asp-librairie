@@ -21313,5 +21313,55 @@
 "classe": "Troisième (3e)",
 "annee": "2022-2023",
 "sequence": 2
+},
+{
+"id": "s1b-maths-3e-2",
+"matiere": "Mathématiques",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
+"id": "s1b-maths-3e-3",
+"matiere": "Mathématiques",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
+"id": "s1b-maths-3e-4",
+"matiere": "Mathématiques",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2025-2026",
+"sequence": 1
+},
+{
+"id": "s1b-maths-3e-5",
+"matiere": "Mathématiques",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
+"id": "s1b-maths-3e-6",
+"matiere": "Mathématiques",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2025-2026",
+"sequence": 1
 }
 ]
