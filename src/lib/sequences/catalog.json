@@ -20443,5 +20443,105 @@
 "classe": "Troisième (3e)",
 "annee": "2023-2024",
 "sequence": 4
+},
+{
+"id": "s4b-espagnol-3e-2",
+"matiere": "Espagnol",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4b-espagnol-3e-3",
+"matiere": "Espagnol",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4b-espagnol-3e-4",
+"matiere": "Espagnol",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2022-2023",
+"sequence": 4
+},
+{
+"id": "s4b-espagnol-3e-5",
+"matiere": "Espagnol",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4b-espagnol-3e-6",
+"matiere": "Espagnol",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4b-allemand-3e-2",
+"matiere": "Allemand",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4b-allemand-3e-3",
+"matiere": "Allemand",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2021-2022",
+"sequence": 4
+},
+{
+"id": "s4b-allemand-3e-4",
+"matiere": "Allemand",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2018-2019",
+"sequence": 4
+},
+{
+"id": "s4b-allemand-3e-5",
+"matiere": "Allemand",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2022-2023",
+"sequence": 4
+},
+{
+"id": "s4b-allemand-3e-6",
+"matiere": "Allemand",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 4
 }
 ]
