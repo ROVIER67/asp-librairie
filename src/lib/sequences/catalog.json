@@ -19993,5 +19993,105 @@
 "classe": "Troisième (3e)",
 "annee": "2024-2025",
 "sequence": 5
+},
+{
+"id": "s4b-maths-3e-2",
+"matiere": "Mathématiques",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4b-maths-3e-3",
+"matiere": "Mathématiques",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4b-maths-3e-4",
+"matiere": "Mathématiques",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4b-maths-3e-5",
+"matiere": "Mathématiques",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4b-maths-3e-6",
+"matiere": "Mathématiques",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2025-2026",
+"sequence": 4
+},
+{
+"id": "s4b-pct-3e-2",
+"matiere": "PCT",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4b-pct-3e-3",
+"matiere": "PCT",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4b-pct-3e-4",
+"matiere": "PCT",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4b-pct-3e-5",
+"matiere": "PCT",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2023-2024",
+"sequence": 4
+},
+{
+"id": "s4b-pct-3e-6",
+"matiere": "PCT",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2022-2023",
+"sequence": 4
 }
 ]
