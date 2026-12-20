@@ -7,7 +7,6 @@ import { AdminLockButton, AdminUnlockForm } from '@/components/AdminLock'
 import { getRepo } from '@/lib/data/repo'
 import { formatDateTime, formatXaf } from '@/lib/format'
 import type { AdminPeriodStats } from '@/lib/types'
-import { AdminReviewsSection } from '@/components/AdminReviewsSection'
 import { ResetCodeButton } from '@/components/AdminResetCode'
 import { CancelGiftButton, GiftPassButton, type GiftPlan } from '@/components/AdminGiftPass'
 
@@ -77,11 +76,10 @@ export default async function AdminPage({ params, searchParams }: {
   const paidOnly = payants === '1'
 
   const repo = await getRepo()
-  const [overview, users, payments, reviews, gifted, plans, leads] = await Promise.all([
+  const [overview, users, payments, gifted, plans, leads] = await Promise.all([
     repo.getAdminOverview(),
     repo.listAdminUsers({ search: q.trim(), paidOnly, limit: 500 }),
     repo.listAdminPayments(100),
-    repo.listSujetReviews(),
     repo.listGiftedPasses(200),
     repo.listPlans(),
     repo.listSignupLeads(200),
@@ -112,8 +110,9 @@ export default async function AdminPage({ params, searchParams }: {
         {PERIODS.map((p) => <PeriodCard key={p.key} label={p.label} s={overview.periods[p.key]} />)}
       </section>
 
-      {/* Épreuves complètes : export Excel et relectures des enseignants */}
-      <AdminReviewsSection reviews={reviews} />
+      {/* Bloc « Épreuves complètes » (export Excel, relectures) masqué à la
+          demande de Rovier le 20 déc. 2026. Pour le remettre : réimporter
+          AdminReviewsSection et repo.listSujetReviews(). */}
 
       {/* Ventes par pass */}
       <section className="card">
