@@ -1898,5 +1898,85 @@
   "examen": "BEPC",
   "session": 2018,
   "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-ecm-2018",
+  "matiere": "ECM",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2018,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-ecm-2019",
+  "matiere": "ECM",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2019,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-ecm-2020",
+  "matiere": "ECM",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2020,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-ecm-2021",
+  "matiere": "ECM",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2021,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-ecm-2022",
+  "matiere": "ECM",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2022,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-ecm-2023",
+  "matiere": "ECM",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2023,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-ecm-2024",
+  "matiere": "ECM",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2024,
+  "corrige": "redige"
+ },
+ {
+  "id": "off-bepc-ecm-2025",
+  "matiere": "ECM",
+  "tracks": [
+   "bepc"
+  ],
+  "examen": "BEPC",
+  "session": 2025,
+  "corrige": "redige"
  }
 ]
