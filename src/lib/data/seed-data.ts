@@ -159,13 +159,13 @@ export const TRACK_PROGRAMMES: Record<string, [Classe, Serie | null][]> = Object
 
 // ---------- Offres ----------
 const PLANS: Omit<Plan, 'id'>[] = [
-  // Depuis le 11 déc. 2026 (décision de Rovier) : un pass PAR SÉRIE, 2000 FCFA payés une fois, jusqu'au 31 août 2027.
+  // Depuis le 11 déc. 2026 (décision de Rovier) : un pass PAR SÉRIE, 2500 FCFA payés une fois (2000 jusqu’au 20 déc. 2026), jusqu'au 31 août 2027.
   // L'élève choisit sa série et ne voit que les contenus de cette série.
   // Pas de pass Seconde C : c'est un bonus ouvert à tout abonné.
   ...TRACKS.filter((t) => t.level !== 'SECONDE').map((t, i): Omit<Plan, 'id'> => ({
     code: `PASS_2027_${t.slug.toUpperCase().replace(/-/g, '_')}`, nameFr: `Pass 2027 — ${t.nameFr}`, nameEn: `2027 pass — ${t.nameEn}`,
     descriptionFr: 'Accès aux sujets et corrections jusqu’au 31 août 2027',
-    priceXaf: 2000, durationDays: null, fixedEndDate: '2027-08-31', trackId: stableId('track:' + t.slug), isHighlighted: false, position: 1 + i,
+    priceXaf: 2500, durationDays: null, fixedEndDate: '2027-08-31', trackId: stableId('track:' + t.slug), isHighlighted: false, position: 1 + i,
   })),
   // Pass « tout compris » du 10 déc. 2026, retiré de la vente le 11 déc. (gardé pour un éventuel pass déjà acheté).
   { code: 'ILLIMITE_2027', nameFr: 'Pass Illimité 2027', nameEn: 'Unlimited 2027 pass', descriptionFr: 'Un seul paiement : accès à tout (QCM, épreuves blanches, épreuves de séquence et leurs corrigés, tous les examens) jusqu’à la fin des examens 2027', priceXaf: 2000, durationDays: null, fixedEndDate: '2027-08-31', trackId: null, isHighlighted: false, position: 10, isActive: false },
