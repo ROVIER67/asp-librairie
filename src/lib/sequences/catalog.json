@@ -20343,5 +20343,55 @@
 "classe": "Troisième (3e)",
 "annee": "2024-2025",
 "sequence": 4
+},
+{
+"id": "s4b-geo-3e-2",
+"matiere": "Géographie",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4b-geo-3e-3",
+"matiere": "Géographie",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4b-geo-3e-4",
+"matiere": "Géographie",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2024-2025",
+"sequence": 4
+},
+{
+"id": "s4b-geo-3e-5",
+"matiere": "Géographie",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2022-2023",
+"sequence": 4
+},
+{
+"id": "s4b-geo-3e-6",
+"matiere": "Géographie",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2022-2023",
+"sequence": 4
 }
 ]
