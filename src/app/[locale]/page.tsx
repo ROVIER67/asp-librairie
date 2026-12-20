@@ -69,7 +69,7 @@ export default async function Landing({ params }: { params: LocaleParams }) {
               </p>
             )}
             </div>
-            <ul className="flex w-20 shrink-0 flex-col gap-1.5 text-slate-900 sm:mt-2 sm:w-40 sm:gap-2">
+            <ul className="flex w-24 shrink-0 flex-col gap-1.5 text-slate-900 sm:mt-2 sm:w-40 sm:gap-2">
               {[
                 [String(questionCount), t.landing.statQuestions],
                 [String(SEQUENCES.length), t.landing.statSequencesShort],
@@ -81,6 +81,25 @@ export default async function Landing({ params }: { params: LocaleParams }) {
                   <p className="text-[10px] leading-tight text-slate-600 sm:text-xs">{label}</p>
                 </li>
               ))}
+              {/* Les spécialités sous les 4 cases (demande de Rovier, 20 déc. 2026). */}
+              <li className="rounded-xl bg-white px-2 py-1.5 shadow-sm">
+                <p className="text-center text-[10px] font-bold uppercase tracking-wide text-slate-500 sm:text-xs">{t.landing.statSpecialites}</p>
+                <ul className="mt-1 space-y-0.5 text-[10px] leading-tight sm:text-xs">
+                  {examTracks.map((tr) => (
+                    <li key={tr.id}>
+                      <Link href={`/${locale}/examens/${tr.slug}`} className="font-semibold text-brand-700 hover:underline">
+                        <span className="sm:hidden">{pick(locale, tr.nameFr, tr.nameEn).replace('Baccalauréat', 'Bac').replace('Probatoire', 'Prob.')}</span>
+                        <span className="hidden sm:inline">{pick(locale, tr.nameFr, tr.nameEn)}</span>
+                      </Link>
+                    </li>
+                  ))}
+                  {tracks.filter((tr) => tr.level === 'SECONDE').map((tr) => (
+                    <li key={tr.id} className="mt-1 border-t border-slate-100 pt-1">
+                      <Link href={`/${locale}/examens/${tr.slug}`} className="font-semibold text-amber-700 hover:underline">{t.landing.statBonusSeconde}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
             </ul>
           </div>
           {/* 2. Tableau des sujets officiels et des épreuves de séquence par série. */}
@@ -108,7 +127,7 @@ export default async function Landing({ params }: { params: LocaleParams }) {
                       <tr key={tr.id} className="border-t border-slate-100">
                         <td className="whitespace-nowrap px-0.5 py-1 sm:px-1 text-left font-semibold">
                           <Link href={`/${locale}/examens/${tr.slug}`} className="text-brand-700 hover:underline">
-                            {pick(locale, tr.nameFr, tr.nameEn).replace(' (bonus)', '').replace('Baccalauréat', 'Bac').replace('Probatoire', 'Prob.')}
+                            {tr.level === 'SECONDE' ? t.landing.statBonusSecondeShort : pick(locale, tr.nameFr, tr.nameEn).replace('Baccalauréat', 'Bac').replace('Probatoire', 'Prob.')}
                           </Link>
                         </td>
                         <td className="bg-amber-50 px-0.5 py-1 sm:px-1 font-bold text-amber-800">{countOfficielsCorrigesForTrack(tr.slug) || '–'}</td>
