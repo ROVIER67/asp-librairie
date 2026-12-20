@@ -21663,5 +21663,55 @@
 "classe": "Troisième (3e)",
 "annee": "2026-2027",
 "sequence": 1
+},
+{
+"id": "s1b-allemand-3e-2",
+"matiere": "Allemand",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2023-2024",
+"sequence": 1
+},
+{
+"id": "s1b-allemand-3e-3",
+"matiere": "Allemand",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2019-2020",
+"sequence": 1
+},
+{
+"id": "s1b-allemand-3e-4",
+"matiere": "Allemand",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2019-2020",
+"sequence": 1
+},
+{
+"id": "s1b-allemand-3e-5",
+"matiere": "Allemand",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2026-2027",
+"sequence": 1
+},
+{
+"id": "s1b-allemand-3e-6",
+"matiere": "Allemand",
+"tracks": [
+"bepc"
+],
+"classe": "Troisième (3e)",
+"annee": "2025-2026",
+"sequence": 1
 }
 ]
