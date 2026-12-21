@@ -19,11 +19,19 @@ export async function proxy(request: NextRequest) {
     url.pathname = `/${locale}${pathname === '/' ? '' : pathname}`
     // L'accueil « / » est servi directement (sans redirection) pour que Google
     // y trouve la balise de validation Search Console.
-    if (pathname === '/') return NextResponse.rewrite(url)
+    if (pathname === '/') {
+      // « / » montre la même page que « /fr » : on indique /fr comme adresse officielle (canonical).
+      const headers = new Headers(request.headers)
+      headers.set('x-canonical-path', url.pathname)
+      return NextResponse.rewrite(url, { request: { headers } })
+    }
     return NextResponse.redirect(url)
   }
 
-  const response = NextResponse.next({ request })
+  // Chemin transmis au layout pour la balise canonical (Google).
+  const reqHeaders = new Headers(request.headers)
+  reqHeaders.set('x-canonical-path', pathname.replace(/\/+$/, '') || '/')
+  const response = NextResponse.next({ request: { headers: reqHeaders } })
   const useSupabase = process.env.DATA_BACKEND === 'supabase' || (!process.env.DATA_BACKEND && process.env.NEXT_PUBLIC_SUPABASE_URL)
   if (useSupabase) {
     const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {

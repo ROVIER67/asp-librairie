@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
+import { headers } from 'next/headers'
 import Link from 'next/link'
 import 'katex/dist/katex.min.css'
 import '../globals.css'
@@ -17,12 +18,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const t = getDictionary(locale)
+  // Adresse officielle de la page (sans doublon « / » / « /fr »), donnée par src/proxy.ts
+  const path = (await headers()).get('x-canonical-path') ?? `/${locale}`
+  const rest = path.replace(/^\/(fr|en)(?=\/|$)/, '')
   return {
+    metadataBase: new URL('https://examens.asp-editions-africa.com'),
     title: { default: t.meta.title, template: '%s · ReussirTonExamenMax' },
     description: t.meta.description,
     manifest: '/manifest.webmanifest',
     icons: { icon: '/icon.svg', apple: '/icon-192.png' },
-    alternates: { languages: { fr: '/fr', en: '/en' } },
+    alternates: { canonical: path, languages: { fr: `/fr${rest}`, en: `/en${rest}`, 'x-default': `/fr${rest}` } },
     // Validation Google Search Console (propriété préfixe d'URL)
     verification: { google: '4uhw7WMDikXla_3rWXaoOhk_32jO3iW5CsLaHTP5TOs' },
   }
