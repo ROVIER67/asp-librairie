@@ -10,6 +10,7 @@ import type { Candidate, QuestionHistory } from '../progression'
 import type { AdminOverview, AdminPaymentRow, AdminPeriodStats, AdminUserRow, AdminVisitRow, Attempt, AttemptAnswer, ChapterStat, Payment, Profile, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, PasswordReset, GiftedPassRow, UserPass, UserDevice, UserSession, SequenceCopy, SignupLead } from '../types'
 import { planReviewUpsert } from '../sujets/review-plan'
 import { regrouperVisites } from '../visites'
+import { canStillBePaid } from '../payments/recheck'
 
 export interface DemoUser {
   id: string
@@ -311,6 +312,9 @@ class MemoryRepo implements Repo {
   async listStalePendingPayments(olderThanMs: number) {
     const limit = Date.now() - olderThanMs
     return clone([...this.s.payments.values()].filter((p) => p.status === 'pending' && new Date(p.createdAt).getTime() < limit))
+  }
+  async listRecheckablePayments() {
+    return clone([...this.s.payments.values()].filter((p) => canStillBePaid(p)))
   }
   async recordPaymentEvent(e: { provider: string; providerEventId: string }) {
     const key = `${e.provider}:${e.providerEventId}`

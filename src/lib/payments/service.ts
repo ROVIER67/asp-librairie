@@ -7,6 +7,7 @@ import { mockProvider } from './mock'
 import { notchpayProvider } from './notchpay'
 import { fapshiProvider } from './fapshi'
 import type { PaymentProvider } from './provider'
+import { canStillBePaid } from './recheck'
 import type { Operator, Payment, Plan, UserPass } from '../types'
 
 const providers: Record<string, PaymentProvider> = { mock: mockProvider, notchpay: notchpayProvider, fapshi: fapshiProvider }
@@ -62,11 +63,11 @@ export async function startPayment(input: {
 /**
  * Re-vérifie un paiement auprès de l'agrégateur et applique le résultat.
  * Appelée par : le webhook, l'écran d'attente (polling) et la tâche planifiée.
- * Sans effet sur un paiement déjà finalisé.
+ * Sans effet sur un paiement finalisé, sauf si l'élève peut encore le régler (canStillBePaid).
  */
 export async function refreshPayment(payment: Payment): Promise<{ payment: Payment; pass: UserPass | null }> {
   const repo = await getRepo()
-  if (payment.status !== 'pending') return { payment, pass: null }
+  if (payment.status !== 'pending' && !canStillBePaid(payment)) return { payment, pass: null }
 
   let result
   try {
@@ -89,6 +90,7 @@ export async function refreshPayment(payment: Payment): Promise<{ payment: Payme
     return { payment: await repo.updatePayment(payment.id, { status: 'failed', failureReason: result.reason ?? 'declined' }), pass: null }
   }
 
+  if (payment.status !== 'pending') return { payment, pass: null }
   if (Date.now() - new Date(payment.createdAt).getTime() > PAYMENT_TTL_MS) {
     return { payment: await repo.updatePayment(payment.id, { status: 'expired' }), pass: null }
   }

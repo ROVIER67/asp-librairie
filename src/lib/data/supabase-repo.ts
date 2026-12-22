@@ -12,6 +12,7 @@ import type {
   GiftedPassRow, AdminOverview, AdminPaymentRow, AdminUserRow, AdminVisitRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan, Profile,
   Subject, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, PasswordReset, Track, TrackSubject, UserDevice, UserPass, UserSession, SequenceCopy, SignupLead } from '../types'
 import { regrouperVisites } from '../visites'
+import { canStillBePaid, FAPSHI_LINK_MS } from '../payments/recheck'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = Record<string, any>
@@ -361,6 +362,11 @@ export class SupabaseRepo implements Repo {
   async listStalePendingPayments(olderThanMs: number) {
     const limit = new Date(Date.now() - olderThanMs).toISOString()
     return must(await this.db.from('payments').select('*').eq('status', 'pending').lt('created_at', limit).limit(200)).map(toPayment)
+  }
+  async listRecheckablePayments() {
+    const since = new Date(Date.now() - FAPSHI_LINK_MS).toISOString()
+    return must(await this.db.from('payments').select('*').in('status', ['failed', 'expired']).gt('created_at', since)
+      .order('created_at', { ascending: false }).limit(200)).map(toPayment).filter((p) => canStillBePaid(p))
   }
   async recordPaymentEvent(e: { provider: string; providerEventId: string; paymentId: string | null; signatureValid: boolean; payload: unknown }) {
     const { error } = await this.db.from('payment_events').insert({

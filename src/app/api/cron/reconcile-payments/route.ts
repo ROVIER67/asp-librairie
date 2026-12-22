@@ -9,7 +9,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   }
   const repo = await getRepo()
-  const stale = await repo.listStalePendingPayments(5 * 60_000)
+  const stale = [...await repo.listStalePendingPayments(5 * 60_000), ...await repo.listRecheckablePayments()]
   const summary: Record<string, number> = {}
   for (const p of stale) {
     const { payment } = await refreshPayment(p)

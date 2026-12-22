@@ -109,6 +109,8 @@ export interface Repo {
   findPaymentByProviderTx(provider: string, providerTxId: string): Promise<Payment | null>
   updatePayment(id: string, patch: Partial<Pick<Payment, 'providerTxId' | 'status' | 'failureReason'>>): Promise<Payment>
   listStalePendingPayments(olderThanMs: number): Promise<Payment[]>
+  /** Paiements échoués ou expirés que l'élève peut encore régler sur la page Fapshi. */
+  listRecheckablePayments(): Promise<Payment[]>
   /** Enregistre un webhook. Renvoie false si l'événement a déjà été reçu (rejeu). */
   recordPaymentEvent(e: { provider: string; providerEventId: string; paymentId: string | null; signatureValid: boolean; payload: unknown }): Promise<boolean>
   /** Idempotent : un paiement n'active jamais deux passes. */
