@@ -86,7 +86,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
       <h2>5. Paiement</h2>
       <p>
-        Le paiement se fait par Orange Money ou MTN Mobile Money, via le prestataire de paiement agréé Fapshi.
+        Le paiement se fait par Orange Money ou MTN Mobile Money, via le prestataire de paiement agréé Fapshi. Si ce paiement ne passe pas, l’élève peut choisir « Payer autrement » et payer via la plateforme Chariow.
         L’élève (ou son parent) valide la demande sur son téléphone avec son code secret Mobile Money.
         {' '}{info.publisher} ne reçoit ni ne conserve jamais ce code secret. Les éventuels frais de l’opérateur
         sont ceux de l’opérateur.

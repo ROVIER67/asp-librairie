@@ -42,7 +42,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <h2>4. Qui peut y accéder</h2>
       <ul>
         <li>L’équipe de {info.publisher} chargée du service et du support, uniquement pour ces finalités.</li>
-        <li>Nos prestataires techniques, uniquement pour faire fonctionner le service : Railway (hébergement du site, serveurs aux Pays-Bas), Supabase (base de données et comptes, serveurs au Royaume-Uni) et Fapshi (paiement Mobile Money, qui reçoit le numéro payeur et le montant).</li>
+        <li>Nos prestataires techniques, uniquement pour faire fonctionner le service : Railway (hébergement du site, serveurs aux Pays-Bas), Supabase (base de données et comptes, serveurs au Royaume-Uni) Fapshi (paiement Mobile Money, qui reçoit le numéro payeur et le montant) et Chariow (seulement si tu choisis « Payer autrement » ; reçoit aussi le numéro payeur et le montant).</li>
         <li>Les autorités, si la loi nous y oblige.</li>
       </ul>
       <p>

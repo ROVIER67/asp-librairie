@@ -4,6 +4,7 @@ import { getCurrentUser } from '@/lib/auth/session'
 import { fmt, pick } from '@/lib/i18n'
 import { resolveLocale } from '@/lib/page'
 import { formatDate, formatPassEnd, formatXaf } from '@/lib/format'
+import { chariowReady } from '@/lib/payments/chariow'
 import { PaymentFlow } from '@/components/PaymentFlow'
 
 export const metadata = { title: 'Abonnement' }
@@ -16,11 +17,12 @@ export default async function PricingPage({ params, searchParams }: {
   const { raison, paiement, serie } = await searchParams
   const user = await getCurrentUser()
   const repo = await getRepo()
-  const [plans, passes, profile, tracks] = await Promise.all([
+  const [plans, passes, profile, tracks, alternative] = await Promise.all([
     repo.listPlans(),
     user ? repo.getActivePasses(user.id) : Promise.resolve([]),
     user ? repo.getProfile(user.id) : Promise.resolve(null),
     repo.listTracks(),
+    chariowReady(),
   ])
   const trackById = new Map(tracks.map((tr) => [tr.id, tr]))
   const lastEnd = passes.map((p) => p.endsAt).sort().at(-1)
@@ -60,6 +62,7 @@ export default async function PricingPage({ params, searchParams }: {
             defaultPhone={profile?.phone?.replace('+237', '') ?? ''}
             isLoggedIn={!!user}
             isMock={(process.env.PAYMENT_PROVIDER ?? 'mock') === 'mock'}
+            hasAlternative={alternative}
             planLabels={planLabels}
             resumePaymentId={user && paiement && /^[0-9a-f-]{36}$/i.test(paiement) ? paiement : undefined}
           />

@@ -6,11 +6,12 @@ import { getRepo } from '../data/repo'
 import { mockProvider } from './mock'
 import { notchpayProvider } from './notchpay'
 import { fapshiProvider } from './fapshi'
+import { chariowProvider } from './chariow'
 import type { PaymentProvider } from './provider'
 import { canStillBePaid } from './recheck'
 import type { Operator, Payment, Plan, UserPass } from '../types'
 
-const providers: Record<string, PaymentProvider> = { mock: mockProvider, notchpay: notchpayProvider, fapshi: fapshiProvider }
+const providers: Record<string, PaymentProvider> = { mock: mockProvider, notchpay: notchpayProvider, fapshi: fapshiProvider, chariow: chariowProvider }
 
 export function getProvider(name = process.env.PAYMENT_PROVIDER ?? 'mock'): PaymentProvider {
   const p = providers[name]
@@ -22,7 +23,7 @@ export function getProvider(name = process.env.PAYMENT_PROVIDER ?? 'mock'): Paym
 export const PAYMENT_TTL_MS = 30 * 60_000
 
 export async function startPayment(input: {
-  userId: string; plan: Plan; phone: string; operator: Operator; idempotencyKey: string; locale?: string
+  userId: string; plan: Plan; phone: string; operator: Operator; idempotencyKey: string; locale?: string; provider?: string
 }): Promise<{ payment: Payment; checkoutUrl?: string }> {
   const repo = await getRepo()
 
@@ -33,7 +34,7 @@ export async function startPayment(input: {
     return { payment: existing }
   }
 
-  const provider = getProvider()
+  const provider = getProvider(input.provider)
   const payment = await repo.createPayment({
     userId: input.userId, planId: input.plan.id, amountXaf: input.plan.priceXaf, provider: provider.name,
     operator: input.operator, payerPhone: input.phone, idempotencyKey: input.idempotencyKey,

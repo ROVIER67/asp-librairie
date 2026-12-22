@@ -29,13 +29,15 @@ function guess(d: string): 'mtn' | 'orange' | null {
 }
 
 export function PaymentFlow({
-  plans, defaultPlanId, defaultPhone, isLoggedIn, isMock, planLabels, resumePaymentId,
+  plans, defaultPlanId, defaultPhone, isLoggedIn, isMock, hasAlternative, planLabels, resumePaymentId,
 }: {
   plans: Plan[]
   defaultPlanId: string
   defaultPhone: string
   isLoggedIn: boolean
   isMock: boolean
+  /** Affiche « Payer autrement » (Chariow) sous le bouton principal. */
+  hasAlternative: boolean
   /** Libellés prêts à afficher (prix, durée) calculés côté serveur. */
   planLabels: Record<string, { price: string; duration: string; name: string; series?: string }>
   /** Retour de la page de paiement Fapshi (?paiement=id) : on reprend l'attente. */
@@ -49,6 +51,7 @@ export function PaymentFlow({
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const idempotencyKey = useRef<string>('')
+  const lastVia = useRef('')
   const accountReady = useRef(false)
   const router = useRouter()
   // Compte créé au moment du paiement : on met à jour l'en-tête une fois le pass activé
@@ -65,6 +68,9 @@ export function PaymentFlow({
 
   async function pay(e: React.FormEvent) {
     e.preventDefault()
+    // Le bouton cliqué dit quel moyen utiliser ; un autre moyen = un autre paiement
+    const via = ((e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null)?.value || ''
+    if (via !== lastVia.current) { lastVia.current = via; idempotencyKey.current = '' }
     if (!planId) return setError(t.pricing.chooseSeriesPlaceholder)
     const n = normalize(phone)
     if (!n) return setError(t.pricing.invalidPhone)
@@ -93,7 +99,7 @@ export function PaymentFlow({
       const res = await fetch('/api/payments', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ planId, phone: n, operator, idempotencyKey: idempotencyKey.current, locale }),
+        body: JSON.stringify({ planId, phone: n, operator, idempotencyKey: idempotencyKey.current, locale, via }),
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error)
@@ -175,6 +181,7 @@ export function PaymentFlow({
       <div className="card text-center" aria-live="polite">
         <p className="text-5xl">⚠️</p>
         <p className="mt-3 font-semibold">{phase.kind === 'failed' ? fmt(t.pricing.failed, { reason: phase.reason }) : t.pricing.expired}</p>
+        {hasAlternative && <p className="mt-2 text-sm text-slate-600">{t.pricing.otherWayHint}</p>}
         <button className="btn-primary mt-5" onClick={reset}>{t.common.retry}</button>
       </div>
     )
@@ -242,6 +249,12 @@ export function PaymentFlow({
         </label>
         {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
         <button className="btn-primary w-full text-lg" disabled={busy}>{busy ? '…' : fmt(t.pricing.pay, { price: label?.price ?? '' })}</button>
+        {hasAlternative && (
+          <div className="space-y-1 text-center">
+            <p className="text-sm text-slate-600">{t.pricing.otherWayQuestion}</p>
+            <button className="w-full rounded-xl border-2 border-brand-600 px-3 py-3 font-semibold text-brand-700" value="chariow" disabled={busy}>{t.pricing.otherWay}</button>
+          </div>
+        )}
         <LegalConsent kind="pay" />
         <p className="text-center text-xs text-slate-500">🔒 {t.pricing.secure}</p>
       </div>
