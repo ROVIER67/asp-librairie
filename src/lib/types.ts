@@ -256,6 +256,18 @@ export interface AdminUserRow {
   passEndsAt: string | null
   lastSeenAt: string | null
 }
+/** Une visite : les pages ouvertes à la suite par un même navigateur. */
+export interface AdminVisitRow {
+  visitorId: string
+  startedAt: string
+  endedAt: string
+  pages: number
+  referrer: string | null
+  /** Pages différentes, dans l'ordre d'ouverture */
+  paths: string[]
+  fullName: string | null
+  phone: string | null
+}
 export interface AdminPaymentRow {
   id: string
   createdAt: string

@@ -9,8 +9,9 @@ import { computePassWindow, type AttemptCompletion, type NewAttempt, type NewPay
 import type { Candidate, QuestionHistory } from '../progression'
 import { planReviewUpsert, reviewerKey } from '../sujets/review-plan'
 import type {
-  GiftedPassRow, AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan, Profile,
+  GiftedPassRow, AdminOverview, AdminPaymentRow, AdminUserRow, AdminVisitRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan, Profile,
   Subject, SubjectScore, SujetAttempt, SujetReview, SujetReviewInput, SujetReviewStatus, PasswordReset, Track, TrackSubject, UserDevice, UserPass, UserSession, SequenceCopy, SignupLead } from '../types'
+import { regrouperVisites } from '../visites'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = Record<string, any>
@@ -466,6 +467,15 @@ export class SupabaseRepo implements Repo {
   async isAdminDevice(visitorId: string) {
     const r = must(await this.db.from('admin_devices').select('visitor_id').eq('visitor_id', visitorId).maybeSingle<Row>())
     return !!r
+  }
+  async listAdminVisits(limit: number): Promise<AdminVisitRow[]> {
+    // 1 000 pages vues au plus (limite de l'API), soit largement plus de 100 visites
+    const rows = must(await this.db.from('site_visits').select('visitor_id, user_id, path, referrer, created_at').order('created_at', { ascending: false }).limit(1000)) as Row[]
+    const visites = regrouperVisites(rows.map((r) => ({ visitorId: r.visitor_id, userId: r.user_id, path: r.path, referrer: r.referrer, createdAt: r.created_at }))).slice(0, limit)
+    const ids = [...new Set(visites.flatMap((v) => (v.userId ? [v.userId] : [])))]
+    const profiles = ids.length ? must(await this.db.from('profiles').select('id, full_name, phone').in('id', ids)) as Row[] : []
+    const byId = new Map(profiles.map((p) => [p.id as string, p]))
+    return visites.map(({ userId, ...v }) => ({ ...v, fullName: byId.get(userId ?? '')?.full_name ?? null, phone: byId.get(userId ?? '')?.phone ?? null }))
   }
   async getAdminOverview(): Promise<AdminOverview> {
     return must<AdminOverview>(await this.db.rpc('admin_overview'))

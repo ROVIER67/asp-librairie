@@ -26,7 +26,8 @@ export async function POST(req: Request) {
     if (typeof body.referrer === 'string' && body.referrer) {
       try { referrer = new URL(body.referrer).hostname.slice(0, 100) } catch { /* ignoré */ }
     }
-    if (referrer && referrer === new URL(req.url).hostname) referrer = null
+    // Derrière Railway, l'adresse publique est dans l'en-tête Host
+    if (referrer && [new URL(req.url).hostname, req.headers.get('x-forwarded-host') ?? req.headers.get('host')?.split(':')[0]].includes(referrer)) referrer = null
 
     const user = await getCurrentUser()
     await repo.recordVisit({ visitorId, userId: user?.id ?? null, path, referrer })

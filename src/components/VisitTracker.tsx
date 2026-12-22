@@ -28,6 +28,9 @@ export function VisitTracker() {
   const pathname = usePathname()
   useEffect(() => {
     if (navigator.webdriver) return
+    // Page admin : signalée tout de suite, pour que cet appareil soit retenu
+    // comme celui de l'administrateur (le serveur ne la compte jamais).
+    if (/^\/(fr|en)\/admin/.test(pathname)) envoyer(pathname)
     if (humain) { envoyer(pathname); return }
     const surGeste = () => {
       humain = true

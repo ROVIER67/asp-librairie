@@ -7,6 +7,9 @@ import { AdminLockButton, AdminUnlockForm } from '@/components/AdminLock'
 import { getRepo } from '@/lib/data/repo'
 import { formatDateTime, formatXaf } from '@/lib/format'
 import type { AdminPeriodStats } from '@/lib/types'
+import { messageWhatsApp, type SituationEleve } from '@/lib/relance'
+import { nomOrigine, nomPage } from '@/lib/visites'
+import { VisitMineButton } from '@/components/AdminVisitMine'
 import { ResetCodeButton } from '@/components/AdminResetCode'
 import { CancelGiftButton, GiftPassButton, type GiftPlan } from '@/components/AdminGiftPass'
 
@@ -15,6 +18,16 @@ export const metadata = { title: 'Administration', robots: { index: false, follo
 
 const xaf = (n: number) => formatXaf(n, 'fr')
 const dt = (iso: string | null) => (iso ? formatDateTime(iso, 'fr') : '—')
+const SITE = (process.env.APP_URL ?? 'https://examens.asp-editions-africa.com').replace(/\/$/, '')
+/** « lun. 21 déc. 2026 à 20:06 », heure du Cameroun */
+const dateVisite = (iso: string) => {
+  const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('fr-FR', { ...o, timeZone: 'Africa/Douala' }).format(new Date(iso))
+  return `${f({ weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })} à ${f({ hour: '2-digit', minute: '2-digit' })}`
+}
+const duree = (debut: string, fin: string) => {
+  const min = Math.round((new Date(fin).getTime() - new Date(debut).getTime()) / 60_000)
+  return min < 1 ? 'moins de 1 min' : `${min} min`
+}
 const nf = new Intl.NumberFormat('fr-FR')
 
 const PERIODS: { key: 'today' | 'd7' | 'd30' | 'total'; label: string }[] = [
@@ -32,15 +45,15 @@ const STATUS: Record<string, { label: string; cls: string }> = {
   refunded: { label: 'Remboursé', cls: 'bg-slate-100 text-slate-600' },
 }
 
-function Phone({ phone, name }: { phone: string | null; name?: string | null }) {
+function Phone({ phone, name, situation }: { phone: string | null; name?: string | null; situation: SituationEleve }) {
   if (!phone) return <span>—</span>
   const digits = phone.replace(/\D/g, '')
-  const hello = `Bonjour${name ? ` ${name}` : ''}, c'est l'équipe de Réussis ton examen Max. `
+  const texte = messageWhatsApp(name, situation, SITE)
   return (
     <span className="flex flex-wrap items-center gap-2 whitespace-nowrap">
       <a href={`tel:${phone}`} className="font-medium text-brand-700">{phone}</a>
-      <a href={`https://wa.me/${digits}?text=${encodeURIComponent(hello)}`} target="_blank" rel="noreferrer"
-        className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-semibold text-white" title="Ouvrir la discussion WhatsApp (rien n'est envoyé automatiquement)">💬 WhatsApp</a>
+      <a href={`https://wa.me/${digits}?text=${encodeURIComponent(texte)}`} target="_blank" rel="noreferrer"
+        className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-semibold text-white" title={`Message prêt dans WhatsApp (rien n'est envoyé automatiquement) :\n\n${texte}`}>💬 WhatsApp</a>
     </span>
   )
 }
@@ -76,18 +89,33 @@ export default async function AdminPage({ params, searchParams }: {
   const paidOnly = payants === '1'
 
   const repo = await getRepo()
-  const [overview, users, payments, gifted, plans, leads] = await Promise.all([
+  const [overview, users, payments, giftedAll, plans, leads, visits, tracks, allUsers] = await Promise.all([
     repo.getAdminOverview(),
     repo.listAdminUsers({ search: q.trim(), paidOnly, limit: 500 }),
     repo.listAdminPayments(100),
     repo.listGiftedPasses(200),
     repo.listPlans(),
     repo.listSignupLeads(200),
+    repo.listAdminVisits(100),
+    repo.listTracks(),
+    repo.listAdminUsers({ limit: 2000 }), // sans filtre : pour choisir le bon message WhatsApp
   ])
   const giftPlans: GiftPlan[] = plans.sort((a, b) => a.position - b.position).map((p) => ({
     id: p.id, name: p.nameFr, duration: p.fixedEndDate ? `jusqu’au ${new Date(`${p.fixedEndDate}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}` : `${p.durationDays} jours`,
   }))
   const nowMs = Date.now()
+  const gifted = giftedAll.filter((g) => g.userId !== admin.id)
+  const series = new Map(tracks.map((t) => [t.slug, t.nameFr]))
+  const parNumero = new Map(allUsers.map((u) => [u.phone, u]))
+  const prixPass = plans[0]?.priceXaf ?? null
+  /** Où en est l'élève : décide du message WhatsApp préparé. */
+  const situationDe = (phone: string | null, payment?: (typeof payments)[number]): SituationEleve => {
+    const u = parNumero.get(phone)
+    if (u?.passEndsAt) return { type: 'client' }
+    const rate = payment?.status === 'success' ? undefined : payment ?? payments.find((p) => p.phone === phone && p.status !== 'success' && p.status !== 'refunded')
+    if (rate) return { type: 'paiement', date: rate.createdAt, passe: rate.planName, montant: rate.amountXaf }
+    return u && !u.paymentsCount ? { type: 'sans_pass', date: u.createdAt, prix: prixPass } : { type: 'client' }
+  }
   const giftedActive = gifted.filter((g) => g.status === 'active' && new Date(g.endsAt).getTime() > nowMs)
   const totalSold = overview.plans.reduce((a, p) => a + p.count, 0)
   const totalRevenue = overview.plans.reduce((a, p) => a + p.revenue, 0)
@@ -97,7 +125,7 @@ export default async function AdminPage({ params, searchParams }: {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold sm:text-3xl">Administration</h1>
-          <p className="text-sm text-slate-500">Heures du Cameroun · vos propres visites ne sont pas comptées</p>
+          <p className="text-sm text-slate-500">Heures du Cameroun · votre compte et vos appareils ne sont pas comptés</p>
         </div>
         <div className="flex gap-2">
           <Link href={`/${locale}/admin`} className="btn-ghost text-sm">↻ Actualiser</Link>
@@ -108,6 +136,37 @@ export default async function AdminPage({ params, searchParams }: {
       {/* Chiffres clés */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {PERIODS.map((p) => <PeriodCard key={p.key} label={p.label} s={overview.periods[p.key]} />)}
+      </section>
+
+      {/* Visites, une par une */}
+      <section className="card" id="visites">
+        <h2 className="text-lg font-bold">Dernières visites <span className="text-sm font-normal text-slate-500">({nf.format(visits.length)}{visits.length === 100 ? '+' : ''})</span></h2>
+        <p className="text-sm text-slate-500">
+          Une ligne par visite. Le numéro s’affiche seulement si la personne a créé un compte. Si vous reconnaissez une de vos visites, appuyez sur « C’est moi » et cet appareil ne sera plus compté.
+        </p>
+        <div className="mt-3 max-h-[32rem] overflow-auto">
+          <table className="w-full [&_td]:pr-4 [&_th]:pr-4 min-w-[860px] text-sm">
+            <thead className="text-left text-slate-500">
+              <tr><th className="py-2">Date et heure</th><th className="py-2">Durée</th><th className="py-2">Visiteur</th><th className="py-2">Venu de</th><th className="py-2">Pages ouvertes</th><th className="py-2" /></tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {visits.map((v) => {
+                const noms = [...new Set(v.paths.map((p) => nomPage(p, series)))]
+                return (
+                  <tr key={`${v.visitorId}-${v.startedAt}`}>
+                    <td className="py-2 whitespace-nowrap font-medium">{dateVisite(v.startedAt)}</td>
+                    <td className="py-2 whitespace-nowrap">{duree(v.startedAt, v.endedAt)}</td>
+                    <td className="py-2">{v.phone ? <Phone phone={v.phone} name={v.fullName} situation={situationDe(v.phone)} /> : <span className="text-slate-500">Sans compte</span>}</td>
+                    <td className="py-2">{nomOrigine(v.referrer)}</td>
+                    <td className="py-2 text-slate-600">{noms.slice(0, 5).join(' › ')}{noms.length > 5 && ` et ${noms.length - 5} autres`} <span className="whitespace-nowrap text-slate-400">({v.pages} {v.pages > 1 ? 'pages' : 'page'})</span></td>
+                    <td className="py-2"><VisitMineButton visitorId={v.visitorId} when={dateVisite(v.startedAt)} /></td>
+                  </tr>
+                )
+              })}
+              {visits.length === 0 && <tr><td colSpan={6} className="py-6 text-center text-slate-500">Aucune visite pour l’instant.</td></tr>}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       {/* Bloc « Épreuves complètes » (export Excel, relectures) masqué à la
@@ -166,7 +225,7 @@ export default async function AdminPage({ params, searchParams }: {
               {users.map((u) => (
                 <tr key={u.id} className={u.paymentsCount ? 'bg-emerald-50/40' : ''}>
                   <td className="py-2 font-medium">{u.fullName ?? '—'}</td>
-                  <td className="py-2"><Phone phone={u.phone} name={u.fullName} /></td>
+                  <td className="py-2"><Phone phone={u.phone} name={u.fullName} situation={situationDe(u.phone)} /></td>
                   <td className="py-2 whitespace-nowrap">{dt(u.createdAt)}</td>
                   <td className="py-2">{u.plans ?? <span className="text-slate-400">Aucun (gratuit)</span>}</td>
                   <td className="py-2 text-right font-bold">{u.paidTotal ? xaf(u.paidTotal) : '—'}</td>
@@ -201,7 +260,7 @@ export default async function AdminPage({ params, searchParams }: {
                 {leads.map((l) => (
                   <tr key={l.phone}>
                     <td className="py-2">{l.fullName ?? '—'}</td>
-                    <td className="py-2"><Phone phone={l.phone} name={l.fullName} /></td>
+                    <td className="py-2"><Phone phone={l.phone} name={l.fullName} situation={{ type: 'inscription', date: l.updatedAt }} /></td>
                     <td className="py-2 whitespace-nowrap">{dt(l.createdAt)}</td>
                     <td className="py-2 whitespace-nowrap text-slate-500">{dt(l.updatedAt)}</td>
                   </tr>
@@ -231,7 +290,7 @@ export default async function AdminPage({ params, searchParams }: {
                     <tr key={g.id}>
                       <td className="py-2 whitespace-nowrap">{dt(g.createdAt)}</td>
                       <td className="py-2">{g.fullName ?? '—'}</td>
-                      <td className="py-2"><Phone phone={g.phone} name={g.fullName} /></td>
+                      <td className="py-2"><Phone phone={g.phone} name={g.fullName} situation={situationDe(g.phone)} /></td>
                       <td className="py-2">{g.planName}</td>
                       <td className="py-2 whitespace-nowrap">{dt(g.endsAt)}</td>
                       <td className="py-2 text-slate-600">{g.note ?? '—'}</td>
@@ -264,7 +323,7 @@ export default async function AdminPage({ params, searchParams }: {
                   <tr key={p.id}>
                     <td className="py-2 whitespace-nowrap">{dt(p.confirmedAt ?? p.createdAt)}</td>
                     <td className="py-2">{p.fullName ?? '—'}</td>
-                    <td className="py-2"><Phone phone={p.phone ?? p.payerPhone} name={p.fullName} /></td>
+                    <td className="py-2"><Phone phone={p.phone ?? p.payerPhone} name={p.fullName} situation={situationDe(p.phone, p)} /></td>
                     <td className="py-2">{p.planName}</td>
                     <td className="py-2 text-right font-bold">{xaf(p.amountXaf)}</td>
                     <td className="py-2"><span className={`chip ${s.cls}`}>{s.label}</span></td>

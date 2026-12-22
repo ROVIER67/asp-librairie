@@ -6,7 +6,7 @@
 import 'server-only'
 import type { Candidate, QuestionHistory } from '../progression'
 import type {
-  AdminOverview, AdminPaymentRow, AdminUserRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan,
+  AdminOverview, AdminPaymentRow, AdminUserRow, AdminVisitRow, Attempt, AttemptAnswer, Chapter, ChapterStat, ExamPaper, FullQuestion, Payment, Plan,
   Profile, Subject, SubjectScore, SujetAttempt, Track, TrackSubject, UserDevice, UserPass, UserSession, SujetReview, SujetReviewInput, SujetReviewStatus,
   PasswordReset, GiftedPassRow, SequenceCopy, SignupLead,
 } from '../types'
@@ -146,6 +146,8 @@ export interface Repo {
   /** Retient un appareil de l'administrateur et efface ses visites déjà comptées. */
   markAdminDevice(visitorId: string): Promise<void>
   isAdminDevice(visitorId: string): Promise<boolean>
+  /** Dernières visites, la plus récente d'abord. */
+  listAdminVisits(limit: number): Promise<AdminVisitRow[]>
   getAdminOverview(): Promise<AdminOverview>
   listAdminUsers(opts: { search?: string; paidOnly?: boolean; limit?: number }): Promise<AdminUserRow[]>
   listAdminPayments(limit: number): Promise<AdminPaymentRow[]>
