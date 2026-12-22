@@ -9,6 +9,9 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const API = "https://api.chariow.com/v1";
 const PRIX = 2500;
+// Chariow affiche un prix promo de 2499 FCFA : un écart de quelques francs vaut le prix plein.
+const MINIMUM = 2490;
+const bonPrix = (v: unknown) => Number(v) >= MINIMUM && Number(v) <= PRIX;
 // Sans accents ni majuscules, pour tolérer une petite différence de saisie.
 const estLePass = (nom: unknown) => /reussi.*examen/.test(String(nom ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase());
 const RETOUR = "https://examens.asp-editions-africa.com/";
@@ -30,7 +33,7 @@ async function trouverProduit(): Promise<string | null> {
   if (produit && Date.now() - produit.vu < 10 * 60_000) return produit.id;
   const r = await chariow("/products?per_page=100");
   // deno-lint-ignore no-explicit-any
-  const p = (r?.data ?? []).find((x: any) => estLePass(x?.name) && x?.status === "published" && Number(x?.pricing?.current_price?.value) === PRIX);
+  const p = (r?.data ?? []).find((x: any) => estLePass(x?.name) && x?.status === "published" && bonPrix(x?.pricing?.current_price?.value));
   if (!p) console.warn("produit introuvable", JSON.stringify((r?.data ?? []).map((x: any) => [x?.name, x?.status, x?.type, x?.pricing])).slice(0, 3000));
   produit = p ? { id: String(p.id), vu: Date.now() } : null;
   return produit?.id ?? null;
@@ -77,7 +80,7 @@ Deno.serve(async (req) => {
       const v = r?.data ?? r;
       return json({
         statut: String(v?.status ?? "").toLowerCase(),
-        montant: v?.amount?.value ?? null,
+        montant: bonPrix(v?.amount?.value) ? PRIX : (v?.amount?.value ?? null),
         bon_produit: estLePass(v?.product?.name),
       });
     }
