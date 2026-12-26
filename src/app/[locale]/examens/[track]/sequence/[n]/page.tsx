@@ -8,7 +8,22 @@ import { passCoversTrack } from '@/lib/access'
 import { fmt, pick } from '@/lib/i18n'
 import { resolveLocale } from '@/lib/page'
 import { matieresForSequence, sequenceListForTrack } from '@/lib/sequences'
+import { shortExam } from '@/lib/seo'
+import type { Metadata } from 'next'
 import { SequenceCorrection } from '@/components/SequenceCorrection'
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; track: string; n: string }> }): Promise<Metadata> {
+  const { locale, t } = await resolveLocale(params)
+  const { track: slug, n } = await params
+  const track = await (await getRepo()).getTrackBySlug(slug)
+  const matieres = track ? matieresForSequence(track.slug, Number(n)) : []
+  if (!track || !matieres.length) return {}
+  const exam = shortExam(pick(locale, track.nameFr, track.nameEn))
+  return {
+    title: fmt(t.seo.sequenceTitle, { exam, n }),
+    description: fmt(t.seo.sequenceDescription, { exam, n, m: matieres.reduce((a, g) => a + g.items.length, 0), subjects: matieres.map((g) => g.matiere).join(', ') }),
+  }
+}
 
 export default async function SequencePage({ params }: { params: Promise<{ locale: string; track: string; n: string }> }) {
   const { locale, t } = await resolveLocale(params)

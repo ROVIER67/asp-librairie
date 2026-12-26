@@ -13,6 +13,24 @@ import { SujetStartButton } from '@/components/SujetStartButton'
 import { listSujetsForTrack, sujetSummary } from '@/lib/sujets'
 import { sequenceListForTrack } from '@/lib/sequences'
 import { officielsForTrack } from '@/lib/officiels'
+import { sessionRange, shortExam } from '@/lib/seo'
+import type { Metadata } from 'next'
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; track: string }> }): Promise<Metadata> {
+  const { locale, t } = await resolveLocale(params)
+  const track = await (await getRepo()).getTrackBySlug((await params).track)
+  if (!track) return {}
+  const exam = shortExam(pick(locale, track.nameFr, track.nameEn))
+  const officiels = officielsForTrack(track.slug).flatMap((g) => g.items)
+  const sequences = sequenceListForTrack(track.slug).reduce((n, s) => n + s.count, 0)
+  if (!officiels.length && !sequences) return { title: exam }
+  return officiels.length
+    ? {
+        title: fmt(t.seo.trackTitle, { exam }),
+        description: fmt(t.seo.trackDescription, { exam, n: officiels.length, years: sessionRange(officiels.map((o) => o.session), t.seo.to), m: sequences }),
+      }
+    : { title: fmt(t.seo.trackTitleSequences, { exam }), description: fmt(t.seo.trackDescriptionSequences, { exam, m: sequences }) }
+}
 
 export default async function TrackPage({ params }: { params: Promise<{ locale: string; track: string }> }) {
   const { locale, t } = await resolveLocale(params)
