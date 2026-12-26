@@ -324,6 +324,8 @@ export const fr = {
     subjectDescription: '{n} sujets officiels de {subject} donnés au {exam} au Cameroun, de {years}, classés par session.',
   },
   officiels: {
+    sujetGratuit: 'Sujet gratuit',
+    corrigeDansPass: 'Corrigé avec le Pass',
     section: 'Sujets officiels d’examen avec corrigés',
     card: '{n} sujets officiels du {exam}, de {from} à {to}',
     open: 'Voir les sujets officiels',

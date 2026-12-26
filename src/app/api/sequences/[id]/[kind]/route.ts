@@ -1,6 +1,7 @@
 // GET  /api/sequences/<id>/<sujet|correction> : ouvre le PDF d'une épreuve de séquence.
 //      Sujet et corrigé demandent un Pass (décision de Rovier, 10 déc. 2026) ; le corrigé demande
-//      en plus la copie de l'élève déjà envoyée.
+//      en plus la copie de l'élève déjà envoyée. Exception : le SUJET d'un examen officiel est
+//      gratuit et sans compte (c'est ce que les élèves cherchent sur Google) ; son corrigé reste payant.
 // POST /api/sequences/<id>/note {score20} : note que l'élève se donne après lecture du corrigé.
 // POST /api/sequences/<id>/copie : l'élève envoie les photos de sa copie (1 à 4, compressées
 //      dans le navigateur). Personne ne les corrige : c'est pour qu'il essaie avant de voir le corrigé.
@@ -11,6 +12,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { passCoversTrack } from '@/lib/access'
 import { getSequence, sequenceFile, SEQUENCE_DIR, COPY_BUCKET, MAX_COPY_FILES, MAX_COPY_BYTES } from '@/lib/sequences'
+import { getOfficiel } from '@/lib/officiels'
 import { supabaseAdmin } from '@/lib/data/supabase-repo'
 import type { SequenceEpreuve } from '@/lib/sequences'
 import type { SessionUser } from '@/lib/auth/session'
@@ -22,13 +24,15 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const origin = new URL(req.url)
   const base = (process.env.APP_URL ?? origin.origin).replace(/\/$/, '')
 
-  const user = await getCurrentUser()
-  if (!user) return NextResponse.redirect(new URL(`/fr/connexion?next=${encodeURIComponent(origin.searchParams.get('retour') ?? '/fr/examens')}`, base))
-  if (!(await hasPassFor(user, ep))) return NextResponse.redirect(new URL(`/fr/abonnement?raison=correction_requires_pass&serie=${ep.tracks[0]}`, base))
-  if (kind === 'correction') {
-    const repo = await getRepo()
-    if (!(await repo.listSequenceCopies(user.id)).some((c) => c.sequenceId === ep.id)) {
-      return NextResponse.redirect(new URL(`${origin.searchParams.get('retour') ?? '/fr/examens'}#copie-${ep.id}`, base))
+  if (!(kind === 'sujet' && getOfficiel(id))) {
+    const user = await getCurrentUser()
+    if (!user) return NextResponse.redirect(new URL(`/fr/connexion?next=${encodeURIComponent(origin.searchParams.get('retour') ?? '/fr/examens')}`, base))
+    if (!(await hasPassFor(user, ep))) return NextResponse.redirect(new URL(`/fr/abonnement?raison=correction_requires_pass&serie=${ep.tracks[0]}`, base))
+    if (kind === 'correction') {
+      const repo = await getRepo()
+      if (!(await repo.listSequenceCopies(user.id)).some((c) => c.sequenceId === ep.id)) {
+        return NextResponse.redirect(new URL(`${origin.searchParams.get('retour') ?? '/fr/examens'}#copie-${ep.id}`, base))
+      }
     }
   }
 

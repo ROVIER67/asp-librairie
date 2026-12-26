@@ -325,6 +325,8 @@ export const en: Dict = {
     subjectDescription: '{n} official {subject} papers set at the {exam} in Cameroon, {years}, by session.',
   },
   officiels: {
+    sujetGratuit: 'Free paper',
+    corrigeDansPass: 'Answers with the Pass',
     section: 'Official exam papers with answers',
     card: '{n} official {exam} papers, from {from} to {to}',
     open: 'See the official papers',

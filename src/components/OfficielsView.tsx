@@ -1,5 +1,5 @@
 // Sujets officiels d'un examen (BEPC, Probatoire, Bac), par matière et par session, avec corrigés.
-// Mêmes règles que les épreuves de séquence : Pass de la série, photo de la copie avant le corrigé.
+// Le sujet est gratuit. Le corrigé demande le Pass de la série et la photo de la copie.
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getRepo } from '@/lib/data/repo'
@@ -82,9 +82,11 @@ export async function OfficielsView({ locale: rawLocale, track: slug, matiere }:
                       {ep.corrige !== 'aucun' && <SequenceCorrection id={ep.id} returnTo={here}
                         sent={myCopies.some((c) => c.sequenceId === ep.id)}
                         score={myCopies.find((c) => c.sequenceId === ep.id)?.selfScore20 ?? null} />}
-                    </>) : (
-                      <Link href={`/${locale}/abonnement?raison=correction_requires_pass&serie=${track.slug}`} className="text-xs font-semibold text-slate-500">🔒 {t.sequences.locked}</Link>
-                    )}
+                    </>) : (<>
+                      {/* Le sujet officiel est gratuit ; seul le corrigé demande le Pass. */}
+                      <a href={`/api/sequences/${ep.id}/sujet`} target="_blank" rel="noopener" className="font-semibold text-brand-700">📄 {t.officiels.sujetGratuit}</a>
+                      {ep.corrige !== 'aucun' && <Link href={`/${locale}/abonnement?raison=correction_requires_pass&serie=${track.slug}`} className="text-xs font-semibold text-slate-500">🔒 {t.officiels.corrigeDansPass}</Link>}
+                    </>)}
                   </span>
                 </li>
               ))}
