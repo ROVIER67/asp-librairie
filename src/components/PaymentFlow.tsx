@@ -36,7 +36,7 @@ export function PaymentFlow({
   defaultPhone: string
   isLoggedIn: boolean
   isMock: boolean
-  /** Affiche « Payer autrement » (Chariow) sous le bouton principal. */
+  /** Chariow disponible : bouton principal = Chariow, « Payer autrement » = Fapshi (Fapshi refuse les paiements depuis le 20 déc. 2026). */
   hasAlternative: boolean
   /** Libellés prêts à afficher (prix, durée) calculés côté serveur. */
   planLabels: Record<string, { price: string; duration: string; name: string; series?: string }>
@@ -105,7 +105,7 @@ export function PaymentFlow({
       if (!res.ok) throw new Error(data.error)
       if (data.status === 'failed') setPhase({ kind: 'failed', reason: data.failureReason ?? '' })
       else if (data.checkoutUrl) {
-        // Page de paiement sécurisée de l'agrégateur (Fapshi) ; retour sur ?paiement=id
+        // Page de paiement sécurisée de l'agrégateur (Chariow ou Fapshi) ; retour sur ?paiement=id
         setPhase({ kind: 'redirecting' })
         window.location.assign(data.checkoutUrl)
       } else setPhase({ kind: 'waiting', paymentId: data.id })
@@ -248,11 +248,11 @@ export function PaymentFlow({
           </div>
         </label>
         {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
-        <button className="btn-primary w-full text-lg" disabled={busy}>{busy ? '…' : fmt(t.pricing.pay, { price: label?.price ?? '' })}</button>
+        <button className="btn-primary w-full text-lg" value={hasAlternative ? 'chariow' : ''} disabled={busy}>{busy ? '…' : fmt(t.pricing.pay, { price: label?.price ?? '' })}</button>
         {hasAlternative && (
           <div className="space-y-1 text-center">
             <p className="text-sm text-slate-600">{t.pricing.otherWayQuestion}</p>
-            <button className="w-full rounded-xl border-2 border-brand-600 px-3 py-3 font-semibold text-brand-700" value="chariow" disabled={busy}>{t.pricing.otherWay}</button>
+            <button className="w-full rounded-xl border-2 border-brand-600 px-3 py-3 font-semibold text-brand-700" value="" disabled={busy}>{t.pricing.otherWay}</button>
           </div>
         )}
         <LegalConsent kind="pay" />
