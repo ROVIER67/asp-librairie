@@ -6,7 +6,7 @@ import { adminPasswordConfigured, getAdminUser, isAdminUnlocked } from '@/lib/ad
 import { AdminLockButton, AdminUnlockForm } from '@/components/AdminLock'
 import { getRepo } from '@/lib/data/repo'
 import { formatDateTime, formatXaf } from '@/lib/format'
-import type { AdminPeriodStats } from '@/lib/types'
+import type { AdminPaymentRow, AdminPeriodStats, GiftedPassRow } from '@/lib/types'
 import { messageWhatsApp, type SituationEleve } from '@/lib/relance'
 import { nomOrigine, nomPage } from '@/lib/visites'
 import { VisitMineButton } from '@/components/AdminVisitMine'
@@ -58,6 +58,20 @@ function Phone({ phone, name, situation }: { phone: string | null; name?: string
   )
 }
 
+/** Colonne « Pass achetés » : ce qui est payé, ce qui est offert, sinon le dernier essai raté avec sa série. */
+function PassEleve({ achats, offerts }: { achats: AdminPaymentRow[]; offerts: GiftedPassRow[] }) {
+  const payes = achats.filter((p) => p.status === 'success')
+  const essai = payes.length ? undefined : achats.find((p) => p.status !== 'success')
+  return (
+    <div className="space-y-1">
+      {payes.map((p) => <div key={p.id}>{p.planName}<span className="block text-xs text-slate-500">payé le {dt(p.confirmedAt ?? p.createdAt)}</span></div>)}
+      {offerts.map((g) => <div key={g.id} className="text-slate-600">{g.planName}<span className="block text-xs text-slate-500">offert le {dt(g.createdAt)}</span></div>)}
+      {!payes.length && !offerts.length && <span className="text-slate-400">Aucun (gratuit)</span>}
+      {essai && <span className="block text-xs text-red-700">Essai non payé : {essai.planName}, {dt(essai.createdAt)} ({(STATUS[essai.status]?.label ?? essai.status).toLowerCase()})</span>}
+    </div>
+  )
+}
+
 function PeriodCard({ label, s }: { label: string; s: AdminPeriodStats }) {
   const rate = s.visitors ? Math.round((s.signups / s.visitors) * 100) : null
   return (
@@ -89,10 +103,10 @@ export default async function AdminPage({ params, searchParams }: {
   const paidOnly = payants === '1'
 
   const repo = await getRepo()
-  const [overview, users, payments, giftedAll, plans, leads, visits, tracks, allUsers] = await Promise.all([
+  const [overview, users, allPayments, giftedAll, plans, leads, visits, tracks, allUsers] = await Promise.all([
     repo.getAdminOverview(),
     repo.listAdminUsers({ search: q.trim(), paidOnly, limit: 500 }),
-    repo.listAdminPayments(100),
+    repo.listAdminPayments(1000),
     repo.listGiftedPasses(200),
     repo.listPlans(),
     repo.listSignupLeads(200),
@@ -100,6 +114,8 @@ export default async function AdminPage({ params, searchParams }: {
     repo.listTracks(),
     repo.listAdminUsers({ limit: 2000 }), // sans filtre : pour choisir le bon message WhatsApp
   ])
+  const payments = allPayments.slice(0, 100)
+  const ventes = allPayments.filter((p) => p.status === 'success')
   const giftPlans: GiftPlan[] = plans.sort((a, b) => a.position - b.position).map((p) => ({
     id: p.id, name: p.nameFr, duration: p.fixedEndDate ? `jusqu’au ${new Date(`${p.fixedEndDate}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}` : `${p.durationDays} jours`,
   }))
@@ -112,7 +128,7 @@ export default async function AdminPage({ params, searchParams }: {
   const situationDe = (phone: string | null, payment?: (typeof payments)[number]): SituationEleve => {
     const u = parNumero.get(phone)
     if (u?.passEndsAt) return { type: 'client' }
-    const rate = payment?.status === 'success' ? undefined : payment ?? payments.find((p) => p.phone === phone && p.status !== 'success' && p.status !== 'refunded')
+    const rate = payment?.status === 'success' ? undefined : payment ?? allPayments.find((p) => p.phone === phone && p.status !== 'success' && p.status !== 'refunded')
     if (rate) return { type: 'paiement', date: rate.createdAt, passe: rate.planName, montant: rate.amountXaf }
     return u && !u.paymentsCount ? { type: 'sans_pass', date: u.createdAt, prix: prixPass } : { type: 'client' }
   }
@@ -177,14 +193,20 @@ export default async function AdminPage({ params, searchParams }: {
       <section className="card">
         <h2 className="text-lg font-bold">Ventes par pass</h2>
         <div className="mt-3 overflow-x-auto">
-          <table className="w-full [&_td]:pr-4 [&_th]:pr-4 text-sm">
+          <table className="w-full [&_td]:pr-4 [&_th]:pr-4 min-w-[860px] text-sm">
             <thead className="text-left text-slate-500">
-              <tr><th className="py-2">Pass</th><th className="py-2 text-right">Prix</th><th className="py-2 text-right">Vendus</th><th className="py-2 text-right">Recettes</th></tr>
+              <tr><th className="py-2">Pass</th><th className="py-2">Date de vente</th><th className="py-2">WhatsApp de l’acheteur</th><th className="py-2 text-right">Prix</th><th className="py-2 text-right">Vendus</th><th className="py-2 text-right">Recettes</th></tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {overview.plans.map((p) => (
-                <tr key={p.code}>
+                <tr key={p.code} className="align-top">
                   <td className="py-2 font-medium">{p.name}</td>
+                  <td className="py-2 whitespace-nowrap">{ventes.filter((v) => v.planName === p.name).map((v) => (
+                    <div key={v.id} className="h-7">{dt(v.confirmedAt ?? v.createdAt)}</div>
+                  ))}</td>
+                  <td className="py-2">{ventes.filter((v) => v.planName === p.name).map((v) => (
+                    <div key={v.id} className="h-7"><Phone phone={v.phone ?? v.payerPhone} name={v.fullName} situation={situationDe(v.phone, v)} /></div>
+                  ))}</td>
                   <td className="py-2 text-right">{xaf(p.price)}</td>
                   <td className="py-2 text-right font-bold">{nf.format(p.count)}</td>
                   <td className="py-2 text-right">{xaf(p.revenue)}</td>
@@ -192,7 +214,7 @@ export default async function AdminPage({ params, searchParams }: {
               ))}
             </tbody>
             <tfoot className="border-t-2 border-slate-200 font-bold">
-              <tr><td className="py-2">Total</td><td /><td className="py-2 text-right">{nf.format(totalSold)}</td><td className="py-2 text-right text-brand-700">{xaf(totalRevenue)}</td></tr>
+              <tr><td className="py-2">Total</td><td /><td /><td /><td className="py-2 text-right">{nf.format(totalSold)}</td><td className="py-2 text-right text-brand-700">{xaf(totalRevenue)}</td></tr>
             </tfoot>
           </table>
         </div>
@@ -227,7 +249,9 @@ export default async function AdminPage({ params, searchParams }: {
                   <td className="py-2 font-medium">{u.fullName ?? '—'}</td>
                   <td className="py-2"><Phone phone={u.phone} name={u.fullName} situation={situationDe(u.phone)} /></td>
                   <td className="py-2 whitespace-nowrap">{dt(u.createdAt)}</td>
-                  <td className="py-2">{u.plans ?? <span className="text-slate-400">Aucun (gratuit)</span>}</td>
+                  <td className="py-2"><PassEleve
+                    achats={allPayments.filter((p) => p.phone === u.phone)}
+                    offerts={giftedActive.filter((g) => g.userId === u.id)} /></td>
                   <td className="py-2 text-right font-bold">{u.paidTotal ? xaf(u.paidTotal) : '—'}</td>
                   <td className="py-2 whitespace-nowrap">{dt(u.passEndsAt)}</td>
                   <td className="py-2 whitespace-nowrap text-slate-500">{dt(u.lastSeenAt)}</td>
