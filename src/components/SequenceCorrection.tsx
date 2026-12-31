@@ -56,6 +56,8 @@ export function SequenceCorrection({
   const [scoreInput, setScoreInput] = useState('')
 
   const [camera, setCamera] = useState(false)
+  // Un bouton photo a été touché et le téléphone n'a rien ouvert.
+  const [stuck, setStuck] = useState(false)
   // Décidé après l'affichage, pour que le serveur et le téléphone rendent d'abord la même chose.
   const [pageCamera, setPageCamera] = useState(false)
   useEffect(() => { setPageCamera(canUseCamera() && !cameraRefused()) }, [])
@@ -66,7 +68,7 @@ export function SequenceCorrection({
     const files = Array.from(input.files ?? [])
     input.value = ''
     if (!files.length) return
-    closeCamera(); send(files)
+    setStuck(false); closeCamera(); send(files)
   }
 
   async function send(list: FileList | Blob[] | null) {
@@ -105,22 +107,21 @@ export function SequenceCorrection({
             {busy ? s.sending : `📸 ${s.sendCopy}`}
           </button>
         ) : (
-          <label className={`btn-primary inline-flex cursor-pointer items-center gap-2 px-4 py-2 text-sm ${busy ? 'opacity-50' : ''}`}>
+          <label className={`btn-primary relative inline-flex cursor-pointer items-center gap-2 px-4 py-2 text-sm ${busy ? 'opacity-50' : ''}`}>
             {busy ? s.sending : `📸 ${s.sendCopy}`}
-            <input type="file" accept="image/*" capture="environment" className="hidden" disabled={busy}
-              onChange={(e) => sendPicked(e.target)} />
+            <PhoneInput capture disabled={busy} onPick={sendPicked} onStuck={() => setStuck(true)} />
           </label>
         )}
-        {camera && <CameraSheet busy={busy} error={error} onClose={closeCamera} onSend={(shots) => send(shots)} onPick={sendPicked}
+        {camera && <CameraSheet busy={busy} error={error} onClose={closeCamera} onSend={(shots) => send(shots)} onPick={sendPicked} stuck={stuck} onStuck={() => setStuck(true)}
           labels={{ phone: s.camPhone, gallery: s.fromGallery, take: s.camTake, send: s.camSend, cancel: s.camCancel, pages: s.camPages, denied: s.camDenied }} />}
         <span className="mt-1 block text-xs text-slate-500">
           {s.copyHintShort}{' '}
-          <label className="cursor-pointer underline">
+          <label className="relative inline-block cursor-pointer underline">
             {s.fromGallery}
-            <input type="file" accept="image/*" multiple className="hidden" disabled={busy}
-              onChange={(e) => sendPicked(e.target)} />
+            <PhoneInput disabled={busy} onPick={sendPicked} onStuck={() => setStuck(true)} />
           </label>
         </span>
+        {stuck && !camera && <StuckHelp />}
         {error && <span className="mt-1 block text-xs font-semibold text-red-600">{error}</span>}
       </span>
     )
@@ -145,17 +146,67 @@ export function SequenceCorrection({
   )
 }
 
+/**
+ * Champ photo du téléphone, posé (transparent) sur tout le bouton : le doigt touche le champ lui-même,
+ * car certains navigateurs n'ouvrent rien quand le champ est caché derrière son étiquette.
+ * Si la page reste au premier plan après l'appui, c'est que le navigateur n'a rien ouvert : onStuck.
+ */
+function PhoneInput({ capture, disabled, onPick, onStuck }: {
+  capture?: boolean; disabled?: boolean; onPick: (input: HTMLInputElement) => void; onStuck: () => void
+}) {
+  const { t } = useI18n()
+  const stop = useRef<(() => void) | null>(null)
+  useEffect(() => () => stop.current?.(), [])
+  function watch() {
+    stop.current?.()
+    const timer = setTimeout(() => { stop.current?.(); onStuck() }, 3000)
+    const opened = () => stop.current?.()
+    window.addEventListener('blur', opened)
+    document.addEventListener('visibilitychange', opened)
+    stop.current = () => {
+      clearTimeout(timer)
+      window.removeEventListener('blur', opened)
+      document.removeEventListener('visibilitychange', opened)
+      stop.current = null
+    }
+  }
+  return (
+    <input type="file" accept="image/*" disabled={disabled} multiple={!capture}
+      {...(capture ? { capture: 'environment' as const } : {})}
+      aria-label={capture ? t.sequences.camPhone : t.sequences.fromGallery}
+      className="absolute inset-0 h-full w-full cursor-pointer text-[0px] opacity-0"
+      onClick={watch} onChange={(e) => { stop.current?.(); onPick(e.target) }} />
+  )
+}
+
+/** Le navigateur n'ouvre ni l'appareil photo ni la galerie : on propose la même page dans Chrome (Android). */
+function StuckHelp() {
+  const { t } = useI18n()
+  const { host, pathname } = window.location
+  return (
+    <span className="mt-2 block w-full rounded-xl bg-amber-100 p-3 text-left text-sm text-slate-900">
+      {t.sequences.stuckHelp}
+      {/Android/i.test(navigator.userAgent) && (
+        <a href={`intent://${host}${pathname}#Intent;scheme=https;package=com.android.chrome;end`}
+          className="btn-primary mt-2 flex items-center justify-center px-4 py-2 text-sm">{t.sequences.openChrome}</a>
+      )}
+    </span>
+  )
+}
+
 function canUseCamera(): boolean {
   return typeof navigator !== 'undefined' && !!navigator.mediaDevices?.getUserMedia
 }
 
 /** Appareil photo dans la page : aucun écran de fichiers, l'élève vise sa copie et appuie. */
-function CameraSheet({ busy, error, onClose, onSend, onPick, labels }: {
+function CameraSheet({ busy, error, stuck, onClose, onSend, onPick, onStuck, labels }: {
   busy: boolean
   error: string | null
   onClose: () => void
   onSend: (shots: Blob[]) => void
+  stuck: boolean
   onPick: (input: HTMLInputElement) => void
+  onStuck: () => void
   labels: { phone: string; gallery: string; take: string; send: string; cancel: string; pages: string; denied: string }
 }) {
   const video = useRef<HTMLVideoElement>(null)
@@ -184,14 +235,15 @@ function CameraSheet({ busy, error, onClose, onSend, onPick, labels }: {
       {failed ? (
         <span className="m-auto flex max-w-xs flex-col items-center gap-5 p-6 text-center text-white">
           <span className="text-base">{labels.denied}</span>
-          <label className="btn-primary inline-flex w-full cursor-pointer items-center justify-center px-4 py-3 text-base">
+          <label className="btn-primary relative inline-flex w-full cursor-pointer items-center justify-center px-4 py-3 text-base">
             📸 {labels.phone}
-            <input type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => onPick(e.target)} />
+            <PhoneInput capture onPick={onPick} onStuck={onStuck} />
           </label>
-          <label className="w-full cursor-pointer rounded-xl border border-white px-4 py-3 text-base font-semibold">
+          <label className="relative w-full cursor-pointer rounded-xl border border-white px-4 py-3 text-base font-semibold">
             {labels.gallery}
-            <input type="file" accept="image/*" multiple className="hidden" onChange={(e) => onPick(e.target)} />
+            <PhoneInput onPick={onPick} onStuck={onStuck} />
           </label>
+          {stuck && <StuckHelp />}
         </span>
       ) : (
         <video ref={video} playsInline muted className="min-h-0 flex-1 object-contain" />

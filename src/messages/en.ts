@@ -271,6 +271,8 @@ export const en: Dict = {
     camPages: '{n} page(s) taken, {max} at most. Tap the circle for each page, then Send.',
     camDenied: 'Your browser blocks the camera on this page. No problem: open your phone camera with this button.',
     camPhone: 'Open the camera',
+    stuckHelp: 'Nothing opens? Your browser is not allowed to use the camera or your photos. Open this page in Chrome and try again.',
+    openChrome: 'Open in Chrome',
     copyHintShort: 'Do the test on paper, then photograph your script: the solutions open right away. Several pages?',
     fromGallery: 'Pick photos already taken',
     sendCopy: 'Photograph my script',
