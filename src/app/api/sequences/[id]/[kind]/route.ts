@@ -60,7 +60,7 @@ const IMAGE_TYPES: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string; kind: string }> }) {
   const { id, kind } = await params
   const ep = getSequence(id)
-  if (!ep || (kind !== 'copie' && kind !== 'note')) return NextResponse.json({ error: 'not_found' }, { status: 404 })
+  if (!ep || (kind !== 'copie' && kind !== 'note' && kind !== 'sans-photo')) return NextResponse.json({ error: 'not_found' }, { status: 404 })
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   if (kind === 'note') {
@@ -72,6 +72,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     return ok ? NextResponse.json({ ok: true }) : NextResponse.json({ error: 'no_copy' }, { status: 409 })
   }
   if (!(await hasPassFor(user, ep))) return NextResponse.json({ error: 'pass_required' }, { status: 402 })
+  // Téléphone qui bloque les photos : copie enregistrée sans fichier, pour ouvrir le corrigé.
+  if (kind === 'sans-photo') {
+    await (await getRepo()).recordSequenceCopy(user.id, ep.id, [], 0)
+    return NextResponse.json({ ok: true }, { status: 201 })
+  }
 
   let form: FormData
   try { form = await req.formData() } catch { return NextResponse.json({ error: 'invalid_form' }, { status: 400 }) }

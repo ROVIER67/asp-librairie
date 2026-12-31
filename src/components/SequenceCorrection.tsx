@@ -86,6 +86,16 @@ export function SequenceCorrection({
     } finally { setBusy(false) }
   }
 
+  /** Téléphone qui n'ouvre ni l'appareil photo ni la galerie : le corrigé s'ouvre sans copie (noté comme tel). */
+  async function openWithoutPhoto() {
+    setBusy(true); setError(null)
+    try {
+      const res = await fetch(`/api/sequences/${id}/sans-photo`, { method: 'POST' })
+      if (!res.ok) throw new Error('failed')
+      setStuck(false); setSent(true); closeCamera()
+    } catch { setError(s.errorUpload) } finally { setBusy(false) }
+  }
+
   async function saveScore() {
     const n = Number(scoreInput.replace(',', '.'))
     if (!Number.isFinite(n) || n < 0 || n > 20) { setError(s.errorScore); return }
@@ -112,7 +122,7 @@ export function SequenceCorrection({
             <PhoneInput capture disabled={busy} onPick={sendPicked} onStuck={() => setStuck(true)} />
           </label>
         )}
-        {camera && <CameraSheet busy={busy} error={error} onClose={closeCamera} onSend={(shots) => send(shots)} onPick={sendPicked} stuck={stuck} onStuck={() => setStuck(true)}
+        {camera && <CameraSheet busy={busy} error={error} onClose={closeCamera} onSend={(shots) => send(shots)} onPick={sendPicked} stuck={stuck} onStuck={() => setStuck(true)} onSkip={openWithoutPhoto}
           labels={{ phone: s.camPhone, gallery: s.fromGallery, take: s.camTake, send: s.camSend, cancel: s.camCancel, pages: s.camPages, denied: s.camDenied }} />}
         <span className="mt-1 block text-xs text-slate-500">
           {s.copyHintShort}{' '}
@@ -121,7 +131,7 @@ export function SequenceCorrection({
             <PhoneInput disabled={busy} onPick={sendPicked} onStuck={() => setStuck(true)} />
           </label>
         </span>
-        {stuck && !camera && <StuckHelp />}
+        {stuck && !camera && <StuckHelp busy={busy} onSkip={openWithoutPhoto} />}
         {error && <span className="mt-1 block text-xs font-semibold text-red-600">{error}</span>}
       </span>
     )
@@ -160,7 +170,21 @@ function PhoneInput({ capture, disabled, onPick, onStuck }: {
   function watch() {
     stop.current?.()
     const timer = setTimeout(() => { stop.current?.(); onStuck() }, 3000)
-    const opened = () => stop.current?.()
+    const opened = () => {
+      stop.current?.()
+      // Caméra déjà refusée sur ce téléphone et retour sans photo : le navigateur a sans doute échoué en route.
+      if (!cameraRefused()) return
+      let late: ReturnType<typeof setTimeout> | undefined
+      const back = () => { if (!document.hidden) { clearTimeout(late); late = setTimeout(() => { stop.current?.(); onStuck() }, 2000) } }
+      window.addEventListener('focus', back)
+      document.addEventListener('visibilitychange', back)
+      stop.current = () => {
+        clearTimeout(late)
+        window.removeEventListener('focus', back)
+        document.removeEventListener('visibilitychange', back)
+        stop.current = null
+      }
+    }
     window.addEventListener('blur', opened)
     document.addEventListener('visibilitychange', opened)
     stop.current = () => {
@@ -179,16 +203,19 @@ function PhoneInput({ capture, disabled, onPick, onStuck }: {
   )
 }
 
-/** Le navigateur n'ouvre ni l'appareil photo ni la galerie : on propose la même page dans Chrome (Android). */
-function StuckHelp() {
+/** Le navigateur n'ouvre ni l'appareil photo ni la galerie : on ouvre le corrigé sans copie, ou la même page dans Chrome (Android). */
+function StuckHelp({ busy, onSkip }: { busy: boolean; onSkip: () => void }) {
   const { t } = useI18n()
   const { host, pathname } = window.location
   return (
     <span className="mt-2 block w-full rounded-xl bg-amber-100 p-3 text-left text-sm text-slate-900">
       {t.sequences.stuckHelp}
+      <button type="button" onClick={onSkip} disabled={busy} className="btn-primary mt-2 flex w-full items-center justify-center px-4 py-2 text-sm disabled:opacity-50">
+        {t.sequences.skipPhoto}
+      </button>
       {/Android/i.test(navigator.userAgent) && (
         <a href={`intent://${host}${pathname}#Intent;scheme=https;package=com.android.chrome;end`}
-          className="btn-primary mt-2 flex items-center justify-center px-4 py-2 text-sm">{t.sequences.openChrome}</a>
+          className="mt-2 block text-center text-sm underline">{t.sequences.openChrome}</a>
       )}
     </span>
   )
@@ -199,7 +226,7 @@ function canUseCamera(): boolean {
 }
 
 /** Appareil photo dans la page : aucun écran de fichiers, l'élève vise sa copie et appuie. */
-function CameraSheet({ busy, error, stuck, onClose, onSend, onPick, onStuck, labels }: {
+function CameraSheet({ busy, error, stuck, onClose, onSend, onPick, onStuck, onSkip, labels }: {
   busy: boolean
   error: string | null
   onClose: () => void
@@ -207,6 +234,7 @@ function CameraSheet({ busy, error, stuck, onClose, onSend, onPick, onStuck, lab
   stuck: boolean
   onPick: (input: HTMLInputElement) => void
   onStuck: () => void
+  onSkip: () => void
   labels: { phone: string; gallery: string; take: string; send: string; cancel: string; pages: string; denied: string }
 }) {
   const video = useRef<HTMLVideoElement>(null)
@@ -243,7 +271,7 @@ function CameraSheet({ busy, error, stuck, onClose, onSend, onPick, onStuck, lab
             {labels.gallery}
             <PhoneInput onPick={onPick} onStuck={onStuck} />
           </label>
-          {stuck && <StuckHelp />}
+          {stuck && <StuckHelp busy={busy} onSkip={onSkip} />}
         </span>
       ) : (
         <video ref={video} playsInline muted className="min-h-0 flex-1 object-contain" />
