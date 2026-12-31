@@ -9,8 +9,29 @@ const MAX_FILES = 4
 const MAX_SIDE = 1600
 const MAX_BYTES = 1_400_000
 
+// Certains navigateurs refusent createImageBitmap sur des photos qu'ils savent pourtant afficher.
+async function loadImage(file: Blob): Promise<HTMLImageElement> {
+  const url = URL.createObjectURL(file)
+  try {
+    const img = new Image()
+    img.src = url
+    await img.decode()
+    return img
+  } finally { setTimeout(() => URL.revokeObjectURL(url), 10_000) }
+}
+
+// Caméra de la page refusée une fois (permission bloquée, navigateur de WhatsApp ou Facebook) :
+// on passe ensuite directement par l'appareil photo du téléphone, qui n'a pas besoin d'autorisation du site.
+const CAMERA_KO = 'rtem_camera_ko'
+function cameraRefused(): boolean {
+  try { return localStorage.getItem(CAMERA_KO) === '1' } catch { return false }
+}
+function rememberCameraRefused() {
+  try { localStorage.setItem(CAMERA_KO, '1') } catch { /* stockage indisponible */ }
+}
+
 async function compress(file: Blob): Promise<Blob> {
-  const bitmap = await createImageBitmap(file)
+  const bitmap = await createImageBitmap(file).catch(() => loadImage(file))
   const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height))
   const canvas = document.createElement('canvas')
   canvas.width = Math.round(bitmap.width * scale)
@@ -35,6 +56,18 @@ export function SequenceCorrection({
   const [scoreInput, setScoreInput] = useState('')
 
   const [camera, setCamera] = useState(false)
+  // Décidé après l'affichage, pour que le serveur et le téléphone rendent d'abord la même chose.
+  const [pageCamera, setPageCamera] = useState(false)
+  useEffect(() => { setPageCamera(canUseCamera() && !cameraRefused()) }, [])
+
+  function closeCamera() { setCamera(false); setPageCamera(canUseCamera() && !cameraRefused()) }
+  // Photos venues du téléphone : on ferme l'écran noir d'abord, pour que l'envoi et une éventuelle erreur se voient.
+  function sendPicked(input: HTMLInputElement) {
+    const files = Array.from(input.files ?? [])
+    input.value = ''
+    if (!files.length) return
+    closeCamera(); send(files)
+  }
 
   async function send(list: FileList | Blob[] | null) {
     const files = Array.from(list ?? []).slice(0, MAX_FILES)
@@ -45,7 +78,7 @@ export function SequenceCorrection({
       for (const [i, f] of files.entries()) form.append('photos', await compress(f), `copie-${i + 1}.jpg`)
       const res = await fetch(`/api/sequences/${id}/copie`, { method: 'POST', body: form })
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? 'upload_failed')
-      setSent(true); setCamera(false)
+      setSent(true); closeCamera()
     } catch (e) {
       setError((e as Error).message === 'photo_too_big' ? s.errorTooBig : s.errorUpload)
     } finally { setBusy(false) }
@@ -66,7 +99,7 @@ export function SequenceCorrection({
     return (
       <span id={`copie-${id}`} className="block w-full">
         <span className="mb-1 block text-sm font-semibold text-slate-800">👉 {s.camInstruction}</span>
-        {canUseCamera() ? (
+        {pageCamera ? (
           <button type="button" onClick={() => setCamera(true)} disabled={busy}
             className={`btn-primary inline-flex items-center gap-2 px-4 py-2 text-left text-sm ${busy ? 'opacity-50' : ''}`}>
             {busy ? s.sending : `📸 ${s.sendCopy}`}
@@ -75,17 +108,17 @@ export function SequenceCorrection({
           <label className={`btn-primary inline-flex cursor-pointer items-center gap-2 px-4 py-2 text-sm ${busy ? 'opacity-50' : ''}`}>
             {busy ? s.sending : `📸 ${s.sendCopy}`}
             <input type="file" accept="image/*" capture="environment" className="hidden" disabled={busy}
-              onChange={(e) => { send(e.target.files); e.target.value = '' }} />
+              onChange={(e) => sendPicked(e.target)} />
           </label>
         )}
-        {camera && <CameraSheet busy={busy} onClose={() => setCamera(false)} onSend={(shots) => send(shots)}
-          labels={{ take: s.camTake, send: s.camSend, cancel: s.camCancel, pages: s.camPages, denied: s.camDenied }} />}
+        {camera && <CameraSheet busy={busy} error={error} onClose={closeCamera} onSend={(shots) => send(shots)} onPick={sendPicked}
+          labels={{ phone: s.camPhone, gallery: s.fromGallery, take: s.camTake, send: s.camSend, cancel: s.camCancel, pages: s.camPages, denied: s.camDenied }} />}
         <span className="mt-1 block text-xs text-slate-500">
           {s.copyHintShort}{' '}
           <label className="cursor-pointer underline">
             {s.fromGallery}
             <input type="file" accept="image/*" multiple className="hidden" disabled={busy}
-              onChange={(e) => { send(e.target.files); e.target.value = '' }} />
+              onChange={(e) => sendPicked(e.target)} />
           </label>
         </span>
         {error && <span className="mt-1 block text-xs font-semibold text-red-600">{error}</span>}
@@ -117,11 +150,13 @@ function canUseCamera(): boolean {
 }
 
 /** Appareil photo dans la page : aucun écran de fichiers, l'élève vise sa copie et appuie. */
-function CameraSheet({ busy, onClose, onSend, labels }: {
+function CameraSheet({ busy, error, onClose, onSend, onPick, labels }: {
   busy: boolean
+  error: string | null
   onClose: () => void
   onSend: (shots: Blob[]) => void
-  labels: { take: string; send: string; cancel: string; pages: string; denied: string }
+  onPick: (input: HTMLInputElement) => void
+  labels: { phone: string; gallery: string; take: string; send: string; cancel: string; pages: string; denied: string }
 }) {
   const video = useRef<HTMLVideoElement>(null)
   const [shots, setShots] = useState<Blob[]>([])
@@ -131,7 +166,7 @@ function CameraSheet({ busy, onClose, onSend, labels }: {
     let stream: MediaStream | null = null
     navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 } }, audio: false })
       .then((st) => { stream = st; if (video.current) { video.current.srcObject = st; video.current.play().catch(() => {}) } })
-      .catch(() => setFailed(true))
+      .catch(() => { rememberCameraRefused(); setFailed(true) })
     return () => stream?.getTracks().forEach((tr) => tr.stop())
   }, [])
 
@@ -147,7 +182,17 @@ function CameraSheet({ busy, onClose, onSend, labels }: {
   return (
     <span className="fixed inset-0 z-50 flex flex-col bg-black">
       {failed ? (
-        <span className="m-auto max-w-xs p-6 text-center text-sm text-white">{labels.denied}</span>
+        <span className="m-auto flex max-w-xs flex-col items-center gap-5 p-6 text-center text-white">
+          <span className="text-base">{labels.denied}</span>
+          <label className="btn-primary inline-flex w-full cursor-pointer items-center justify-center px-4 py-3 text-base">
+            📸 {labels.phone}
+            <input type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => onPick(e.target)} />
+          </label>
+          <label className="w-full cursor-pointer rounded-xl border border-white px-4 py-3 text-base font-semibold">
+            {labels.gallery}
+            <input type="file" accept="image/*" multiple className="hidden" onChange={(e) => onPick(e.target)} />
+          </label>
+        </span>
       ) : (
         <video ref={video} playsInline muted className="min-h-0 flex-1 object-contain" />
       )}
@@ -157,12 +202,15 @@ function CameraSheet({ busy, onClose, onSend, labels }: {
           <button type="button" onClick={take} disabled={busy || shots.length >= MAX_FILES} aria-label={labels.take}
             className="h-16 w-16 rounded-full border-4 border-white bg-white/30 disabled:opacity-40" />
         )}
-        <button type="button" onClick={() => onSend(shots)} disabled={busy || shots.length === 0}
-          className="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold disabled:opacity-40">
-          {labels.send.replace('{n}', String(shots.length))}
-        </button>
+        {!failed && (
+          <button type="button" onClick={() => onSend(shots)} disabled={busy || shots.length === 0}
+            className="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold disabled:opacity-40">
+            {labels.send.replace('{n}', String(shots.length))}
+          </button>
+        )}
       </span>
-      <span className="bg-black pb-4 text-center text-xs text-white/70">{labels.pages.replace('{n}', String(shots.length)).replace('{max}', String(MAX_FILES))}</span>
+      {error && <span className="bg-black px-4 pb-2 text-center text-sm font-semibold text-red-300">{error}</span>}
+      {!failed && <span className="bg-black pb-4 text-center text-xs text-white/70">{labels.pages.replace('{n}', String(shots.length)).replace('{max}', String(MAX_FILES))}</span>}
     </span>
   )
 }
